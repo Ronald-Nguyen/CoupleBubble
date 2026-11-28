@@ -33,6 +33,8 @@ The app's user interface is German; code, comments and documentation are English
 
 <sub>Screenshots from the demo mode with sample data.</sub>
 
+**Try it in the browser:** a clickable web mockup of the current UI (onboarding, pairing, dashboard, timeline, notes, checklist editor, light and dark) runs at [ronald-nguyen.de/demos/couplebubble](https://ronald-nguyen.de/demos/couplebubble/). Its source is the single self-contained file [`docs/mockup/index.html`](docs/mockup/index.html); it uses sample data only and makes no network requests.
+
 ## At a glance
 
 - **Time together:** days, weeks, months or years since you got together, with the next milestone (anniversaries, round days, your own dates).
