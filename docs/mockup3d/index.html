@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CoupleBubble – Unser Zimmer in 3D (Prototyp)</title>
+<style>
+:root{
+  --bg:#FBF8F4;--cream:#F5EFE6;--creamHi:#EBE4D8;--surface:#fff;--ink:#1D1B19;--muted:#4C4740;--outline:#7E776E;
+  --accent:#B8441C;--accentC:#FFDBCF;--primary:#1A6B99;--primaryC:#CDE8F8;--mila:#FF6B6B;--noah:#4ECDC4;--heart:#FF627E;--gold:#F4B942;--night:#1B2433;--plum:#5B3A63;
+  --fd:'Fredoka','Nunito',ui-rounded,system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#EDE6DB;font-family:var(--fb);color:var(--ink);overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:412px;height:915px;background:var(--bg);border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #1D1B19,0 30px 80px rgba(60,40,20,.35);transform-origin:center center;flex:none}
+.fd{font-family:var(--fd)}
+svg.i{display:block;flex:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+/* status + header */
+#status{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:700;font-size:14px;z-index:5;transition:color .6s}
+#status .r{display:flex;gap:6px}
+#header{position:absolute;left:0;right:0;top:40px;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:5;transition:color .6s}
+#header .l{display:flex;align-items:center;gap:12px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;color:#fff;flex:none}
+.avs{display:flex}.avs .av+.av{margin-left:-12px}
+#header h1{margin:0;font:600 21px/1.1 var(--fd)}
+#header small{display:block;font-weight:600;font-size:12.5px;opacity:.75}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;font-weight:700;font-size:13px;background:var(--accentC);color:var(--accent)}
+#scene{position:absolute;left:0;right:0;top:112px;height:440px;background:#FBF1DF;transition:background .9s;overflow:hidden;touch-action:none}
+#c{width:412px;height:440px;display:block;cursor:grab}
+#c.drag{cursor:grabbing}
+#hs{position:absolute;inset:0;pointer-events:none}
+.hs{position:absolute;width:68px;margin:-21px 0 0 -34px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto;cursor:pointer;transition:opacity .25s,transform .15s}
+.hs:hover{transform:scale(1.08)}
+.hs .b{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(60,30,10,.22)}
+.hs .t{background:rgba(255,255,255,.93);color:var(--ink);font-weight:800;font-size:10.5px;height:18px;padding:0 7px;border-radius:9px;display:flex;align-items:center}
+.hs.pulse .b{animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 5px 14px rgba(60,30,10,.22),0 0 0 0 rgba(184,68,28,.45)}70%{box-shadow:0 5px 14px rgba(60,30,10,.22),0 0 0 14px rgba(184,68,28,0)}100%{box-shadow:0 5px 14px rgba(60,30,10,.22),0 0 0 0 rgba(184,68,28,0)}}
+#seg{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.85);border-radius:20px;padding:3px;gap:2px;z-index:4;backdrop-filter:blur(6px)}
+#seg button{height:28px;padding:0 12px;border-radius:14px;font-weight:800;font-size:12px;color:var(--muted)}
+#seg button.on{background:var(--accent);color:#fff}
+#hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:700;font-size:11.5px;opacity:.7;pointer-events:none;transition:color .6s}
+/* bottom */
+#bottom{position:absolute;left:0;right:0;top:552px;bottom:84px;padding:4px 20px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border-radius:24px;box-shadow:0 5px 16px rgba(60,40,20,.12);padding:16px;display:flex;align-items:center;gap:12px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;transition:background .5s}
+.card b{font:600 17px/1.2 var(--fd);display:block}.card span{font-weight:600;font-size:12.5px;color:var(--muted)}
+.row{display:flex;gap:12px}
+.btn{height:52px;border-radius:26px;padding:0 24px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff}
+.btn.soft{background:var(--accentC);color:var(--accent)}.btn.ghost{border:1.5px solid var(--outline);color:var(--ink)}.btn.dark{background:var(--ink);color:var(--bg)}.btn.fill{flex:1}
+.btn.sm{height:44px;font-size:15px}
+.dq{background:var(--primaryC);border-radius:22px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.dq .ib{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.dq small{font-weight:800;font-size:11.5px;color:var(--primary);letter-spacing:.3em;text-transform:uppercase}
+.dq p{margin:0;font-weight:700;font-size:14.5px}
+#nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--cream);display:flex;justify-content:space-between;padding:10px 8px 22px;z-index:6}
+#nav button{width:70px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:11.5px;color:var(--muted)}
+#nav .p{width:58px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+#nav button.on{color:var(--accent);font-weight:800}#nav button.on .p{background:var(--accentC)}
+/* sheet */
+#shade{position:absolute;inset:0;background:rgba(20,15,10,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:8}
+#shade.on{opacity:1;pointer-events:auto}
+#sheet{position:absolute;left:0;right:0;bottom:0;height:640px;background:var(--bg);border-radius:32px 32px 0 0;z-index:9;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+#sheet.on{transform:none}
+#sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--creamHi);margin:10px auto 0;flex:none}
+#sheet header{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;flex:none}
+#sheet header h2{margin:0;font:600 22px/1.1 var(--fd);flex:1}
+.round{width:44px;height:44px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center}
+#body{flex:1;overflow:auto;padding:8px 20px 24px;display:flex;flex-direction:column;gap:14px}
+#body::-webkit-scrollbar{display:none}
+.tile{border-radius:26px;padding:18px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.tile .ic{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.tile b{font:600 19px/1.15 var(--fd);display:block}.tile span{font-weight:600;font-size:13.5px;color:var(--muted)}
+.lbl{font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.big{font:600 28px/1.15 var(--fd);text-align:center}
+.mut{color:var(--muted);font-weight:600;font-size:15px;text-align:center}
+.pick{border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 28px var(--fd);cursor:pointer;transition:transform .15s,box-shadow .2s;min-height:150px;border:5px solid transparent}
+.pick:active{transform:scale(.98)}.pick .e{font-size:64px}
+.pick.sel{border-color:var(--noah)}.pick.mil{border-color:var(--mila)}
+.bar{height:10px;border-radius:5px;background:var(--creamHi);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .4s}
+.opt{height:60px;border-radius:20px;background:#fff;border:1.5px solid var(--creamHi);display:flex;align-items:center;gap:12px;padding:0 14px;font:500 18px var(--fd);cursor:pointer;text-align:left}
+.opt b{width:34px;height:34px;border-radius:50%;background:var(--creamHi);display:flex;align-items:center;justify-content:center;font-size:15px}
+.opt.ok{background:#CFF3EF;border-color:var(--noah)}.opt.no{background:#FFDBDB;border-color:var(--mila)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mem{aspect-ratio:1;border-radius:18px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;transition:transform .3s,background .3s;transform-style:preserve-3d}
+.mem.up{background:#FFE7B8}.mem.done{background:#CFF3EF;box-shadow:inset 0 0 0 4px var(--noah)}
+.ring{width:190px;height:190px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative}
+.ring i{position:absolute;inset:22px;background:var(--bg);border-radius:50%}
+.ring b{position:relative;font:600 44px var(--fd)}
+.cv{background:#fff;border-radius:26px;border:2px solid var(--creamHi);touch-action:none;width:100%;display:block}
+.sw{display:flex;gap:10px}.sw button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--creamHi)}
+.stack{position:relative;height:340px}
+.dc{position:absolute;inset:0;border-radius:32px;background:#FFE7B8;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-shadow:0 10px 26px rgba(60,40,20,.15);transition:transform .35s,opacity .35s}
+.dc .em{position:absolute;left:22px;right:22px;top:22px;height:160px;border-radius:24px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:84px}
+.dc h3{margin:0;font:600 25px/1.15 var(--fd)}.dc p{margin:0;font-weight:600;font-size:14px;color:#5D3B00}
+.tg{width:50px;height:30px;border-radius:15px;background:var(--creamHi);position:relative;flex:none;cursor:pointer;transition:background .2s}.tg i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}.tg.on{background:var(--accent)}.tg.on i{left:23px}
+.lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--creamHi);border-radius:20px;padding:14px}
+.lrow b{font:600 16.5px var(--fd);display:block}.lrow span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.vinyl{width:230px;height:230px;border-radius:50%;margin:6px auto;background:radial-gradient(circle,#B8441C 0 22%,#0B0F17 23% 100%);box-shadow:0 12px 30px rgba(0,0,0,.35);position:relative;animation:spin 6s linear infinite;animation-play-state:paused}
+.vinyl.play{animation-play-state:running}.vinyl:before{content:"";position:absolute;inset:14px;border-radius:50%;border:2px solid #2A3346;box-shadow:0 0 0 18px #0B0F17,0 0 0 20px #2A3346}
+@keyframes spin{to{transform:rotate(360deg)}}
+textarea{width:100%;border:1.5px solid #E6DFD4;background:#FFFDF7;border-radius:14px;padding:18px;font:500 22px/1.3 var(--fd);color:var(--ink);resize:none;height:190px;box-shadow:0 8px 22px rgba(60,40,20,.12)}
+#toast{position:absolute;left:20px;right:20px;top:120px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 16px;font-weight:700;font-size:14.5px;z-index:30;transform:translateY(-200%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;gap:10px;align-items:center}
+#toast.on{transform:none}
+#lock,#home{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;padding:56px 20px 24px;color:#fff;gap:14px}
+#lock.on,#home.on{display:flex}
+.lt{font:500 92px/1 var(--fd)}.ld{font-weight:700;font-size:16px;color:#E9D5EE;margin-top:-6px}
+.glass{background:rgba(255,255,255,.15);border-radius:28px;padding:18px;width:100%;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
+#lktabs{display:flex;gap:6px}#lktabs button{height:30px;padding:0 12px;border-radius:15px;font-weight:800;font-size:12px;background:rgba(255,255,255,.18);color:#fff}#lktabs button.on{background:#fff;color:var(--ink)}
+.lx{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#fff}
+.w{border-radius:30px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+@media (max-width:520px){#phone{border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="phone">
+  <div id="status"><span>9:41</span><span class="r" id="sticons"></span></div>
+  <div id="header">
+    <div class="l"><div class="avs"><div class="av" style="width:44px;height:44px;background:var(--noah);border:3px solid var(--bg);font-size:20px">N</div><div class="av" id="avm" style="width:44px;height:44px;background:var(--mila);border:3px solid var(--bg);font-size:20px">M</div></div>
+      <div><h1 id="hTitle">Mila ist da</h1><small id="hSub">New York · 15:40 · App offen</small></div></div>
+    <button class="chip" id="chipDays"></button>
+  </div>
+  <div id="scene">
+    <canvas id="c" width="824" height="880"></canvas>
+    <div id="hs"></div>
+    <div id="seg"><button data-m="here" class="on">Hier</button><button data-m="online">Online</button><button data-m="away">Weg</button></div>
+    <div id="hint">Ziehen zum Drehen · Tippe auf die Dinge im Zimmer</div>
+  </div>
+  <div id="bottom">
+    <div class="card"><span class="dot" id="pDot"></span><div><b id="pTitle">Mila ist im Zimmer</b><span id="pSub">App offen · seit 14 Min. bei euch</span></div></div>
+    <div class="row"><button class="btn fill" id="bPing"></button><button class="btn soft" id="bMail"></button></div>
+    <div class="dq" id="dq"><div class="ib" id="dqi"></div><div style="flex:1"><small>Tagesfrage</small><p>Was würdest du heute gern mit mir essen?</p></div><span id="dqc"></span></div>
+  </div>
+  <div id="nav"></div>
+  <div id="shade"></div>
+  <div id="sheet"><div class="grab"></div><header><h2 id="sTitle"></h2><button class="round" id="sClose"></button></header><div id="body"></div></div>
+  <div id="lock"></div>
+  <div id="home"></div>
+  <div id="toast"></div>
+</div></div>
+<script src="lib/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- Icons (gleiche Linien-Icons wie im Figma-Prototyp) ---------- */
+var IC={
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
+gamepad:'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+heart:'<path d="M12 20.5l-1.2-1.1C6 15.1 3 12.4 3 9a4.5 4.5 0 018-2.9A4.5 4.5 0 0121 9c0 3.4-3 6.1-7.8 10.4z"/>',
+pin:'<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+qmark:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .8-1.5 1.2-1.5 2.5M12 17h.01"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+moon:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 008 0"/><circle cx="9" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+chev:'<path d="M9 5l7 7-7 7"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+send:'<path d="M3 11l18-7-7 18-3-8z"/>',
+plane:'<path d="M3 13l18-9-4 16-5-6-4 4-1-5z"/>',
+users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 014 5"/>',
+play:'<path d="M8 5l11 7-11 7z"/>',
+pause:'<path d="M8 5v14M16 5v14"/>',
+flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+shuffle:'<path d="M4 7h4l8 10h4M4 17h4l2-2.5M14 9.5L16 7h4M18 5l2 2-2 2M18 15l2 2-2 2"/>',
+wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/>',
+battery:'<rect x="2" y="8" width="17" height="9" rx="2.5"/><path d="M21.5 11v3"/>',
+sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+brush:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
+cards:'<rect x="8" y="8" width="12" height="13" rx="3"/><path d="M16 5H7a3 3 0 00-3 3v9"/>',
+bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/>'
+};
+function ic(n,s,c,fill){s=s||22;return '<svg class="i" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(fill?(c||'currentColor'):'none')+'" stroke="'+(c||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||IC.star)+'</svg>'}
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- Skalierung des Handyrahmens ---------- */
+var phone=$('#phone');
+function fit(){var s=Math.min(innerWidth/(innerWidth>520?452:412),innerHeight/(innerWidth>520?955:915));if(innerWidth>520)s=Math.min(s,1);phone.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+$('#sticons').innerHTML=ic('wifi',16)+ic('battery',20);
+
+/* ---------- Zustände ---------- */
+var MODES={
+ here:{title:'Mila ist da',sub:'New York · 15:40 · App offen',ptitle:'Mila ist im Zimmer',psub:'App offen · seit 14 Min. bei euch',dot:'#F4B942',sky:'#FBF1DF',txt:'#1D1B19',wl:'#F4E6CF',wr:'#FBF1DF',fl:'#E5C592',sun:'#FFF1D0',sunI:2.3,hemi:.95,glass:'#FFE59A',orb:'#FFC83D',sofa:'#DE6F54',rug:'#F0AE94',lamp:.5,ring:'#F4B942',star:0,ghost:0},
+ online:{title:'Mila ist online',sub:'New York · 15:40 · Handy an',ptitle:'Mila ist online',psub:'Handy an · zuletzt aktiv vor 3 Min.',dot:'#FF6B6B',sky:'#F9E6D6',txt:'#1D1B19',wl:'#F2DCCB',wr:'#F9E6D6',fl:'#E3BE92',sun:'#FFC9A8',sunI:1.7,hemi:.8,glass:'#F7B9A0',orb:'#FF9E80',sofa:'#DE6F54',rug:'#EBA992',lamp:.9,ring:'#FF6B6B',star:0,ghost:.35},
+ away:{title:'Mila ist weg',sub:'New York · 15:40 · zuletzt 14:12',ptitle:'Mila ist gerade weg',psub:'Zuletzt im Zimmer um 14:12',dot:'#9A93B0',sky:'#141B2D',txt:'#F5EFE6',wl:'#2B3557',wr:'#344065',fl:'#43395D',sun:'#8FA2E8',sunI:.6,hemi:.5,glass:'#16203F',orb:'#FFF3C4',sofa:'#9A4F68',rug:'#6A5A93',lamp:2.4,ring:'#9A93B0',star:1,ghost:.85}
+};
+var mode='here';
+var daysLeft=(function(){var d=Math.ceil((new Date('2026-12-25T00:00:00')-new Date())/864e5);return(d<0||d>400)?12:d})();
+
+/* ---------- Three.js Szene ---------- */
+var canvas=$('#c'),W=412,H=440;
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(2);renderer.setSize(W,H,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+var scene=new THREE.Scene();
+var cam=new THREE.PerspectiveCamera(30,W/H,.1,100);
+var view={yaw:Math.PI/4,pitch:.5,r:16.8,t:new THREE.Vector3(0,1.5,0)},goal={yaw:Math.PI/4,pitch:.5,r:14.8,t:new THREE.Vector3(0,1.5,0)};
+function placeCam(){var cp=Math.cos(view.pitch);cam.position.set(view.t.x+Math.sin(view.yaw)*cp*view.r,view.t.y+Math.sin(view.pitch)*view.r,view.t.z+Math.cos(view.yaw)*cp*view.r);cam.lookAt(view.t)}
+var hemi=new THREE.HemisphereLight(0xffffff,0xd9b98c,.9);scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xfff1d0,2.3);sun.position.set(6,10,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);var sc=sun.shadow.camera;sc.left=-7;sc.right=7;sc.top=7;sc.bottom=-7;sc.near=1;sc.far=30;sun.shadow.bias=-.0008;scene.add(sun);
+var lampL=new THREE.PointLight(0xffb36b,.5,9,1.6);lampL.position.set(-2.2,2.4,2.2);scene.add(lampL);
+var winL=new THREE.PointLight(0xffe59a,.9,9,1.4);winL.position.set(.2,2.4,-2);scene.add(winL);
+var mats={};
+function mat(c,o){o=o||{};return new THREE.MeshStandardMaterial({color:c,roughness:o.r===undefined?.85:o.r,metalness:o.m||0,emissive:o.e||0x000000,emissiveIntensity:o.ei||0,transparent:!!o.t,opacity:o.o===undefined?1:o.o})}
+function add(parent,geo,m,x,y,z){var me=new THREE.Mesh(geo,m);me.position.set(x||0,y||0,z||0);me.castShadow=true;me.receiveShadow=true;parent.add(me);return me}
+function box(p,w,h,d,m,x,y,z){return add(p,new THREE.BoxGeometry(w,h,d),m,x,y,z)}
+var room=new THREE.Group();scene.add(room);
+function plankTex(){var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,256);for(var i=0;i<6;i++){g.fillStyle=i%2?'rgba(0,0,0,.05)':'rgba(255,255,255,.12)';g.fillRect(0,i*42.6,256,42.6);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,i*42.6,256,2)}var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+mats.fl=mat('#E5C592');mats.fl.map=plankTex();
+mats.wl=mat('#F4E6CF');mats.wr=mat('#FBF1DF');mats.sofa=mat('#DE6F54');mats.rug=mat('#F0AE94');
+mats.glass=mat('#FFE59A',{e:'#FFE59A',ei:1,r:.3});mats.orb=mat('#FFC83D',{e:'#FFC83D',ei:1.2});
+var wood=mat('#B98355'),woodD=mat('#8E6240'),white=mat('#FFFFFF');
+box(room,6.4,.2,6.4,mats.fl,0,-.1,0);
+box(room,6.4,4.6,.2,mats.wr,0,2.3,-3.1);
+box(room,.2,4.6,6.4,mats.wl,-3.1,2.3,0);
+box(room,6.4,.25,.1,mat('#D9C2A5'),0,.125,-2.98);box(room,.1,.25,6.4,mat('#D9C2A5'),-2.98,.125,0);
+// Teppich
+var rug=add(room,new THREE.CylinderGeometry(1.9,1.9,.03,48),mats.rug,.2,.02,.5);rug.castShadow=false;
+add(room,new THREE.CylinderGeometry(1.4,1.4,.035,48),mat('#FFFFFF',{o:.25,t:true}),.2,.03,.5).castShadow=false;
+// Fenster
+var winG=new THREE.Group();room.add(winG);
+box(winG,2.3,1.9,.1,white,.2,2.55,-2.96);
+box(winG,2.0,1.6,.04,mats.glass,.2,2.55,-2.9);
+box(winG,.06,1.6,.06,white,.2,2.55,-2.86);box(winG,2.0,.06,.06,white,.2,2.55,-2.86);
+var orb=add(winG,new THREE.CircleGeometry(.24,24),mats.orb,.65,2.85,-2.87);orb.castShadow=false;
+var stars=new THREE.Group();winG.add(stars);for(var i=0;i<9;i++){var st=add(stars,new THREE.CircleGeometry(.025+.01*(i%3),6),mat('#fff',{e:'#fff',ei:1}),-.5+Math.random()*1.4,2.0+Math.random()*1.1,-2.87);st.castShadow=false}
+mats.curt=mat('#E8765C');box(winG,.35,2.2,.16,mats.curt,-1.18,2.55,-2.88);box(winG,.35,2.2,.16,mats.curt,1.58,2.55,-2.88);
+winG.userData.feature='presence';
+// Sofa
+var sofa=new THREE.Group();room.add(sofa);sofa.userData.feature='presence';
+box(sofa,2.4,.5,.95,mats.sofa,.2,.25,-2.25);box(sofa,2.4,.95,.35,mats.sofa,.2,.75,-2.8);box(sofa,.3,.8,1.0,mats.sofa,-.85,.4,-2.25);box(sofa,.3,.8,1.0,mats.sofa,1.25,.4,-2.25);
+box(sofa,.6,.4,.18,mat('#FFD27A'),-.35,.75,-2.55).rotation.z=.15;box(sofa,.5,.4,.18,mat('#F4B8A8'),.95,.75,-2.55).rotation.z=-.12;
+function person(col,hair){var g=new THREE.Group();var b=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.3,6,12),mat(col));b.position.y=.5;b.castShadow=true;g.add(b);
+ var h=new THREE.Mesh(new THREE.SphereGeometry(.2,18,18),mat('#FFE0C2'));h.position.y=1.0;h.castShadow=true;g.add(h);
+ var hr=new THREE.Mesh(new THREE.SphereGeometry(.215,18,18,0,Math.PI*2,0,Math.PI*.52),mat(hair));hr.position.y=1.03;g.add(hr);
+ [-.07,.07].forEach(function(x){var e=new THREE.Mesh(new THREE.SphereGeometry(.027,8,8),mat('#3A2A20'));e.position.set(x,1.0,.185);g.add(e)});return g}
+var noah=person('#4ECDC4','#3B2A20');noah.position.set(-.25,.45,-2.2);room.add(noah);noah.userData.feature='presence';
+var mila=person('#FF6B6B','#7A3B2E');mila.position.set(.65,.45,-2.2);room.add(mila);mila.userData.feature='presence';
+var milaMats=[];mila.traverse(function(o){if(o.material)milaMats.push(o.material)});
+// Couchtisch + Konsole
+var tbl=new THREE.Group();room.add(tbl);tbl.userData.feature='games';
+box(tbl,1.6,.12,.95,wood,.2,.4,.25);[[-.55,-.2],[.95,-.2],[-.55,.7],[.95,.7]].forEach(function(p){box(tbl,.1,.4,.1,woodD,p[0]-.0+.0,.2,p[1]+.0)});
+box(tbl,.6,.1,.4,mat('#2F2A2A'),.05,.51,.25);box(tbl,.22,.07,.16,mat('#FF6B6B'),.7,.49,.3);box(tbl,.2,.07,.16,mat('#4ECDC4'),.7,.49,.05);
+// Bücherregal
+var shelf=new THREE.Group();room.add(shelf);shelf.userData.feature='quiz';
+box(shelf,.7,3.5,2.3,wood,-2.7,1.75,-.7);box(shelf,.1,3.3,2.1,mat('#5C4030'),-2.4,1.75,-.7);
+var bc=['#B8441C','#1A6B99','#F4B942','#4ECDC4','#FF6B6B','#5B3A63','#6FAE8A'];
+[.3,1.35,2.45].forEach(function(y,ri){var z=-1.7,j=0;while(z<.25){var w=.1+((j*7+ri*3)%4)*.035,h=.7+((j*5+ri)%3)*.07;box(shelf,.38,h,w,mat(bc[(j+ri*2)%7]),-2.3,y+h/2+.05,z+w/2);z+=w+.012;j++}box(shelf,.5,.06,2.2,woodD,-2.4,y-.02,-.7)});
+// Pinnwand
+var pin=new THREE.Group();room.add(pin);pin.userData.feature='dates';
+box(pin,.1,1.7,2.1,wood,-2.98,2.45,1.6);box(pin,.06,1.5,1.9,mat('#C99A63'),-2.92,2.45,1.6);
+[['#FFFFFF',.2,.6,.5,.7],['#FFD9C9',-.5,.1,.6,.5],['#BFE3F5',.55,-.4,.5,.55],['#FFE59A',-.2,-.35,.45,.5]].forEach(function(c,i){var m=box(pin,.03,c[3]*1.0,c[4]*1.0,mat(c[0]),-2.88,2.45+c[1],1.6+c[2]*.8);m.rotation.x=(i%2?.08:-.07);box(pin,.04,.07,.07,mat('#B8441C'),-2.86,2.45+c[1]+c[3]*.42,1.6+c[2]*.8)});
+// Kalender
+var cal=new THREE.Group();room.add(cal);cal.userData.feature='calendar';
+box(cal,.95,1.25,.06,white,-1.75,2.5,-2.95);box(cal,.95,.38,.07,mat('#B8441C'),-1.75,2.99,-2.94);[-.25,.25].forEach(function(x){[-.1,.2].forEach(function(y){box(cal,.14,.14,.07,mat('#E6DFD4'),-1.75+x,2.35+y,-2.92)})});box(cal,.16,.16,.08,mat('#FF627E'),-1.5,2.1,-2.91);
+// Fotorahmen
+var pho=new THREE.Group();room.add(pho);pho.userData.feature='photos';
+box(pho,.95,1.15,.07,white,2.05,2.6,-2.95);box(pho,.8,1.0,.08,mat('#8EC9D9'),2.05,2.6,-2.93);box(pho,.8,.38,.09,mat('#6FAE8A'),2.05,2.29,-2.92);
+box(pho,.7,.9,.07,white,2.85,2.3,-2.95).rotation.z=.04;box(pho,.58,.76,.08,mat('#F4B8A8'),2.85,2.3,-2.93).rotation.z=.04;
+// Sideboard + Plattenspieler
+var sb=new THREE.Group();room.add(sb);sb.userData.feature='music';
+box(sb,1.7,1.0,.85,wood,2.1,.5,-2.55);box(sb,1.2,.16,.65,mat('#F2E8D8'),1.85,1.08,-2.55);
+var disc=add(sb,new THREE.CylinderGeometry(.27,.27,.03,32),mat('#1D1B19',{r:.4}),1.85,1.19,-2.55);add(sb,new THREE.CylinderGeometry(.09,.09,.035,16),mat('#B8441C'),1.85,1.2,-2.55);
+var arm=box(sb,.04,.04,.4,mat('#BBB'),2.2,1.25,-2.45);arm.rotation.y=.5;
+var pot=box(room,.4,.35,.4,mat('#C86B3C'),2.72,1.17,-2.55);[[0,.45,0,.22],[-.14,.38,.04,.16],[.14,.38,-.03,.16]].forEach(function(l){var s=add(room,new THREE.SphereGeometry(l[3],12,12),mat('#5E9E6E'),2.72+l[0],1.17+l[1],-2.55+l[2]);s.scale.y=1.5});
+// Stehlampe mit Herz
+var lamp=new THREE.Group();room.add(lamp);lamp.userData.feature='ping';
+add(lamp,new THREE.CylinderGeometry(.25,.28,.1,20),mat('#6B5A4A'),-2.3,.05,2.3);add(lamp,new THREE.CylinderGeometry(.04,.04,2.2,10),mat('#6B5A4A'),-2.3,1.15,2.3);
+var shade=add(lamp,new THREE.CylinderGeometry(.34,.46,.62,24,1,true),mat('#FF8FA3',{e:'#FF627E',ei:.6}),-2.3,2.4,2.3);shade.material.side=THREE.DoubleSide;
+var hs=new THREE.Shape();hs.moveTo(0,-.5);hs.bezierCurveTo(-.9,.1,-.5,.8,0,.35);hs.bezierCurveTo(.5,.8,.9,.1,0,-.5);
+var heart=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.25,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3}),mat('#FF627E',{e:'#FF627E',ei:.7,r:.4}));heart.scale.set(.3,.3,.3);heart.position.set(-2.3,3.0,2.3);lamp.add(heart);
+// Beistelltisch + Brief
+var mt=new THREE.Group();room.add(mt);mt.userData.feature='mail';
+box(mt,.9,.65,.9,wood,2.1,.325,1.9);var letter=new THREE.Group();letter.position.set(2.1,.72,1.9);mt.add(letter);box(letter,.6,.05,.42,white,0,0,0);var seal=add(letter,new THREE.CylinderGeometry(.06,.06,.03,16),mat('#B8441C'),0,.04,0);
+var envNew=new THREE.Group();envNew.visible=false;box(envNew,.5,.05,.34,mat('#FFF7E8'),0,0,0);add(envNew,new THREE.CylinderGeometry(.05,.05,.03,16),mat('#FF627E',{e:'#FF627E',ei:.4}),0,.04,0);envNew.position.set(.25,.8,.55);room.add(envNew);
+// Herz-Partikel
+var heartTex=(function(){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');g.fillStyle='#FF627E';g.beginPath();g.moveTo(32,56);g.bezierCurveTo(-8,30,12,2,32,20);g.bezierCurveTo(52,2,72,30,32,56);g.fill();return new THREE.CanvasTexture(c)})();
+var parts=[];
+function burst(origin,n){for(var i=0;i<n;i++){var s=new THREE.Sprite(new THREE.SpriteMaterial({map:heartTex,transparent:true,depthTest:false}));s.position.copy(origin).add(new THREE.Vector3((Math.random()-.5)*.6,Math.random()*.3,(Math.random()-.5)*.6));var k=.25+Math.random()*.3;s.scale.set(k,k,k);s.userData={v:new THREE.Vector3((Math.random()-.5)*.6,1.2+Math.random()*1.2,(Math.random()-.5)*.6),life:1+Math.random()*.6,age:0};scene.add(s);parts.push(s)}}
+
+/* ---------- Hotspots ---------- */
+var FEATURES={
+ quiz:{label:'Quiz',icon:'qmark',anchor:[-2.7,3.9,-.7],cam:{yaw:.85,pitch:.35,r:11,t:[-2,2,-.5]}},
+ dates:{label:'Dates',icon:'pin',anchor:[-2.9,3.9,.9],cam:{yaw:.9,pitch:.3,r:11,t:[-2,2.2,1.4]}},
+ games:{label:'Spiele',icon:'gamepad',anchor:[.2,2.0,.25],cam:{yaw:.7,pitch:.7,r:11,t:[.2,.6,.3]}},
+ calendar:{label:'Treffen',icon:'calendar',anchor:[-1.75,3.5,-2.9],cam:{yaw:.5,pitch:.3,r:11,t:[-1.2,2.5,-2.5]}},
+ photos:{label:'Momente',icon:'photo',anchor:[1.9,3.45,-2.9],cam:{yaw:.6,pitch:.3,r:11,t:[2,2.4,-2.5]}},
+ music:{label:'Musik',icon:'music',anchor:[1.85,1.8,-2.55],cam:{yaw:.55,pitch:.45,r:10,t:[1.9,1.2,-2.4]}},
+ mail:{label:'Brief',icon:'mail',anchor:[2.1,.95,1.9],cam:{yaw:.8,pitch:.5,r:10.5,t:[1.8,.6,1.5]}},
+ ping:{label:'Anpingen',icon:'heart',anchor:[-2.3,2.2,2.3],cam:{yaw:.8,pitch:.4,r:11,t:[-1.8,2,2]},fill:1},
+ presence:{label:'Hier',icon:'sun',anchor:[.2,4.1,-2.9],cam:{yaw:.7,pitch:.35,r:11,t:[.2,1.8,-1.5]}}
+};
+var hsLayer=$('#hs');
+Object.keys(FEATURES).forEach(function(k){var f=FEATURES[k];f.v=new THREE.Vector3(f.anchor[0],f.anchor[1],f.anchor[2]);var e=document.createElement('div');e.className='hs'+(k==='ping'?' pulse':'');e.innerHTML='<div class="b">'+ic(f.icon,22,'currentColor',f.fill)+'</div><div class="t">'+f.label+'</div>';e.addEventListener('click',function(ev){ev.stopPropagation();openFeature(k)});hsLayer.appendChild(e);f.el=e});
+
+/* ---------- Orbit / Picking ---------- */
+var drag=null,ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),focused=null;
+canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:goal.yaw,pitch:goal.pitch,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',function(e){if(!drag)return;var sc=phone.getBoundingClientRect().width/412;var dx=(e.clientX-drag.x)/sc,dy=(e.clientY-drag.y)/sc;if(Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;canvas.classList.add('drag')}if(drag.moved&&!focused){goal.yaw=Math.max(.05,Math.min(1.5,drag.yaw-dx*.006));goal.pitch=Math.max(.25,Math.min(1.05,drag.pitch+dy*.004))}});
+canvas.addEventListener('pointerup',function(e){canvas.classList.remove('drag');if(drag&&!drag.moved){var r=canvas.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);var hits=ray.intersectObjects(room.children,true);for(var i=0;i<hits.length;i++){var o=hits[i].object;while(o){if(o.userData&&o.userData.feature){openFeature(o.userData.feature);drag=null;return}o=o.parent}}}drag=null});
+canvas.addEventListener('wheel',function(e){e.preventDefault();goal.r=Math.max(10,Math.min(19,goal.r+e.deltaY*.01))},{passive:false});
+
+/* ---------- Modus (Anwesenheit) ---------- */
+var cur={wl:new THREE.Color(MODES.here.wl),wr:new THREE.Color(MODES.here.wr),fl:new THREE.Color(MODES.here.fl),sun:new THREE.Color(MODES.here.sun),glass:new THREE.Color(MODES.here.glass),orb:new THREE.Color(MODES.here.orb),sofa:new THREE.Color(MODES.here.sofa),rug:new THREE.Color(MODES.here.rug),sunI:MODES.here.sunI,hemi:MODES.here.hemi,lamp:MODES.here.lamp,ghost:MODES.here.ghost,star:0};
+var tgt={},T=new THREE.Color();
+function setMode(m,quiet){mode=m;var M=MODES[m];$$('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});
+ $('#hTitle').textContent=M.title;$('#hSub').textContent=M.sub;$('#pTitle').textContent=M.ptitle;$('#pSub').textContent=M.psub;$('#pDot').style.background=M.dot;
+ $('#avm').style.opacity=m==='away'?.45:1;$('#avm').style.borderColor=m==='away'?'var(--bg)':M.ring;
+ $('#scene').style.background=M.sky;['#status','#header','#hint'].forEach(function(s){$(s).style.color=M.txt});
+ FEATURES.presence.el.querySelector('.b').innerHTML=ic(m==='away'?'moon':'sun',22);FEATURES.presence.el.querySelector('.t').textContent={here:'Hier',online:'Online',away:'Weg'}[m];
+ FEATURES.presence.el.querySelector('.b').style.background={here:'#FFE59A',online:'#FFC6B5',away:'#2F3A5C'}[m];FEATURES.presence.el.querySelector('.b').style.color=m==='away'?'#FFE59A':'var(--ink)';
+ if(!quiet)toast(ic(m==='away'?'moon':'sun',20)+'<span>'+M.ptitle+'</span>')}
+$$('#seg button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m)})});
+function lerpC(a,hex,k){T.set(hex);a.lerp(T,k)}
+
+/* ---------- Render-Schleife ---------- */
+var clock=new THREE.Clock(),playing=false;
+function frame(){requestAnimationFrame(frame);var t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.05),M=MODES[mode],k=.06;
+ view.yaw+=(goal.yaw-view.yaw)*.09;view.pitch+=(goal.pitch-view.pitch)*.09;view.r+=(goal.r-view.r)*.09;view.t.lerp(goal.t,.09);placeCam();
+ lerpC(cur.wl,M.wl,k);lerpC(cur.wr,M.wr,k);lerpC(cur.fl,M.fl,k);lerpC(cur.sun,M.sun,k);lerpC(cur.glass,M.glass,k);lerpC(cur.orb,M.orb,k);lerpC(cur.sofa,M.sofa,k);lerpC(cur.rug,M.rug,k);
+ cur.sunI+=(M.sunI-cur.sunI)*k;cur.hemi+=(M.hemi-cur.hemi)*k;cur.lamp+=(M.lamp-cur.lamp)*k;cur.ghost+=(M.ghost-cur.ghost)*k;cur.star+=(M.star-cur.star)*k;
+ mats.wl.color.copy(cur.wl);mats.wr.color.copy(cur.wr);mats.fl.color.copy(cur.fl);mats.glass.color.copy(cur.glass);mats.glass.emissive.copy(cur.glass);mats.orb.color.copy(cur.orb);mats.orb.emissive.copy(cur.orb);mats.sofa.color.copy(cur.sofa);mats.rug.color.copy(cur.rug);mats.curt.color.copy(cur.sofa).offsetHSL(0,.0,.12);
+ sun.color.copy(cur.sun);sun.intensity=cur.sunI;hemi.intensity=cur.hemi;lampL.intensity=cur.lamp*1.1;winL.intensity=mode==='away'?.15:.9;winL.color.copy(cur.glass);
+ stars.visible=cur.star>.5;
+ milaMats.forEach(function(m){m.transparent=true;m.opacity=1-cur.ghost*.72;m.depthWrite=cur.ghost<.3});
+ mila.position.y=.45+Math.sin(t*1.6)*.015*(mode==='away'?0:1)+(mode==='away'?-.05:0);noah.position.y=.45+Math.sin(t*1.5+1)*.015;mila.rotation.z=mode==='online'?Math.sin(t*2)*.05:0;
+ heart.rotation.y=t*1.2;var hp=1+Math.sin(t*3)*.08;heart.scale.set(.3*hp,.3*hp,.3*hp);shade.material.emissiveIntensity=.5+Math.sin(t*3)*.25;
+ letter.position.y=.72+Math.sin(t*2.2)*.03;envNew.position.y=.84+Math.sin(t*2)*.03;
+ if(playing)disc.rotation.y+=dt*3;else disc.rotation.y+=dt*.4;
+ for(var i=parts.length-1;i>=0;i--){var p=parts[i],u=p.userData;u.age+=dt;p.position.addScaledVector(u.v,dt);p.material.opacity=Math.max(0,1-u.age/u.life);if(u.age>u.life){scene.remove(p);parts.splice(i,1)}}
+ renderer.render(scene,cam);
+ var rect=canvas.getBoundingClientRect(),sc=412/rect.width;
+ Object.keys(FEATURES).forEach(function(k){var f=FEATURES[k],v=f.v.clone().project(cam);f.el.style.left=((v.x*.5+.5)*W)+'px';f.el.style.top=((-v.y*.5+.5)*H)+'px';f.el.style.opacity=focused&&focused!==k?0:1;f.el.style.pointerEvents=focused?'none':'auto'})}
+frame();
+
+/* ---------- UI-Helfer ---------- */
+var toastT;function toast(h){var e=$('#toast');e.innerHTML=h;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on')},2600)}
+function sheet(title,fn,color){$('#sTitle').textContent=title;var b=$('#body');b.innerHTML='';fn(b);$('#sheet').classList.add('on');$('#shade').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#shade').classList.remove('on');focused=null;goal.yaw=Math.PI/4;goal.pitch=.5;goal.r=16.8;goal.t.set(0,1.5,0);setNav(0);stopMusic()}
+$('#sClose').innerHTML=ic('x',22);$('#shade').addEventListener('click',closeSheet);$('#sClose').addEventListener('click',closeSheet);
+function h(html,cls,parent,attrs){var d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;if(attrs)Object.keys(attrs).forEach(function(k){d.style[k]=attrs[k]});parent.appendChild(d);return d}
+function av(c,s){return '<div class="av" style="width:'+s+'px;height:'+s+'px;background:var(--'+c+');font-size:'+Math.round(s*.46)+'px">'+(c==='noah'?'N':'M')+'</div>'}
+function btn(parent,html,cls,fn){var b=document.createElement('button');b.className='btn '+(cls||'');b.innerHTML=html;b.addEventListener('click',fn);parent.appendChild(b);return b}
+function bar(cur,tot){return '<div style="display:flex;align-items:center;gap:10px"><div class="bar"><i style="width:'+Math.round(cur/tot*100)+'%"></i></div><span class="chip" style="background:var(--creamHi);color:var(--ink);height:28px">'+cur+' / '+tot+'</span></div>'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function now(tz){return new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date())}
+
+/* ---------- Features ---------- */
+function openFeature(k){
+ var f=FEATURES[k];focused=k;var c=f.cam;goal.yaw=c.yaw;goal.pitch=c.pitch;goal.r=c.r;goal.t.set(c.t[0],c.t[1],c.t[2]);
+ setNav({games:1,dates:2,photos:3}[k]||0);
+ ({quiz:fQuiz,dates:fDates,games:fGames,calendar:fCal,photos:fPhotos,music:fMusic,mail:fMail,ping:fPing,presence:fPresence})[k]();
+}
+function fQuiz(){sheet('Quiz',function(b){
+ var hero=h('<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:800;font-size:12px;letter-spacing:.3em;color:#CDE8F8">TAGESFRAGE</span><span class="chip" style="background:rgba(255,255,255,.2);color:#fff">'+ic('flame',16)+'12 Tage</span></div><div class="fd" style="font-size:24px;font-weight:600;margin:10px 0 12px">Welches Lied beschreibt unsere Woche?</div>','',b,{background:'var(--primary)',color:'#fff',borderRadius:'28px',padding:'20px'});
+ btn(hero,'Antworten','soft sm',function(){tot()});
+ var t1=h('<div class="ic">🔀</div><div style="flex:1"><b>This or That</b><span>4 Fragen · 1 Min.</span></div>'+ic('chev'),'tile',b,{background:'var(--accentC)'});t1.onclick=tot;
+ var t2=h('<div class="ic">🧠</div><div style="flex:1"><b>Wie gut kennst du mich?</b><span>Rate Milas Antworten</span></div>'+ic('chev'),'tile',b,{background:'#CFF3EF'});t2.onclick=wgkd;
+ h('Mehr Pakete','lbl',b);var ch=h('','',b,{display:'flex',gap:'8px',flexWrap:'wrap'});['✈️ Reisen','🍳 Essen','⭐ Zukunft','🫶 Kuscheln','🌙 Spät abends'].forEach(function(x){h(x,'chip',ch,{background:'var(--creamHi)',color:'var(--ink)',height:'36px'})})})}
+function tot(){var P=[['🏖️','Strandurlaub','🏔️','Berghütte'],['🥞','Süßes Frühstück','🥓','Herzhaftes Frühstück'],['🎬','Film','📺','Serie'],['🦉','Nachteule','🌅','Frühaufsteher']],mil=[0,1,0,1],i=0,same=0,log=[];
+ function step(){sheet('This or That',function(b){if(i>=P.length){var pc=Math.round(same/P.length*100);h(bar(P.length,P.length),'',b);h('<div class="ring" style="background:conic-gradient(var(--noah) '+pc*3.6+'deg,var(--creamHi) 0)"><i></i><b>'+pc+'%</b></div>','',b);h('Ihr tickt fast gleich.','big',b);log.forEach(function(l){h('<div style="flex:1"><b>'+l.q+'</b><span>Noah: '+l.a+' · Mila: '+l.m+'</span></div>'+(l.same?ic('check',22,'#2a9d8f'):ic('x',22,'#c0392b')),'lrow',b)});btn(b,'Nochmal','',function(){i=0;same=0;log=[];step()});return}
+  var p=P[i];h(bar(i+1,P.length),'',b);h('Was ist dir lieber?','big',b);var sel=false;
+  [0,1].forEach(function(n){var d=h('<div class="e">'+p[n*2]+'</div>'+p[n*2+1],'pick',b,{background:n?'#BFE3F5':'#FFD27A'});d.onclick=function(){if(sel)return;sel=true;d.classList.add('sel');var m=mil[i],same_=m===n;if(same_)same++;log.push({q:p[0+0]+' '+p[1]+' / '+p[3],a:p[n*2+1],m:p[m*2+1],same:same_});var o=$$('.pick',b)[m];o.classList.add('mil');setTimeout(function(){h(same_?'<b style="font:600 22px var(--fd)">Match! 💞</b>':'<b style="font:600 22px var(--fd)">Unterschiedlich 😄</b>','mut',b);setTimeout(function(){i++;step()},900)},500)}});
+  h('Mila sieht deine Wahl erst, wenn du dich entschieden hast.','mut',b)})}
+ step()}
+function wgkd(){var Q=[['Was isst Mila bei Heimweh zuerst?',['Nudeln mit Pesto','Schokolade','Toast mit Honig','Suppe'],2],['Milas Lieblingsort in Erfurt?',['Domplatz','Krämerbrücke','Egapark','Altstadt-Café'],1],['Was macht Mila morgens zuerst?',['Kaffee kochen','Dich anschreiben','Joggen','Snoozen'],3]],i=0,score=0;
+ function step(){sheet('Wie gut kennst du Mila?',function(b){if(i>=Q.length){h(av('mila',96),'',b,{alignSelf:'center'});h(score+' von '+Q.length,'big',b,{fontSize:'48px'});h('<span class="chip" style="background:var(--gold);color:var(--ink)">'+ic('star',16)+(score>=2?'Seelenverwandt':'Da geht noch was')+'</span>','',b,{alignSelf:'center'});btn(b,'Revanche','dark',function(){i=0;score=0;step()});return}
+  var q=Q[i];h(bar(i+1,Q.length),'',b);h('<div class="lbl" style="letter-spacing:.3em;color:var(--primary)">FRAGE '+(i+1)+'</div><div class="fd" style="font-size:26px;font-weight:600;margin-top:6px">'+q[0]+'</div>','',b,{background:'var(--primaryC)',borderRadius:'28px',padding:'22px'});var done=false;
+  q[1].forEach(function(o,n){var d=h('<b>'+'ABCD'[n]+'</b>'+o,'opt',b);d.onclick=function(){if(done)return;done=true;var ok=n===q[2];if(ok)score++;d.classList.add(ok?'ok':'no');if(!ok)$$('.opt',b)[q[2]].classList.add('ok');toast(ok?'Richtig! +10':'Knapp daneben: '+q[1][q[2]]);setTimeout(function(){i++;step()},1100)}})})}
+ step()}
+function fGames(){sheet('Spielen',function(b){
+ var hd=h('<div class="lbl" style="letter-spacing:.3em;color:#E9D5EE">WOCHENDUELL</div><div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0">'+av('noah',56)+'<span class="fd" style="font-size:16px;color:#E9D5EE">gegen</span>'+av('mila',56)+'</div><div style="display:flex;justify-content:space-between" class="fd"><span style="font-size:30px;font-weight:600;margin-left:18px">14</span><span style="font-size:30px;font-weight:600;margin-right:18px">12</span></div><div style="font-weight:600;font-size:14px;color:#E9D5EE;margin-top:6px">Noch 2 Tage. Der Verlierer plant das nächste Date.</div>','',b,{background:'var(--plum)',color:'#fff',borderRadius:'28px',padding:'20px'});
+ [['🎨','Doodle zu zweit','Einer zeichnet, der andere rät','#FFE7B8',doodle],['🃏','Memory mit euren Fotos','Gemeinsam Paare finden','#CFF3EF',memory],['🙋','Wer von uns eher …?','Lustige Fragen, ehrliche Antworten','var(--accentC)',wer]].forEach(function(g){var t=h('<div class="ic">'+g[0]+'</div><div style="flex:1"><b>'+g[1]+'</b><span>'+g[2]+'</span></div>'+ic('chev'),'tile',b,{background:g[3]});t.onclick=g[4]});
+ var q=h('<div class="ic">🧠</div><div style="flex:1"><b>Quiz</b><span>This or That und mehr</span></div>'+ic('chev'),'tile',b,{background:'var(--primaryC)'});q.onclick=fQuiz})}
+function memory(){var E=['🌅','☕','🎵','🎬','✈️','🍕'],cards=shuffle(E.concat(E)),open=[],moves=0,found=0,lock=false;
+ sheet('Memory',function(b){h('<div style="display:flex;align-items:center;gap:10px">'+av('mila',34)+'<b class="fd" style="font-size:17px;font-weight:600;flex:1">Mila schaut zu</b><span class="chip" id="mv" style="background:var(--creamHi);color:var(--ink)">0 Züge</span></div>','',b,{background:'var(--cream)',borderRadius:'22px',padding:'10px 14px'});
+ var g=h('','grid4',b);cards.forEach(function(e,i){var d=h(ic('heart',30,'#fff',1),'mem',g);d.onclick=function(){if(lock||d.classList.contains('up')||d.classList.contains('done'))return;d.classList.add('up');d.textContent=e;open.push({d:d,e:e});if(open.length===2){moves++;$('#mv').textContent=moves+' Züge';lock=true;var a=open[0],c=open[1];if(a.e===c.e){a.d.classList.add('done');c.d.classList.add('done');found++;open=[];lock=false;if(found===6){setTimeout(function(){sheet('Geschafft!',function(b){h('🏆','big',b,{fontSize:'90px'});h('Gemeinsam geschafft!','big',b);h('12 Karten in '+moves+' Zügen. Neues Foto freigeschaltet.','mut',b);btn(b,'Nochmal','dark',memory)})},500)}}else setTimeout(function(){[a,c].forEach(function(x){x.d.classList.remove('up');x.d.innerHTML=ic('heart',30,'#fff',1)});open=[];lock=false},800)}}});
+ h('Tippe zwei Karten. Gleiche Fotos bleiben offen.','mut',b)})}
+function wer(){var Q=['verschläft eher den Wecker?','vergisst eher den Jahrestag?','kocht eher für beide?','weint eher bei Filmen?'],i=0;
+ function step(){sheet('Wer von uns …',function(b){if(i>=Q.length){h('Fertig! 🎉','big',b);h('Ihr habt 4 Fragen beantwortet: 3× einig.','mut',b);btn(b,'Nochmal','dark',function(){i=0;step()});return}
+  h(bar(i+1,Q.length),'',b);h(Q[i],'big',b,{fontSize:'30px',padding:'10px 0'});var r=h('','',b,{display:'flex',gap:'14px'}),done=false;
+  [['noah','Ich','#CFF3EF'],['mila','Mila','#FFDBDB']].forEach(function(p){var d=h(av(p[0],100)+'<span>'+p[1]+'</span>','pick',r,{background:p[2],flex:1,minHeight:'250px'});d.onclick=function(){if(done)return;done=true;var m=Math.random()<.65?p[0]:(p[0]==='noah'?'mila':'noah');d.classList.add('sel');h(m===p[0]?'Beide sagen: '+(p[0]==='noah'?'Noah':'Mila')+'! 🙌':'Ihr seid unterschiedlicher Meinung 😄','mut',b);setTimeout(function(){i++;step()},1400)}});
+  h('Beide wählen geheim. Dann wird aufgedeckt.','mut',b)})}
+ step()}
+function doodle(){sheet('Doodle zu zweit',function(b){
+ h('<span style="font-weight:800;font-size:11px;letter-spacing:.3em;color:#E4E2DF">DEIN WORT</span><span class="fd" style="font-size:22px;font-weight:600">Eiffelturm</span><span style="flex:1"></span><span class="chip">'+ic('clock',16)+'0:42</span>','',b,{background:'var(--ink)',color:'#fff',borderRadius:'20px',padding:'12px 16px',display:'flex',alignItems:'center',gap:'10px'});
+ var cv=document.createElement('canvas');cv.className='cv';cv.width=744;cv.height=560;b.appendChild(cv);var g=cv.getContext('2d');g.lineCap='round';g.lineJoin='round';g.lineWidth=10;var col='#1D1B19',dn=false;
+ function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*744,(e.clientY-r.top)/r.height*560]}
+ cv.onpointerdown=function(e){dn=true;var p=pt(e);g.strokeStyle=col;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+.1,p[1]);g.stroke();cv.setPointerCapture(e.pointerId)};cv.onpointermove=function(e){if(!dn)return;var p=pt(e);g.lineTo(p[0],p[1]);g.stroke()};cv.onpointerup=function(){dn=false};
+ var sw=h('','sw',b);['#1D1B19','#B8441C','#1A6B99','#4ECDC4','#F4B942'].forEach(function(c){var x=document.createElement('button');x.style.background=c;x.onclick=function(){col=c};sw.appendChild(x)});
+ btn(b,ic('check',20)+'Fertig – Mila rät','',function(){toast('🎉 Mila: „Eiffelturm!“ in 18 Sek. · +20 Punkte')})})}
+function fDates(){var D=[['🍳','Gleichzeitig kochen per Video','Online · 90 Min. · gratis','#FFE7B8'],['🎬','Film gleichzeitig starten','Online · 2 Std.','#BFE3F5'],['🌌','Sterne gucken, 6 Std. versetzt','Online · 45 Min.','#E9D5EE'],['☕','Frühstück per Videocall','Online · 30 Min.','#FFDBCF'],['✈️','Überraschungsbesuch planen','Treffen · Wiedersehen','#D9F0D0']],i=0,plan=[];
+ function step(){sheet('Date-Ideen',function(b){h('<span class="chip" style="background:var(--primaryC);color:var(--primary)">'+ic('users',16)+'Mila swipet auch</span>','',b,{alignSelf:'flex-end'});
+  if(i>=D.length){h('Alle Ideen durch 🎉','big',b);h('Eure Dates: '+(plan.length?plan.join(', '):'noch keine'),'mut',b);btn(b,'Nochmal','dark',function(){i=0;step()});return}
+  var d=D[i],st=h('','stack',b);var c=h('<div class="em">'+d[0]+'</div><div style="display:flex;gap:8px"><span class="chip" style="background:#fff;color:var(--ink);height:28px">'+d[2]+'</span></div><h3>'+d[1]+'</h3><p>Gleiches Rezept, zwei Küchen. Wer hat’s besser hinbekommen?</p>','dc',st,{background:d[3]});
+  var r=h('','',b,{display:'flex',justifyContent:'center',gap:'28px',alignItems:'center'});
+  function go(like){c.style.transform='translateX('+(like?'':'-')+'420px) rotate('+(like?12:-12)+'deg)';c.style.opacity=0;if(like){plan.push(d[1]);setTimeout(function(){sheet('Date-Match!',function(b){h('<div style="display:flex;justify-content:center">'+av('noah',110)+'<div style="margin-left:-14px">'+av('mila',110)+'</div></div>','',b);h('Date-Match! 💞','big',b,{fontSize:'36px'});h('<div class="ic">'+d[0]+'</div><b>'+d[1]+'</b>','tile',b,{background:d[3]});h('Vorschlag: Fr 20:00 Erfurt = 14:00 New York','mut',b);btn(b,ic('calendar',20)+'Termin eintragen','',function(){toast('📅 Eingetragen: Fr 20:00 · '+d[1]);i++;step()});btn(b,'Weiter swipen','ghost',function(){i++;step()})});burst(new THREE.Vector3(-2.9,3,1.6),14)},350)}else setTimeout(function(){i++;step()},300)}
+  var n=h(ic('x',32,'var(--muted)'),'',r,{width:'68px',height:'68px',borderRadius:'50%',background:'#fff',border:'2px solid var(--outline)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'});n.onclick=function(){go(false)};
+  var y=h(ic('heart',32,'#fff',1),'',r,{width:'68px',height:'68px',borderRadius:'50%',background:'var(--accent)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',boxShadow:'0 6px 16px rgba(184,68,28,.4)'});y.onclick=function(){go(true)};
+  var sx=0;c.onpointerdown=function(e){sx=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointerup=function(e){var dx=e.clientX-sx;if(dx>60)go(true);else if(dx<-60)go(false)}})}
+ step()}
+var clockT;
+function fCal(){sheet('Wiedersehen',function(b){
+ var hero=h('<div class="fd" style="font-size:88px;font-weight:600;line-height:1">'+daysLeft+'</div><div class="fd" style="font-size:20px;color:#CDE8F8">Tage bis zum Wiedersehen</div><div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px">'+av('noah',52)+'<svg width="180" height="50" viewBox="0 0 180 50"><path d="M4 40 Q 90 -14 176 24" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/></svg>'+av('mila',52)+'</div><span class="chip" style="background:rgba(255,255,255,.2);color:#fff;margin-top:6px">'+ic('pin',16)+'6.300 km · 25. Dezember</span>','',b,{background:'var(--primary)',color:'#fff',borderRadius:'30px',padding:'20px',display:'flex',flexDirection:'column',alignItems:'center'});
+ var z=h('','',b,{display:'flex',gap:'12px'});
+ h('<div style="display:flex;justify-content:space-between;align-items:center">'+av('noah',30)+ic('moon',24)+'</div><div class="fd" id="tz1" style="font-size:30px;font-weight:600">'+now('Europe/Berlin')+'</div><b style="font-size:13px;color:var(--muted)">Erfurt</b>','',z,{flex:1,background:'#E9D5EE',borderRadius:'22px',padding:'14px'});
+ h('<div style="display:flex;justify-content:space-between;align-items:center">'+av('mila',30)+ic('sun',24)+'</div><div class="fd" id="tz2" style="font-size:30px;font-weight:600">'+now('America/New_York')+'</div><b style="font-size:13px;color:var(--muted)">New York</b>','',z,{flex:1,background:'#FFE59A',borderRadius:'22px',padding:'14px'});
+ clearInterval(clockT);clockT=setInterval(function(){var a=$('#tz1'),c=$('#tz2');if(a)a.textContent=now('Europe/Berlin');if(c)c.textContent=now('America/New_York')},5000);
+ h(ic('clock',18)+' 6 Std. Unterschied · beste Zeit für Anrufe: 19–21 Uhr','chip',b,{height:'38px',fontSize:'13px'});
+ h('Wunschkarten für den Besuch','lbl',b);
+ [['Weihnachtsmarkt am Dom','mila','#FFDBDB',1],['Pancakes zum Frühstück','noah','#CFF3EF',1],['Schlittschuh laufen','mila','#FFE7B8',0]].forEach(function(w){var r=h(av(w[1],34)+'<b class="fd" style="flex:1;font-size:18px;font-weight:500">'+w[0]+'</b><div class="hb" style="width:40px;height:40px;border-radius:50%;background:'+(w[3]?'var(--accent)':'#fff')+';display:flex;align-items:center;justify-content:center;cursor:pointer">'+ic('heart',20,w[3]?'#fff':'var(--outline)',w[3])+'</div>','',b,{background:w[2],borderRadius:'22px',padding:'14px',display:'flex',alignItems:'center',gap:'12px'});var on=!!w[3];r.querySelector('.hb').onclick=function(){on=!on;this.style.background=on?'var(--accent)':'#fff';this.innerHTML=ic('heart',20,on?'#fff':'var(--outline)',on);if(on)burst(new THREE.Vector3(-1.75,3,-2.8),6)}})})}
+function fPhotos(){var P=[['🌆','Lissabon','#BFE3F5',200],['🥞','Frühstück','#FFE7B8',150],['💞','Jahrestag','#FFDBCF',150],['✈️','Abflug','#CFF3EF',200],['🎬','Filmabend','#E9D5EE',170],['🏖️','Strand','#D9F0D0',150]];
+ sheet('Momente',function(b){h(av('mila',44)+'<div style="flex:1"><span class="lbl" style="font-size:11px;letter-spacing:.2em;color:#8A2E2E">NEU VON MILA</span><b class="fd" style="display:block;font-size:17px;font-weight:600">Ein Foto aus dem Park</b></div><div style="width:56px;height:56px;border-radius:16px;background:#D9F0D0;display:flex;align-items:center;justify-content:center;font-size:28px">🌳</div>','',b,{background:'#FFDBDB',borderRadius:'24px',padding:'14px',display:'flex',alignItems:'center',gap:'12px'});
+ var g=h('','',b,{display:'flex',gap:'12px'}),c=[h('','',g,{flex:1,display:'flex',flexDirection:'column',gap:'12px'}),h('','',g,{flex:1,display:'flex',flexDirection:'column',gap:'12px'})];
+ P.forEach(function(p,i){var t=h('<div style="font-size:44px">'+p[0]+'</div><b style="font-size:13px">'+p[1]+'</b>','',c[i%2],{background:p[2],height:p[3]+'px',borderRadius:'24px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'6px',cursor:'pointer'});var n=0;t.onclick=function(){n++;toast('❤️ '+p[1]+' · Mila hat '+(n+2)+' Herzen gegeben');burst(new THREE.Vector3(2.2,3,-2.8),5)}});
+ h('Tag 482 · 126 Momente','mut',b)})}
+var audio=null,arpT=null;
+function playMusic(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();var notes=[261.6,329.6,392,523.2,392,329.6],i=0;clearInterval(arpT);arpT=setInterval(function(){var o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.5);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.55)},420)}catch(e){}}
+function stopMusic(){playing=false;clearInterval(arpT)}
+function fMusic(){sheet('Plattenspieler',function(b){
+ var v=h('','vinyl',b);h('Unser Lied','big',b);var st=h('Mila hört gerade mit · 1:42 / 3:36','mut',b);
+ var pr=h('<div class="bar"><i style="width:47%"></i></div>','',b);
+ var r=h('','',b,{display:'flex',justifyContent:'center',gap:'22px',alignItems:'center'});h(ic('shuffle',26,'var(--muted)'),'',r);
+ var pl=h(ic('play',32,'#fff',1),'',r,{width:'68px',height:'68px',borderRadius:'50%',background:'var(--accent)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'});
+ pl.onclick=function(){playing=!playing;v.classList.toggle('play',playing);pl.innerHTML=ic(playing?'pause':'play',32,'#fff',playing);if(playing)playMusic();else stopMusic()};
+ h(ic('heart',26,'var(--accent)',1),'',r);
+ btn(b,ic('users',20)+'Gemeinsam hören','soft',function(){toast('🎧 Mila hört jetzt synchron mit');burst(new THREE.Vector3(1.85,1.6,-2.4),8)});
+ h('Unsere Playlist','lbl',b);[['Dancing in the Dark','noah'],['Home','mila'],['Fix You','mila']].forEach(function(s){h(av(s[1],30)+'<b style="flex:1">'+s[0]+'</b>'+ic('play',20,'var(--outline)'),'lrow',b)})})}
+function fMail(){sheet('Brief ins Zimmer legen',function(b){
+ var ch=h('','',b,{display:'flex',gap:'8px',flexWrap:'wrap'}),ta;
+ [['☀️ Guten Morgen','Guten Morgen, Mila! Heute fühlt sich der Tag mit dir im Kopf kürzer an.'],['🌙 Gute Nacht','Gute Nacht, Mila. Träum was Schönes – ich bin im Zimmer, wenn du aufwachst.'],['💞 Ich vermisse dich','Liebe Mila,\nich vermisse dich heute besonders. Noch '+daysLeft+' Mal schlafen!'],['💪 Du schaffst das','Du schaffst das, Mila. Ich bin ganz bei dir.']].forEach(function(t,i){var c=h(t[0],'chip',ch,{height:'38px',background:i===2?'var(--accentC)':'var(--creamHi)',color:i===2?'var(--accent)':'var(--ink)',cursor:'pointer'});c.onclick=function(){ta.value=t[1]}});
+ ta=document.createElement('textarea');ta.value='Liebe Mila,\nich vermisse dich heute besonders. Noch '+daysLeft+' Mal schlafen!';b.appendChild(ta);
+ var o=h('','',b,{display:'flex',gap:'10px'});h(ic('music',18)+'Sprachnachricht','chip',o,{height:'44px'});h(ic('photo',18)+'Foto','chip',o,{height:'44px'});
+ btn(b,ic('mail',20)+'Brief ins Zimmer legen','',function(){closeSheet();envNew.visible=true;toast(ic('mail',20)+'<span>Brief liegt im Zimmer. Mila findet ihn beim nächsten Besuch.</span>');burst(new THREE.Vector3(.25,1,.55),10)})})}
+function fPing(){var types=[['💗','Herz'],['🌙','Gute Nacht'],['🫶','Vermiss dich'],['☀️','Guten Morgen']],sel=0;
+ sheet('Anpingen',function(b){h('Ein kleiner Gruß, der Mila auf dem Sperrbildschirm erreicht.','mut',b);
+ var w=h('','',b,{display:'flex',justifyContent:'center',padding:'10px 0'});var bt=h(ic('heart',72,'#fff',1),'',w,{width:'150px',height:'150px',borderRadius:'50%',background:'var(--accent)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',boxShadow:'0 0 0 24px rgba(184,68,28,.14),0 0 0 48px rgba(184,68,28,.08),0 12px 30px rgba(184,68,28,.4)',transition:'transform .15s'});
+ bt.onclick=function(){bt.style.transform='scale(.9)';setTimeout(function(){bt.style.transform=''},160);burst(new THREE.Vector3(-2.3,3,2.3),22);toast(types[sel][0]+'<span>'+types[sel][1]+' ist unterwegs – Mila sieht es '+(mode==='away'?'auf dem Sperrbildschirm':'sofort')+'.</span>')};
+ h('Tippe zum Senden.','mut',b);var ch=h('','',b,{display:'flex',gap:'8px',flexWrap:'wrap',justifyContent:'center'});types.forEach(function(t,i){var c=h(t[0]+' '+t[1],'chip',ch,{height:'40px',fontSize:'14px',cursor:'pointer',background:i===sel?'var(--accent)':'#fff',color:i===sel?'#fff':'var(--ink)'});c.onclick=function(){sel=i;$$('.chip',ch).forEach(function(x,j){x.style.background=j===i?'var(--accent)':'#fff';x.style.color=j===i?'#fff':'var(--ink)'})}});
+ h(ic('eye',16)+' Mila ist '+(mode==='away'?'weg':'online')+': '+(mode==='away'?'Push auf dem Sperrbildschirm':'sie sieht es sofort'),'chip',b,{alignSelf:'center',background:'#fff'})})}
+function fPresence(){sheet('Anwesenheit',function(b){
+ h('Wann soll Mila sehen, dass du da bist? Du entscheidest, jederzeit änderbar.','mut',b,{textAlign:'left'});
+ [['here','#F4B942','Hier','App offen: goldenes Licht, ihr sitzt auf dem Sofa'],['online','#FF6B6B','Online','Handy an: Koralle, Sonnenuntergang am Fenster'],['away','#9A93B0','Weg','Nachtzimmer, Mila als Schatten']].forEach(function(m){var d=h('<span class="dot" style="background:'+m[1]+';width:22px;height:22px"></span><div style="flex:1"><b>'+m[2]+'</b><span>'+m[3]+'</span></div>'+(mode===m[0]?ic('check',22,'var(--accent)'):''),'lrow',b,{cursor:'pointer',background:mode===m[0]?'var(--accentC)':'#fff'});d.onclick=function(){setMode(m[0]);fPresence()}});
+ h('Milas Tag (New York)','lbl',b);var tl=h('','',b,{background:'var(--cream)',borderRadius:'24px',padding:'16px'});h('<div style="display:flex;height:30px;border-radius:15px;overflow:hidden"><i style="width:18%;background:#9A93B0"></i><i style="width:12%;background:#FF6B6B"></i><i style="width:27%;background:#F4B942"></i><i style="width:15%;background:#FF6B6B"></i><i style="width:9%;background:#9A93B0"></i><i style="width:19%;background:#F4B942"></i></div><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:8px"><span>6:00</span><span>12:00</span><span>18:00</span><span>jetzt</span></div>','',tl);
+ h(ic('heart',16)+' Gemeinsam hier: heute 2 Std. 10 Min.','chip',b,{height:'36px'})})}
+function fWir(){sheet('Wir',function(b){
+ h('<div style="display:flex;justify-content:center">'+av('noah',84)+'<div style="margin-left:-16px">'+av('mila',84)+'</div></div><div class="fd" style="font-size:24px;font-weight:600;color:#390C00;margin-top:8px">Noah und Mila</div><div class="fd" style="font-size:44px;font-weight:700;color:var(--accent)">Tag 482</div><div style="font-weight:600;font-size:14px;color:#390C00">zusammen, davon 183 Tage Fernbeziehung</div>','',b,{background:'var(--accentC)',borderRadius:'30px',padding:'20px',textAlign:'center'});
+ var g=h('','',b,{display:'flex',gap:'12px'});[['⏱️','34 Std.','Zeit im Zimmer','#CFF3EF'],['💗','212','Pings','#FFDBDB']].forEach(function(s){h('<div style="font-size:26px">'+s[0]+'</div><div class="fd" style="font-size:28px;font-weight:600">'+s[1]+'</div><b style="font-size:13px;color:var(--muted)">'+s[2]+'</b>','',g,{flex:1,background:s[3],borderRadius:'24px',padding:'16px'})});
+ h('Sperrbildschirm und Widgets','lbl',b);
+ var a=h('<div style="width:40px;height:40px;border-radius:50%;background:var(--accentC);display:flex;align-items:center;justify-content:center;color:var(--accent)">'+ic('lock',22)+'</div><div style="flex:1"><b>Sperrbildschirm ansehen</b><span>Entfernung, Zeit, Mila da, Ping</span></div>'+ic('chev'),'lrow',b,{cursor:'pointer'});a.onclick=function(){closeSheet();openLock('dist')};
+ var w=h('<div style="width:40px;height:40px;border-radius:50%;background:var(--accentC);display:flex;align-items:center;justify-content:center;color:var(--accent)">'+ic('home',22)+'</div><div style="flex:1"><b>Widgets ansehen</b><span>Wiedersehen, Zimmer, Gruß</span></div>'+ic('chev'),'lrow',b,{cursor:'pointer'});w.onclick=function(){closeSheet();openHome()};
+ var p=h('<div style="width:40px;height:40px;border-radius:50%;background:var(--accentC);display:flex;align-items:center;justify-content:center;color:var(--accent)">'+ic('eye',22)+'</div><div style="flex:1"><b>Anwesenheit</b><span>Was Mila von mir sieht</span></div>'+ic('chev'),'lrow',b,{cursor:'pointer'});p.onclick=fPresence;
+ [['Pings und Grüße',1],['Tagesfrage',1],['Wiedersehen-Countdown',0]].forEach(function(t){var r=h('<div style="flex:1"><b>'+t[0]+'</b></div><div class="tg'+(t[1]?' on':'')+'"><i></i></div>','lrow',b);r.querySelector('.tg').onclick=function(){this.classList.toggle('on')}})})}
+
+/* ---------- Sperrbildschirm und Widgets ---------- */
+var lockV='dist';
+function openLock(v){lockV=v||lockV;var L=$('#lock'),bgs={dist:'linear-gradient(#1B2433,#5B3A63)',time:'linear-gradient(#14233B,#1A6B99)',here:'linear-gradient(#7A3B2E,#FFB347)',ping:'linear-gradient(#141B2D,#3A2A4A)'};L.style.background=bgs[lockV];
+ var tm=now('Europe/Berlin'),dt=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ var tabs='<div id="lktabs">'+[['dist','Distanz'],['time','Zeit'],['here','Mila da'],['ping','Ping']].map(function(t){return '<button data-v="'+t[0]+'" class="'+(t[0]===lockV?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ var body='';
+ if(lockV==='dist')body='<div class="glass"><div style="position:relative;height:96px"><svg width="328" height="96" viewBox="0 0 328 96" style="position:absolute;inset:0"><path d="M44 70 Q 164 -14 284 26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/><g id="plane"><path d="M0 8l30-14-9 30-8-10-9 8z" fill="#FFB59C" transform="translate(150 18) rotate(14)"/></g></svg><div style="position:absolute;left:2px;top:46px">'+av('noah',48)+'</div><div style="position:absolute;left:278px;top:0;opacity:.5">'+av('mila',48)+'</div></div><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="fd" style="font-size:40px;font-weight:600"><span id="km">0</span> km</div><div style="font-weight:700;font-size:14px;color:#E9D5EE">zwischen euch</div></div><div style="text-align:right"><div class="fd" style="font-size:22px;color:#FFB59C">'+daysLeft+' Tage</div><div style="font-weight:700;font-size:12.5px;color:#E9D5EE">bis zum Wiedersehen</div></div></div><div style="display:flex;gap:8px"><span class="chip" style="background:rgba(255,255,255,.16);color:#fff">'+ic('moon',16)+'Erfurt '+now('Europe/Berlin')+'</span><span class="chip" style="background:rgba(255,255,255,.16);color:#fff">'+ic('sun',16)+'New York '+now('America/New_York')+'</span></div></div><div class="glass" style="flex-direction:row;align-items:center;gap:12px;padding:14px;border-radius:24px;background:rgba(255,255,255,.2)"><div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center">'+ic('heart',20,'#fff',1)+'</div><div><div style="font-weight:700;font-size:11.5px;color:#E9D5EE">CoupleBubble · jetzt</div><div class="fd" style="font-size:16px;font-weight:600">Mila ist seit 2 Std. weg</div></div></div>';
+ if(lockV==='time')body='<div class="glass" style="align-items:center"><div style="position:relative;width:220px;height:220px"><svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="18"/><circle cx="110" cy="110" r="92" fill="none" stroke="#F4B942" stroke-width="18" stroke-linecap="round" stroke-dasharray="538 578" transform="rotate(-90 110 110)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="fd" style="font-size:72px;font-weight:600;line-height:1">'+daysLeft+'</div><div style="font-weight:700;color:#CDE8F8">Tage noch</div></div></div><div class="fd" style="font-size:20px;font-weight:600">Getrennt seit 169 Tagen</div><div style="font-weight:600;font-size:14px;color:#CDE8F8;text-align:center">Ihr habt 93 % geschafft. Wiedersehen am 25. Dezember.</div></div><span class="chip" style="background:rgba(255,255,255,.18);color:#fff">'+ic('heart',16,'#FFB59C')+'Tag 482 zusammen</span>';
+ if(lockV==='here')body='<div class="glass" style="flex-direction:row;align-items:center;gap:14px;background:rgba(255,255,255,.24)">'+av('mila',60)+'<div><div class="fd" style="font-size:20px;font-weight:600">Mila ist im Zimmer</div><div style="font-weight:700;font-size:14px;color:#FFF3D6">App offen · seit 14 Min.</div></div></div><img id="roomImg" style="width:100%;border-radius:28px;display:block;height:230px;object-fit:cover;object-position:center 40%"><div style="display:flex;gap:10px;width:100%"><button class="btn fill" id="lkHeart">'+ic('heart',20,'#fff',1)+'Herz senden</button><button class="btn soft" id="lkRoom">'+ic('home',20)+'Zimmer</button></div>';
+ if(lockV==='ping')body='<div class="glass" style="align-items:center;background:rgba(255,255,255,.2);padding:22px"><div style="position:relative">'+av('mila',84)+'<div style="position:absolute;right:-24px;top:-6px;width:40px;height:40px;border-radius:50%;background:var(--heart);display:flex;align-items:center;justify-content:center">'+ic('heart',22,'#fff',1)+'</div></div><div class="fd" style="font-size:24px;font-weight:600">Mila denkt an dich</div><div style="font-weight:600;font-size:14px;color:#E9D5EE">jetzt · New York, 15:41</div></div>'+[['qmark','Tagesfrage','Was würdest du heute gern mit mir essen?','var(--primary)'],['pin','Date-Match','Ihr wollt beide kochen per Video','var(--accent)'],['calendar','Wiedersehen','Nur noch '+daysLeft+' Tage','var(--noah)']].map(function(n){return '<div class="glass" style="flex-direction:row;align-items:center;gap:12px;padding:14px;border-radius:22px"><div style="width:38px;height:38px;border-radius:50%;background:'+n[3]+';display:flex;align-items:center;justify-content:center;flex:none">'+ic(n[0],20)+'</div><div><div style="font-weight:800;font-size:12px;color:#E9D5EE">'+n[1]+'</div><div style="font-weight:700;font-size:14.5px">'+n[2]+'</div></div></div>'}).join('');
+ L.innerHTML='<button class="lx" id="lkX">'+ic('x',20)+'</button>'+tabs+'<div class="lt">'+tm+'</div><div class="ld">'+dt+'</div>'+body+'<div style="flex:1"></div><div style="font-weight:700;font-size:13px;opacity:.8">Nach oben wischen zum Entsperren</div>';
+ L.classList.add('on');$('#lkX').onclick=function(){L.classList.remove('on')};$$('#lktabs button',L).forEach(function(bn){bn.onclick=function(){openLock(bn.dataset.v)}});
+ var km=$('#km');if(km){var t0=performance.now();(function a(n){var p=Math.min(1,(n-t0)/1200);km.textContent=Math.round(6300*(1-Math.pow(1-p,3))).toLocaleString('de-DE');if(p<1)requestAnimationFrame(a)})(t0)}
+ var ri=$('#roomImg');if(ri){var pm=mode;renderer.render(scene,cam);ri.src=canvas.toDataURL('image/png')}
+ var lh=$('#lkHeart');if(lh)lh.onclick=function(){toast('💗 Herz an Mila gesendet')};var lr=$('#lkRoom');if(lr)lr.onclick=function(){L.classList.remove('on')}}
+function openHome(){var Hh=$('#home');Hh.style.background='linear-gradient(#FFE7B8,#E9D5EE)';Hh.style.color='var(--ink)';renderer.render(scene,cam);var img=canvas.toDataURL('image/png');
+ Hh.innerHTML='<button class="lx" id="hX" style="background:rgba(0,0,0,.08);color:var(--ink)">'+ic('x',20)+'</button><div style="align-self:flex-start;padding:0 6px"><div class="fd" style="font-size:52px;font-weight:500;line-height:1.05">'+now('Europe/Berlin')+'</div><div style="font-weight:700;font-size:15px;color:var(--muted)">'+new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(new Date())+'</div></div>'
+ +'<div style="display:flex;gap:12px;width:100%"><div style="width:160px;height:160px;border-radius:32px;background:var(--primary);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;flex:none"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:12px;color:#CDE8F8">'+ic('plane',22,'#fff')+'Wiedersehen</div><div><div class="fd" style="font-size:56px;font-weight:600;line-height:1">'+daysLeft+'</div><div style="font-weight:700;font-size:13px;color:#CDE8F8">Tage bis 25. Dez</div></div></div><div style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="w" style="background:#fff;height:74px;box-shadow:0 5px 14px rgba(60,40,20,.12)">'+av('mila',44)+'<div style="flex:1"><b class="fd" style="font-size:17px;font-weight:600;display:block">'+MODES[mode].title+'</b><span style="font-size:12.5px;font-weight:600;color:var(--muted)">seit 14 Min.</span></div>'+ic(mode==='away'?'moon':'sun',24,'#C98A00')+'</div><div class="w" style="background:var(--accentC);height:74px">'+ic('heart',26,'var(--accent)',1)+'<div><b class="fd" style="font-size:20px;font-weight:600;display:block;color:#390C00">Tag 482</b><span style="font-size:12.5px;font-weight:600;color:#390C00">zusammen</span></div></div></div></div>'
+ +'<div style="width:100%;height:170px;border-radius:32px;overflow:hidden;position:relative;background:#FBF1DF;box-shadow:0 5px 14px rgba(60,40,20,.12)"><img src="'+img+'" style="position:absolute;left:50%;top:-44px;width:420px;transform:translateX(-50%)"><span class="chip" style="position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--ink);height:30px">'+av('mila',20)+MODES[mode].ptitle.replace('ist im Zimmer','da')+'</span></div>'
+ +'<button class="btn" id="hGruss" style="width:100%;height:64px;border-radius:32px">'+ic('heart',26,'#fff',1)+'Tippen: Herz an Mila senden</button><div style="flex:1"></div><div style="display:flex;justify-content:space-around;width:100%;background:rgba(255,255,255,.55);border-radius:38px;height:76px;align-items:center">'+[['var(--accent)','heart'],['var(--primary)','mail'],['var(--noah)','photo'],['var(--plum)','music']].map(function(a){return '<div style="width:54px;height:54px;border-radius:18px;background:'+a[0]+';display:flex;align-items:center;justify-content:center;color:#fff">'+ic(a[1],26)+'</div>'}).join('')+'</div>';
+ Hh.classList.add('on');$('#hX').onclick=function(){Hh.classList.remove('on')};$('#hGruss').onclick=function(){toast('💗 Herz an Mila gesendet')}}
+
+/* ---------- Navigation und Verdrahtung ---------- */
+var NAV=[['home','Zimmer'],['gamepad','Spielen'],['pin','Dates'],['photo','Momente'],['users','Wir']];
+function setNav(i){$$('#nav button').forEach(function(b,n){b.classList.toggle('on',n===i)})}
+$('#nav').innerHTML=NAV.map(function(n,i){return '<button data-i="'+i+'"><span class="p">'+ic(n[0],22)+'</span>'+n[1]+'</button>'}).join('');
+$$('#nav button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(i===0){closeSheet();return}if(i===1){openFeature('games')}else if(i===2){openFeature('dates')}else if(i===3){openFeature('photos')}else{focused='wir';sheetNav(4);fWir()}}});
+function sheetNav(i){setNav(i)}
+$('#bPing').innerHTML=ic('heart',20,'#fff',1)+'Anpingen';$('#bPing').onclick=function(){openFeature('ping')};
+$('#bMail').innerHTML=ic('mail',20)+'Brief';$('#bMail').onclick=function(){openFeature('mail')};
+$('#dqi').innerHTML=ic('qmark',22);$('#dqc').innerHTML=ic('chev',20,'var(--primary)');$('#dq').onclick=function(){openFeature('quiz')};
+$('#chipDays').innerHTML=ic('plane',16)+daysLeft+' Tage';$('#chipDays').onclick=function(){openFeature('calendar')};
+setNav(0);setMode('here',true);
+window.cb={setMode:setMode,openFeature:openFeature,openLock:openLock,openHome:openHome};
+})();
+</script>
+</body>
+</html>
