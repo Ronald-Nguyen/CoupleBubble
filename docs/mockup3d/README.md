@@ -29,7 +29,7 @@ A high-fidelity, clickable prototype of a shared **3D room** for two people. It 
 14. [Building it in Android](#building-it-in-android)
 15. [Design decisions](#design-decisions)
 16. [Open decisions](#open-decisions)
-17. [Ideas](#ideas): living figures, zoom effects, highlighting, usability, moments map
+17. [Ideas](#ideas): living figures, zoom effects, highlighting, usability, moments map, deep customisation
 18. [Privacy](#privacy)
 19. [Accessibility](#accessibility)
 20. [Limits of the prototype](#limits-of-the-prototype)
@@ -404,7 +404,7 @@ Everything in this section is **not built yet**. It describes where the prototyp
 
 **Decisions with mockups:** [Decisions](#decisions)
 
-**In this section:** [Living figures](#1-living-figures) · [Zoom and open](#2-zoom-and-open) · [Hide icons, highlight objects](#3-hide-the-icons-highlight-what-can-be-tapped) · [Peak usability](#4-peak-usability) · [Moments on a map](#5-moments-on-a-map) · [More ideas](#6-more-ideas) · [Order of work](#7-suggested-order)
+**In this section:** [Living figures](#1-living-figures) · [Zoom and open](#2-zoom-and-open) · [Hide icons, highlight objects](#3-hide-the-icons-highlight-what-can-be-tapped) · [Peak usability](#4-peak-usability) · [Moments on a map](#5-moments-on-a-map) · [Deep customisation](#6-deep-customisation-furniture-forms-and-colour-schemes) · [More ideas](#7-more-ideas) · [Order of work](#8-suggested-order)
 
 ### 1. Living figures
 
@@ -623,7 +623,66 @@ flowchart TD
 - Data: the moment gets an optional `place` (`name`, `lat`, `lng`, `precision`).
 - Reading the place from a photo has to happen before the photo is compressed, and Android's photo picker may strip location data. Check this early.
 
-### 6. More ideas
+### 6. Deep customisation: furniture, forms and colour schemes
+
+**Idea:** make as much of the room and its look customisable as possible. Every piece of furniture should have selectable **forms, colours, materials and details**, and the **colour scheme** itself should be built to support customisation instead of locking the couple into a few fixed presets.
+
+| Today: a handful of presets, fixed furniture shapes, rug and curtains tied to the sofa |
+| --- |
+| <img src="screenshots/edit-colors.png" width="230" alt="Today decorate mode offers only a few preset colours"> |
+
+**Every piece of furniture customisable**
+
+In decorate mode, tapping any object (or wall/floor) opens a compact inspector for that item: **Form · Colour · Material · Position/Rotation**.
+
+```mermaid
+flowchart LR
+    A["Tap Einrichten"] --> B["Tap any piece, wall or floor"]
+    B --> C["Choose form and style"]
+    B --> D["Pick colour and material"]
+    B --> E["Drag, rotate or swap"]
+    C --> F["Live preview in the room"]
+    D --> F
+    E --> F
+    F --> G["Save or undo"]
+```
+
+| Item | Form and style options | Colour, material and details |
+| --- | --- | --- |
+| Sofa | Classic two-seater, L-shaped corner sofa, Chesterfield, minimalist daybed, floor cushion lounge | Fabric, velvet or leather; independent cushion and blanket colours |
+| Armchair | Wingback, round lounge chair, beanbag, rocking chair | Independent upholstery and frame wood/metal |
+| Coffee & side table | Round, square, oval, nested pair | Wood tones, painted, stone/terrazzo or glass top |
+| Bookshelf | Tall wooden unit, floating wall shelves, cube grid, ladder shelf | Frame colour/wood; book spine palette |
+| Desk & chair | Sleek study desk, writing bureau, drafting table; matching chair styles | Wood, painted or metal; lamp/accessories on top |
+| Lamp | Heart lamp, mushroom lamp, arched floor lamp, paper lantern | Base/shade colour and warm, cool or tinted light glow |
+| Rug | Round, square, heart, runner, scalloped/organic | Own colour and pattern (solid, striped, woven), independent of the sofa |
+| Curtains & window | Long drapes, sheer curtains, blinds, none; grid, arched or wide frame | Curtain colour/opacity and window frame finish |
+| Kitchen & fridge | Retro rounded or modern flat fridge; compact stove/countertop | Fridge body colour, handle finish, magnet style, countertop material |
+| Wall & decor items | Frame styles (wood, brass, Polaroid, gallery cluster), pinboard shapes (cork, felt, wire grid), plant species and pot shapes | Own colours and finishes for frames, pots, calendar and parcels |
+| Walls & floor | Matte paint, accent wall, wallpaper patterns (stripes, botanical, dots), wood panelling, brick; parquet, herringbone, tiles, concrete | Any wall or floor tone, plus optional trim/baseboard colour |
+| Figures | More hairstyles, outfits, glasses and small accessories | Expanded skin, hair and clothing colours |
+
+> **Important rule:** changing an object's form never breaks its app feature. A beanbag is still the reading spot, floating shelves still open the quiz, and a mushroom lamp still sends pings.
+
+**A colour scheme built for customisation**
+
+Today the UI uses a fixed Navy (`#0F2137`) + Terracotta (`#B8441C`) palette, and room moods bundle walls, floor, sofa, rug and curtains together. Once couples can design their own room freely, a rigid colour scheme starts to clash with their choices.
+
+- **Neutral, adaptable UI chrome:** sheets, top bar and controls use calm, neutral surfaces (or take a subtle tint from the room's palette) so they harmonise with any room — whether warm terracotta, sage green, pastel rose, monochrome or deep forest.
+- **Customisable app accent:** couples can choose their own accent colour for buttons, highlights and selections, or let it derive automatically from their room mood. Contrast is checked and clamped automatically so text and controls stay WCAG-readable in both light and dark mode.
+- **Moods as starting points, not locks:** picking a mood fills in a coordinated base across walls, floor and furniture, after which every single item can be overridden individually. Rug and curtains no longer have to copy the sofa.
+- **Free colour picking with harmony helpers:** offer curated palettes, a *"Colours in this room"* quick row (so new pieces match effortlessly) and a full colour picker for exact shades.
+- **Saved room presets:** save multiple custom room setups (for example *Sommer*, *Winterabend*) and switch between them with one tap.
+- **Shared room, personal UI:** furniture forms, materials and room colours are shared between both partners; light/dark mode and optional UI tint overrides stay per device.
+- **No paywalls:** all furniture forms, materials and colours remain free (matching the app's design decisions; milestone unlocks stay optional and free).
+
+**Technical notes**
+
+- **Data model:** store each customisable item in `spaces/{id}/room/current.items.{itemId}` with `{ form, color, material, pos, rot }`, keeping a small flat document that merges cleanly per item on concurrent edits.
+- **Geometry in 3D / 2D:** build furniture forms from modular procedural parts (or swappable lightweight templates) so adding forms stays small in bundle size and requires no external assets.
+- **Theme tokens:** compute safe `onPrimary` / `onSecondary` / container tones from the chosen accent (similar to Material 3 dynamic colour roles) so dark mode, light mode and large text keep full contrast.
+
+### 7. More ideas
 
 **Together in the room**
 
@@ -670,7 +729,7 @@ flowchart TD
 
 **Considered and rejected:** music player (removed), automatic presence from phone sensors or location, "last seen" times and read receipts, paid pet food, streaks that break.
 
-### 7. Suggested order
+### 8. Suggested order
 
 | Step | Content | Why first | Effort |
 | --- | --- | --- | --- |
@@ -679,8 +738,9 @@ flowchart TD
 | 3 | Hide icons and highlight objects | Cleaner room, builds on step 2 | M |
 | 4 | Walking and effects for all other objects | Reuses the pilot | L |
 | 5 | Door and animated status changes | Makes the states come alive | M |
-| 6 | Moments map | Needs the privacy decision first | L |
-| 7 | Rituals and small delights | One at a time | S each |
+| 6 | Deep customisation: furniture forms, materials and flexible colour scheme | Makes every room truly personal | L |
+| 7 | Moments map | Needs the privacy decision first | L |
+| 8 | Rituals and small delights | One at a time | S each |
 
 ### Decisions
 
