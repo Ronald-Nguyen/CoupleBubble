@@ -29,7 +29,7 @@ A high-fidelity, clickable prototype of a shared **3D room** for two people. It 
 14. [Building it in Android](#building-it-in-android)
 15. [Design decisions](#design-decisions)
 16. [Open decisions](#open-decisions)
-17. [Idea backlog](#idea-backlog)
+17. [Ideas](#ideas): living figures, zoom effects, highlighting, usability, moments map
 18. [Privacy](#privacy)
 19. [Accessibility](#accessibility)
 20. [Limits of the prototype](#limits-of-the-prototype)
@@ -398,36 +398,293 @@ These still need your answer before building:
 5. **Long-distance only?** Visit countdown, time zones and remote dates assume it.
 6. **Room conflicts:** what happens when both decorate at the same time? Proposal: last write wins per field.
 
-## Idea backlog
+## Ideas
 
-**Built into the prototype:** nine figure states, shared room decoration, movable furniture, figure looks, gestures, gifts on the table, moments as wall pictures, window views, seasonal decor, pet, shared plant, "open when" parcels, good-night ritual, invisible mode, configurable bar, lock screen and widgets.
+Everything in this section is **not built yet**. It describes where the prototype should go next. Screenshots show how things look **today**; flows that do not exist yet are drawn as diagrams. Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large.
 
-**Next ideas, not built** (effort in the Android app: S small, M medium, L large)
+**In this section:** [Living figures](#1-living-figures) · [Zoom and open](#2-zoom-and-open) · [Hide icons, highlight objects](#3-hide-the-icons-highlight-what-can-be-tapped) · [Peak usability](#4-peak-usability) · [Moments on a map](#5-moments-on-a-map) · [More ideas](#6-more-ideas) · [Order of work](#7-suggested-order)
+
+### 1. Living figures
+
+**Idea:** tapping something makes **your figure walk there** before anything opens. The room then feels like a place you move through, not a menu with a 3D picture behind it.
+
+```mermaid
+flowchart LR
+    A[Tap the letter] --> B[Your figure stands up]
+    B --> C[Walks around the furniture]
+    C --> D[Turns to the table and reaches]
+    D --> E[Camera closes in]
+    E --> F[Letter opens]
+```
+
+**How it should behave**
+
+- **Real walking:** legs and arms swing, the figure turns into the direction of travel and slows down before arriving.
+- **Paths go around furniture.** Because furniture can be moved, the path has to be calculated (a small grid over the floor is enough).
+- **Each place has its own arrival pose:** reach for the letter, pull a book, sit down at the coffee table, water the plant, crouch to the pet.
+- **Your partner reacts:** looks over, waves, or makes room on the sofa.
+- **Tap the empty floor** and your figure walks there.
+- **Status changes are visible too.** Switching to *Unterwegs* or *Weg* sends the figure out through a door; coming back, it walks in again. Falling asleep: it walks to the sofa and pulls up the blanket.
+- **Never in the way:** a second tap skips the walk. The walk takes at most about 600 ms, however far it is.
+
+> **Important rule:** walking is only a local animation. It does **not** change the shared status. Otherwise tapping the bookshelf would tell your partner that you are reading.
+
+### 2. Zoom and open
+
+**The problem today:** tapping an icon moves the camera a little, but the sheet slides up at the same moment and covers exactly that movement. The effect is there and nobody sees it.
+
+| Today: the sheet appears, the room hardly matters |
+| --- |
+| <img src="screenshots/letter.png" width="230" alt="Today the letter opens as a plain sheet"> |
+
+**New sequence: three beats, then the content**
+
+```mermaid
+sequenceDiagram
+    participant Y as You
+    participant F as Figure
+    participant C as Camera
+    participant O as Object
+    participant W as Window
+    Y->>O: Tap
+    F->>O: Walks over
+    C->>O: Flies in until the object fills the screen
+    O->>O: Does its own action
+    O->>W: Window grows out of the object
+    Y->>W: Close
+    W->>O: Shrinks back, the action plays in reverse
+    C->>C: Returns to the room
+```
+
+1. **Approach** (about 350 ms, overlaps the walk): everything else softens, the camera flies right up to the object.
+2. **Object action** (about 400 ms): the object does what the real thing would do.
+3. **Window** (about 300 ms): the app grows **out of the object** instead of sliding up from the bottom.
+
+All motion uses springs, as the app's design rules require.
+
+**The letter as the showcase**
+
+| Step | What you see |
+| --- | --- |
+| 1 | The camera dives to the side table. An unread letter trembles slightly |
+| 2 | The envelope lifts and turns towards you |
+| 3 | The seal breaks, the flap folds open, small paper crumbs fall |
+| 4 | The sheet of paper slides out and unfolds in two folds |
+| 5 | The paper grows to full screen. Its texture and handwriting-style heading stay: you are reading *that* letter |
+| Sending | The paper folds up, slips into an envelope, the seal is stamped (short vibration), the envelope lands on the table |
+
+**An effect for every object**
+
+| Object | Opening | Inside | Closing or finishing |
+| --- | --- | --- | --- |
+| Letter | Envelope opens, paper unfolds | Ink appears line by line on a new letter | Folds back and is sealed |
+| Bookshelf (quiz) | The figure pulls out a book, it flies to you and opens | Next question is a page turn; right answers get a bookmark | Book closes and slides back into its gap |
+| Pinboard (dates) | A pin pops out, a card comes loose | Swiped cards fly off the board; on a match two cards are pinned together | Matched date stays visible on the board |
+| Coffee table (games) | Both sit down, the console lights up | Cards are dealt, memory cards flip in 3D | Figures lean back; the winner raises their arms |
+| Calendar (visit) | Pages tear off quickly until the visit date | A hand-drawn heart circles the day | Pages fly back to today |
+| Picture frames (moments) | The camera moves *into* the picture | Other photos drop in like polaroids | A new moment develops like a polaroid and flies onto the wall |
+| Fridge (notes) | A note peels off under its magnet | Checking off is a pen stroke, deleting crumples the paper | The note snaps back with a click |
+| Heart lamp (ping) | Hold to charge: the lamp glows brighter | A heart rises out of the lamp | It flies out of the window towards your partner; an incoming ping flies in |
+| Window | The camera flies through the glass into the view | Swipe to change the view | Fly back into the room |
+| Plant | A watering can tips, drops fall | A new leaf unrolls | At level 6 the blossom opens |
+| Parcels | The ribbon unties, the lid jumps off | The note floats up | Lid closes, the parcel stays open-looking |
+| Cat or dog | The pet runs to your figure | Purrs or wags | Lies down again |
+| Armchair and desk | The figure sits down, opens a book or laptop | | Stands up |
+
+**Keep it fast**
+
+| Situation | Animation |
+| --- | --- |
+| First time an object is opened | Full |
+| Every later time | Full, one tap anywhere skips it |
+| Switching through the bottom bar | Short (about 200 ms fade), so switching stays quick |
+| *Reduce motion* is on | No flights, a plain crossfade |
+| Settings and the gear | No cinematic effect, it is a tool |
+
+New setting **Animationen: Voll / Kurz / Aus**.
+
+**In Compose:** shared element transitions for "grows out of the object", predictive back to scrub the zoom backwards with the system gesture.
+
+### 3. Hide the icons, highlight what can be tapped
+
+**Idea:** the round buttons can be switched off. The room is then clean, and the **objects themselves** show that they can be tapped.
+
+| Today: eight buttons and two name tags on the room |
+| --- |
+| <img src="screenshots/room.png" width="230" alt="Today the room carries many buttons"> |
+
+New setting **Symbole im Zimmer** (replaces *Beschriftungen im Zimmer*):
+
+| Value | Behaviour |
+| --- | --- |
+| Immer | As today |
+| Beim Antippen | Hidden; touching the room shows them for two seconds |
+| Aus | Never; objects are highlighted instead |
+
+**Highlight styles** (selectable)
+
+| Style | Look | Best for |
+| --- | --- | --- |
+| Outline | A terracotta line around the object, slowly "breathing" | Clarity, the default |
+| Glow | The object itself shines warmly from within | Night rooms |
+| Floor ring | A soft coloured ring under the object | Calm, minimal |
+
+**Rules**
+
+- **News is stronger than normal:** an unread letter, a new parcel or a thirsty plant pulses more brightly and bounces once.
+- **Long press on the floor:** every tappable object lights up with its name for two seconds ("show me everything").
+- **Finger down on an object:** it lifts a little and its name appears; sliding away cancels.
+- **First start with icons off:** the objects light up one after another, once.
+- **Never colour alone:** outline and movement carry the same information.
+- **Screen readers and keyboard** still find every button; it is only invisible.
+- **Name tags** follow the same setting, so a clean room is really clean.
+
+### 4. Peak usability
+
+**Gaps in the current prototype, to fix first**
+
+| Gap | Fix | Effort |
+| --- | --- | --- |
+| No two-finger zoom, only the mouse wheel | Pinch to zoom, two fingers to move | S |
+| A sheet cannot be swiped down | Drag the handle: down closes, up expands | S |
+| Plant, parcels and pet are small targets | Invisible touch areas of at least 48 dp around every object | S |
+| Name tags are under 48 dp | Larger touch area around the tag | S |
+| Furniture can be dragged into other furniture | Collision check and snapping | M |
+
+**Gestures**
+
+- **Double tap on the floor:** camera back to the start view.
+- **Long press on an object:** quick actions without opening (lamp: send a heart; letter: write a new one; plant: water).
+- **Swipe sideways on a sheet:** next app.
+- **System back:** plays the zoom backwards.
+- **One-time hints**, only one at a time, like the app's existing gesture hints.
+
+**Orientation**
+
+- **News lives on the object**, not as a number badge: flag up at the letter, new parcel, new photo in the frame.
+- **"Since your last visit":** a short camera tour to what is new (letter, gift on the table, watered plant). Always skippable.
+- **Undo everywhere**, including moving furniture.
+- **Drafts everywhere:** nothing you typed is ever lost.
+
+**Comfort**
+
+- **Left-handed mode:** the *Programme* button and main actions move to the other side.
+- **Sounds per object** (paper, page, click of a magnet), off by default; haptics only for confirmed actions.
+- **Offline you can see:** a paper plane waits on the windowsill and flies off once you are online again.
+- **Battery:** render at full rate only while something moves, otherwise slow down or pause.
+- **Start:** the room is visible within a second; details may appear afterwards.
+
+### 5. Moments on a map
+
+**Idea:** when you save a moment you can attach **where it happened**, and see all your moments on a map.
+
+| Today: moments are a grid without places |
+| --- |
+| <img src="screenshots/moments.png" width="230" alt="Today moments are a photo grid"> |
+
+**Views in *Momente*:** *Raster* · *Karte* · *Zeitachse*
+
+```mermaid
+flowchart TD
+    S[Save a moment] --> Q{Add a place?}
+    Q -->|No, default| G[Grid and timeline only]
+    Q -->|Set it yourself| M[Pin on the map]
+    Q -->|From the photo, after asking| M
+    Q -->|Rough current location| M
+```
+
+**On the map**
+
+- Moments appear as **small polaroids**; close ones stack with a count.
+- Tap one to open the photo, swipe to the next one in time.
+- Filter by year; a slider "plays" your story and lets the pins drop one after another.
+- A curved line between Erfurt and New York with the distance.
+- **Wish places** as hollow pins, connected to the date ideas.
+- **"Ein Jahr her":** the map reminds you what happened at this place.
+- A small summary: cities together, countries, kilometres travelled to each other.
+
+**In the room:** a world map on the wall. Tapping it zooms in until the wall map becomes the real map view, so it fits the effects from section 2.
+
+**Privacy conflict to decide first**
+
+`AGENTS.md` allows only **rough** location (about 10 km) and never fine or background location. A memory map invites exact pins. Proposal:
+
+- **No place by default.** Every place is chosen per moment.
+- Automatic places are stored at **city level**.
+- An **exact spot** exists only if you put the pin there yourself.
+- Places are visible to the two of you only, can be removed at any time, and are never used to show where someone is now.
+
+**Technical notes**
+
+- Prototype: a drawn map, because the page must not make external requests.
+- Android: a real map needs a new library (for example Google Maps SDK or MapLibre) and therefore your approval; a drawn map needs none.
+- Data: the moment gets an optional `place` (`name`, `lat`, `lng`, `precision`).
+- Reading the place from a photo has to happen before the photo is compressed, and Android's photo picker may strip location data. Check this early.
+
+### 6. More ideas
+
+**Together in the room**
 
 | Idea | What it adds | Effort |
 | --- | --- | --- |
-| Two skies | A second window showing your partner's time of day | S |
-| Suitcase | A case by the door fills up as the visit gets closer | S |
-| Door opens | On the day of the visit both figures sit together and the room celebrates | M |
-| Souvenir shelf | Every visit and milestone leaves an object that stays | M |
-| Own photos in frames | Pick which moment hangs where | S |
+| Tea for two | When both are in the room, two cups appear and both sit closer | S |
+| Lights out | "Gute Nacht": the lights go off one after another, the lamp last | S |
+| While you were away | The hug or poke you missed is played again when you come back | M |
+| Both tap | If both touch the same object at the same time, something special happens | M |
+| Visit day | A suitcase fills up over the last week; on the day the door opens and the figures meet | M |
+| Two skies | The window is split: your sky on one side, your partner's on the other | S |
+
+**Things that stay**
+
+| Idea | What it adds | Effort |
+| --- | --- | --- |
+| Souvenir shelf | Every visit and milestone leaves an object | M |
+| Voice note on the side table | Hear the voice, not only read | M |
+| Fridge drawings | Sketch directly on a note | M |
+| Own photos in frames | Choose which moment hangs where | S |
 | Morning note | A letter waits on the pillow after "good night" | S |
 | Time capsule | A parcel that only opens on a chosen date | S |
-| Fridge drawings | Sketch directly on a note | M |
-| Voice note on the side table | Hear the voice, not only read | M |
-| Mood cloud | A small weather symbol above a figure ("rough day") | S |
-| Best time to call | Overlap of both days, one line in the room | M |
+| Draw your own poster | A personal picture for the empty wall | M |
+
+**Small delights**
+
+| Idea | What it adds | Effort |
+| --- | --- | --- |
+| Mood cloud | A small weather symbol above a figure on a rough day | S |
+| Sleeping pet | The pet settles next to whoever needs closeness | S |
 | Birthdays and anniversaries | Garland and cake appear automatically | S |
-| Unlock by milestones | New furniture at 100, 365 days, free | M |
+| Unlock by milestones | New furniture at 100 and 365 days, free | M |
+| Best time to call | The overlap of both days, one line in the room | M |
 | Balcony or kitchen | A second area for stargazing or cooking dates | L |
-| Live wallpaper | The room as the phone's wallpaper | L |
+
+**Outside the app**
+
+| Idea | What it adds | Effort |
+| --- | --- | --- |
 | Interactive widget | Send a heart straight from the home screen | M |
+| Live wallpaper | The room as the phone's wallpaper | L |
 | Watch tile | Partner state and a ping on the wrist | L |
 | Room snapshot | Save a picture of the room as a moment | S |
-| Draw your own wall poster | A personal touch for the empty wall | M |
-| Sleeping pet | The pet settles next to whoever needs closeness | S |
 
 **Considered and rejected:** music player (removed), automatic presence from phone sensors or location, "last seen" times and read receipts, paid pet food, streaks that break.
+
+### 7. Suggested order
+
+| Step | Content | Why first | Effort |
+| --- | --- | --- | --- |
+| 1 | **Letter pilot:** walk, zoom, open, seal | Proves the whole feeling on one object | M |
+| 2 | Touch basics: pinch, swipe sheet, larger targets | Cheap and felt at once | S |
+| 3 | Hide icons and highlight objects | Cleaner room, builds on step 2 | M |
+| 4 | Walking and effects for all other objects | Reuses the pilot | L |
+| 5 | Door and animated status changes | Makes the states come alive | M |
+| 6 | Moments map | Needs the privacy decision first | L |
+| 7 | Rituals and small delights | One at a time | S each |
+
+**Questions before step 1**
+
+1. Should the full animation play **every time**, or only the first time per day?
+2. Should your figure **stay** at the object after closing, or walk back to its place?
+3. Which highlight style is the default?
 
 ## Privacy
 
