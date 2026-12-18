@@ -35,7 +35,7 @@ The app's user interface is German; code, comments and documentation are English
 
 **Try it in the browser:** a clickable web mockup of the current UI (onboarding, pairing, dashboard, timeline, notes, checklist editor, light and dark) runs at [ronald-nguyen.de/demos/couplebubble](https://ronald-nguyen.de/demos/couplebubble/). Its source is the single self-contained file [`docs/mockup/index.html`](docs/mockup/index.html); it uses sample data only and makes no network requests.
 
-**3D room prototype:** an experimental version where the shared room is a rotatable 3D scene (presence states, quiz, memory, doodle, date swipe, lock screen and widget preview) runs at [ronald-nguyen.de/demos/couplebubble3d](https://ronald-nguyen.de/demos/couplebubble3d/). Source: [`docs/mockup3d/index.html`](docs/mockup3d/index.html) with a local copy of three.js; sample data only, no network requests.
+**3D room prototype:** an experimental version where the shared room is a rotatable 3D scene built from the couple's own data (moments hang as frames, notes sit on the pinboard, milestones and a plant grow on the shelf, one window shows two live skies, news appears as terracotta dots instead of labels; plus quiz, memory, doodle, date swipe, lock screen and widget preview) runs at [ronald-nguyen.de/demos/couplebubble3d](https://ronald-nguyen.de/demos/couplebubble3d/). Source: [`docs/mockup3d/index.html`](docs/mockup3d/index.html) with a local copy of three.js; sample data only, no network requests.
 
 ## At a glance
 
