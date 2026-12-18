@@ -402,6 +402,8 @@ These still need your answer before building:
 
 Everything in this section is **not built yet**. It describes where the prototype should go next. Screenshots show how things look **today**; flows that do not exist yet are drawn as diagrams. Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large.
 
+**Decisions with mockups:** [Decisions](#decisions)
+
 **In this section:** [Living figures](#1-living-figures) · [Zoom and open](#2-zoom-and-open) · [Hide icons, highlight objects](#3-hide-the-icons-highlight-what-can-be-tapped) · [Peak usability](#4-peak-usability) · [Moments on a map](#5-moments-on-a-map) · [More ideas](#6-more-ideas) · [Order of work](#7-suggested-order)
 
 ### 1. Living figures
@@ -680,11 +682,36 @@ flowchart TD
 | 6 | Moments map | Needs the privacy decision first | L |
 | 7 | Rituals and small delights | One at a time | S each |
 
-**Questions before step 1**
+### Decisions
 
-1. Should the full animation play **every time**, or only the first time per day?
-2. Should your figure **stay** at the object after closing, or walk back to its place?
-3. Which highlight style is the default?
+These were open questions. Answers and recommendations, with mockups to decide visually.
+
+**1. Full animation every time, but short.** Every object plays its full sequence on every tap, so the room always feels alive. The total stays under about 1.2 seconds: figure walk at most 600 ms, camera 350 ms, object action 400 ms, window 300 ms. Responsiveness comes from three rules:
+
+- **Never blocked:** a new tap during an animation jumps to the new target at once.
+- **Input first:** the sheet is usable as soon as the window starts to grow, not when the animation ends.
+- **Skippable:** a tap anywhere during the walk finishes it instantly.
+
+**2. Does the figure stay after closing? My recommendation: a mix (C).**
+
+| Option | For | Against |
+| --- | --- | --- |
+| A: stays where it is | The room stays honest. A figure sitting in the armchair means "reading", which is the real status. | After a one-off action such as a letter, the figure stands around as if it were still busy. |
+| B: walks back | Always clean, the room looks like a resting place. | A second walk costs time and makes every tap feel slower. |
+| **C: mixed (recommended)** | Ongoing states (*Liest*, *Arbeitet*, *Kocht*) keep the figure at their place. One-off actions (letter, ping, note) walk back. | Two rules to explain, and the code needs to know which case applies. |
+
+C matches the states you already see in the room, so the figure never contradicts your status. The rule is easy to state: *"it stays while you are doing something, and returns when you are done."*
+
+![Figure after closing: stays, walks back, mixed](screenshots/ideas/after-close.png)
+
+**3. Highlight style: glow (chosen as default).** The mockup shows the three styles on the same spot. Glow reads as light coming from the object, which fits the warm mood of the room. Two things to check when building:
+
+- **Daylight contrast:** on the cream background a glow is weaker than an outline. Test it on the day palette before settling. If it is too faint, the outline can be used automatically in daylight, with glow at night.
+- **Keep the setting:** the style stays selectable, so the choice can be changed without a rebuild.
+
+![Three highlight styles on the same object](screenshots/ideas/highlight-styles.png)
+
+**Everything else:** all ideas are written down in this section, including the ones that were only in conversation. Nothing has been implemented yet.
 
 ## Privacy
 
