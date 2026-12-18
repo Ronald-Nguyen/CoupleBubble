@@ -1,0 +1,34 @@
+# Tells the website repository (Ronald-Nguyen/personal-website) which commit this demo is at,
+# on every push to main.
+# The website then pins that commit, commits the change and redeploys
+# (see .github/workflows/deploy.yml, event "demo-updated").
+#
+# Setup in the demo repository (Settings > Secrets and variables > Actions):
+#   PORTFOLIO_DISPATCH_TOKEN  a fine-grained personal access token that is limited to the
+#                             repository Ronald-Nguyen/personal-website and has the
+#                             "Contents: Read and write" permission (needed to send a
+#                             repository_dispatch event).
+name: Notify portfolio
+
+on:
+  push:
+    branches: [main]
+    # Only the demo files matter (docs/mockup and docs/mockup3d).
+    paths: ['docs/mockup/**', 'docs/mockup3d/**']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      DEMO: couplebubble
+      GH_TOKEN: ${{ secrets.PORTFOLIO_DISPATCH_TOKEN }}
+    steps:
+      - name: Tell the website about this commit
+        run: |
+          gh api repos/Ronald-Nguyen/personal-website/dispatches \
+            -f event_type=demo-updated \
+            -f "client_payload[demo]=$DEMO" \
+            -f "client_payload[ref]=$GITHUB_SHA"
