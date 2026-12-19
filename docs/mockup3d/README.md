@@ -1,55 +1,126 @@
 # CoupleBubble 3D Room: clickable prototype
 
-A high-fidelity, clickable prototype of a shared **3D room** for two people. It is the design reference for a possible future version of the CoupleBubble Android app: layout, navigation, figure states, room customisation, settings, copy and design tokens are worked out here so they do not have to be invented while writing Compose code.
+A high-fidelity, clickable prototype of a shared **3D room** for two people who live far apart. It has two jobs:
+
+- **Portfolio piece:** it runs on the personal website, works on a phone and explains itself with a 30-second guided tour.
+- **Design reference** for features that may come to the CoupleBubble Android app: layout, navigation, figure states, room customisation, settings, copy and design tokens are worked out here so they do not have to be invented while writing Compose code.
+
+Because it plays both roles, every feature carries a **status** ([Feature status](#feature-status)). Only `App` features exist in Android today; `Konzept` features are exploration, not a promise.
 
 **Live:** [ronald-nguyen.de/demos/couplebubble3d](https://ronald-nguyen.de/demos/couplebubble3d/) (shows the last commit pushed to `main`)
 **Local:** open [`index.html`](index.html) in a browser. No build, no server.
 
 > Everything is sample data. The partner ("Mila") is simulated, nothing is sent anywhere and the page makes no external requests. Your changes stay in your browser's `localStorage`.
 
-| The room | Dark mode | Decorating |
+| The room | The letter opens out of the room | Decorating, piece by piece |
 | --- | --- | --- |
-| <img src="screenshots/room.png" width="250" alt="3D room with both figures"> | <img src="screenshots/room-dark.png" width="250" alt="Room in dark mode"> | <img src="screenshots/edit-colors.png" width="250" alt="Decorate mode, colours tab"> |
+| <img src="screenshots/room.png" width="250" alt="3D room with both figures"> | <img src="screenshots/letter.png" width="250" alt="A paper letter grown out of the side table"> | <img src="screenshots/edit-inspector.png" width="250" alt="Inspector for the sofa: form, colour, material"> |
 
 ## Contents
 
-1. [Five-minute tour](#five-minute-tour)
-2. [First start](#first-start)
-3. [The room](#the-room)
-4. [Bottom bar](#bottom-bar)
-5. [Figure states](#figure-states)
-6. [Closeness: gestures and gifts](#closeness-gestures-and-gifts)
-7. [Decorating the room](#decorating-the-room)
-8. [Apps](#apps)
-9. [Settings](#settings)
-10. [Lock screen and widgets](#lock-screen-and-widgets)
-11. [Dark mode, English, offline](#dark-mode-english-offline)
-12. [Design system](#design-system)
-13. [Navigation model](#navigation-model)
-14. [Building it in Android](#building-it-in-android)
-15. [Design decisions](#design-decisions)
-16. [Open decisions](#open-decisions)
-17. [Ideas](#ideas): living figures, zoom effects, highlighting, usability, moments map, deep customisation
-18. [Privacy](#privacy)
-19. [Accessibility](#accessibility)
-20. [Limits of the prototype](#limits-of-the-prototype)
-21. [Technical notes](#technical-notes)
+1. [Case study](#case-study)
+2. [Feature status](#feature-status)
+3. [Road to the app](#road-to-the-app)
+4. [Guided tour and first start](#guided-tour-and-first-start)
+5. [The room](#the-room)
+6. [Opening things: walk, zoom, grow](#opening-things-walk-zoom-grow)
+7. [Bottom bar](#bottom-bar)
+8. [Figure states](#figure-states)
+9. [Closeness: gestures and gifts](#closeness-gestures-and-gifts)
+10. [Decorating the room](#decorating-the-room)
+11. [Apps](#apps)
+12. [Settings](#settings)
+13. [Lock screen and widgets](#lock-screen-and-widgets)
+14. [Dark mode, English, offline](#dark-mode-english-offline)
+15. [Design system](#design-system)
+16. [Navigation model](#navigation-model)
+17. [Building it in Android](#building-it-in-android)
+18. [Design decisions](#design-decisions)
+19. [Open decisions](#open-decisions)
+20. [Ideas](#ideas): what was built, what is next, new ideas, moments map
+21. [Privacy](#privacy)
+22. [Accessibility](#accessibility)
+23. [Limits of the prototype](#limits-of-the-prototype)
+24. [Technical notes](#technical-notes)
 
-## Five-minute tour
+## Case study
 
-1. Skip or click through the introduction.
-2. Drag the room to turn it. Scroll to zoom.
-3. Tap **Du: Im Zimmer** (top left) and choose *Kocht*. Your figure walks to the stove.
-4. In the same sheet switch to **Mila (nur Demo)** and choose *Schläft*. Night falls.
-5. Tap Mila's name tag and choose *Umarmen*.
-6. Tap **Einrichten**, pick a mood, then drag the armchair. Tap it to rotate it.
-7. Tap the gear (top right) and switch to English, dark mode or an always-visible bar.
+**Problem.** Couples at a distance use chat for everything, and chat turns closeness into a stream of messages and read receipts. The question behind the room: *can you feel that your person is there, without anyone being watched?*
 
-## First start
+**Constraints.**
 
-Three short pages with *Überspringen* at the top and *Los geht's* at the end. They explain the room, that things are tappable and that the room is shared. The introduction can be shown again from the settings.
+- **Privacy first:** no automatic presence, no "last seen", no tracking. Every state is chosen by hand.
+- **The app's real limits:** Firebase Spark plan (no push backend, so nothing can be promised as "instant"), the app's design rules (Navy and Terracotta, no purple, no emojis, springs, 48 dp targets, reduced motion), warm German copy with "du".
+- **Deployment:** the website copies exactly two files, so everything lives in `index.html` plus a local three.js build. No fonts, CDNs, images or sound files are loaded: textures are drawn on canvas and sounds are synthesised with WebAudio.
 
-<img src="screenshots/onboarding.png" width="250" alt="Introduction, first page">
+**Key decisions.**
+
+- The room *is* the home screen, and its objects are the menu.
+- A state changes where a figure is, how it sits and what it holds, so it reads without colour or text.
+- Tapping an object plays three short beats (walk, the object's own action, the window grows out of it) and never blocks: one tap skips.
+- The room belongs to both; the look of the interface belongs to each device.
+
+**What was built.** A one-file prototype of about 240 KB: a lit, rotatable room with two walking figures, a door, nine states, 22 apps with an effect per object, a furniture inspector (18 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, deep links and a Playwright check that keeps it free of errors and external requests.
+
+## Feature status
+
+| Status | Meaning |
+| --- | --- |
+| `App` | Exists in the Android app today. The prototype shows it in the room's style; its sheet carries a quiet „In der App“ label |
+| `Geplant` | Decided for the app; the prototype is its specification |
+| `Konzept` | Showcase or exploration only, no commitment. Its sheet carries the quiet „Konzept“ label |
+
+The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENTS.md) (*Prototype-First Workflow (3D Room)*).
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Moments (photos, full screen, delete with undo) | `App` | The app has real photos, two per moment |
+| Shared notes and lists (fridge) | `App` | |
+| Reunion countdown (calendar) | `App` | The app shows distance from rough location, rounded to about 10 km |
+| Days together, milestones („Wir“) | `App` | |
+| Nicknames and accent colours of both partners | `App` | |
+| Light and dark mode | `App` | |
+| Settings | mixed | Language, theme and nicknames exist in the app; the rest is `Konzept` |
+| The room as home screen, figures, door | `Konzept` | Needs open decisions 1, 2 and 4 |
+| Manual presence states, invisible mode | `Konzept` | Needs open decision 1 |
+| Gestures and gifts | `Konzept` | |
+| Letter, ping, question of the day and all games | `Konzept` | |
+| Date ideas with matches | `Konzept` | |
+| Plant, „Öffne, wenn …“ parcels, time capsules | `Konzept` | |
+| Decorating: inspector, forms, materials, saved rooms, custom accent | `Konzept` | |
+| Walking, opening effects, highlight styles, lights out | `Konzept` | |
+| Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
+| Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
+
+**Nothing is `Geplant` yet.** The first candidate is manual presence with a simple room, once the open decisions below are answered.
+
+## Road to the app
+
+1. **Answer the open decisions** that the first slice depends on: is presence part of the product at all, does the room replace the dashboard or become a tab, 3D or 2D, long-distance focus ([Open decisions](#open-decisions)).
+2. **Rendering spike (1–2 days):** an isometric room drawn with Compose Canvas against SceneView/Filament. Compare APK size, start time, frame rate on a mid-range phone and how widgets could reuse it. A new library needs explicit approval.
+3. **First `Geplant` slice:** manual presence states with a simple room. Set its status in this README, then build it in Android before polishing it further here.
+4. **One step ahead:** from then on the prototype leads the app by at most one `Geplant` feature. When a feature ships, the prototype is brought in line with it and its status becomes `App`.
+
+## Guided tour and first start
+
+First-time visitors get a **guided tour** (*Rundgang*, about 30 seconds). A small card at the top explains each step while the room acts it out:
+
+1. *Euer Zimmer:* the camera shows the room. You are in Erfurt, Mila is in New York.
+2. *Status statt Standort:* Mila sets her state by hand and her figure walks to the kitchen.
+3. *Nähe ohne Worte:* a hug.
+4. *Briefe liegen wirklich da:* the letter trembles, the seal breaks, the paper unfolds.
+5. *Gemeinsam einrichten:* the room changes to the *Waldhaus* mood.
+6. *Jetzt du:* everything marked „Konzept“ is exploration, not a promise for the app.
+
+Steps advance on their own after about five seconds (not with reduced motion), and *Überspringen* ends the tour at any time. Afterwards the room is exactly as before. The **Rundgang** button in the top bar replays it; the link `#tour` starts it directly.
+
+The in-app style **introduction** (three pages with *Überspringen* and *Los geht's*) stays available from the settings. The language follows the browser (German for German browsers, English otherwise) until you pick one.
+
+| Tour | Introduction | About this prototype |
+| --- | --- | --- |
+| <img src="screenshots/tour.png" width="250" alt="Tour card above the room"> | <img src="screenshots/onboarding.png" width="250" alt="Introduction, first page"> | <img src="screenshots/about.png" width="250" alt="About sheet with feature status"> |
+
+Without WebGL the page shows a short, styled message instead of a blank screen.
 
 ## The room
 
@@ -62,32 +133,99 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 | Top bar | Both avatars, "Mila is …", her local time | Avatars open the status sheet |
 | Top bar, right | Days until the next visit, settings gear | Visit / Settings |
 | Scene, top left | Your own status | Status sheet |
-| Scene, top right | *Einrichten* | Decorate mode |
+| Scene, top right | *Rundgang*, *Einrichten* | Tour / Decorate mode |
 | Scene | 3D room, round buttons on objects, name tags | See below |
 | Below the scene | Partner status, *Anpingen*, *Brief*, question of the day, *Programme* | Opens the matching sheet |
 
 **Objects are the menu**
 
-| Object | Opens | Button in the room |
+| Object | Opens | Long press (quick action) |
 | --- | --- | --- |
-| Bookshelf | Quiz | Quiz |
-| Pinboard | Date ideas | Dates |
-| Coffee table with console | Games | Spielen |
-| Wall calendar | Next visit | Treffen |
-| Picture frames (show your two newest moments) | Moments | Momente |
-| Fridge | Shared notes | Zettel |
-| Side table with a letter | Letter | Brief |
-| Heart lamp | Ping | Anpingen |
-| Window | Decorate mode, window tab | none |
-| Plant | Shared plant | none |
-| Parcels | "Open when …" | none |
-| Cat or dog | A little reaction | none |
-| Armchair | Your figure sits down to read | none |
-| Desk | Your figure starts working | none |
-| Your figure / name tag | Status | name tag |
-| Partner figure / name tag | Gestures and gifts | name tag |
+| Bookshelf | Quiz | |
+| Pinboard | Date ideas (a matched date stays pinned) | |
+| Coffee table with console | Games | |
+| Wall calendar | Next visit | |
+| Picture frames (show the moments you chose) | Moments | |
+| Fridge | Shared notes | |
+| Side table with a letter | Letter | Write a reply at once |
+| Heart lamp | Ping | Send a heart |
+| Window | Full-screen view, swipe to change it | |
+| Plant | Shared plant | Water it |
+| Parcels | „Öffne, wenn …“ and time capsules | |
+| Cat or dog | A little reaction | The pet runs to you |
+| Armchair | Your figure sits down to read | |
+| Desk | Your figure starts working | |
+| Your figure / name tag | Status | |
+| Partner figure / name tag | Gestures and gifts | |
+| Empty floor | Your figure walks there (only on your screen) | Every object lights up with its name |
 
-The light of the room follows the **partner's** state: day (warm), dusk (coral, online or needs closeness) and night (asleep or away).
+**Gestures in the room:** drag to turn, pinch or scroll to zoom, two fingers to move, double tap on the floor to reset the camera. Every gesture has a button alternative (zoom buttons, the round object buttons, the apps). Touch areas are at least 48 px, and a tap close to an object counts for it.
+
+**Icons and highlight.** The round buttons can be shown always, only on touch or never (*Symbole im Zimmer*). With fewer icons the **objects themselves** show that they can be tapped, in one of three styles:
+
+| Revealed with a long press | Three highlight styles |
+| --- | --- |
+| <img src="screenshots/icons-off.png" width="250" alt="Room with icons on touch, every object revealed"> | <img src="screenshots/ideas/highlight-styles.png" width="400" alt="Glow, outline and floor ring on the same object"> |
+
+- **Glow** (default): the object shines warmly from within. In daylight it adds a thin outline, so it keeps contrast on cream.
+- **Outline:** a Terracotta line around the object, slowly breathing.
+- **Floor ring:** a soft ring under the object.
+
+News lives on the object, not in a number badge: an unread letter trembles, a new parcel and a thirsty plant pulse more strongly and bounce once. If there is news on start, a toast offers a short camera tour *since your last visit*. A finger on an object lifts it a little and shows its name; sliding away cancels.
+
+**Light** follows the **partner's** state: day (warm), dusk (coral, online or needs closeness) and night (asleep or away). The window shows one view; with *Zwei Himmel* it is split into Erfurt and New York by their real clocks.
+
+## Opening things: walk, zoom, grow
+
+Tapping an object no longer just slides a sheet over the room. It plays three short beats:
+
+```mermaid
+sequenceDiagram
+    participant Y as You
+    participant F as Your figure
+    participant C as Camera
+    participant O as Object
+    participant W as Window
+    Y->>O: Tap
+    par
+        F->>O: Walks over (max. 600 ms, around furniture)
+        C->>O: Flies in, the rest of the room softens
+    end
+    O->>O: Does its own action (about 400 ms)
+    O->>W: The window grows out of the object (about 300 ms)
+    Y->>W: Close, Escape or back
+    W->>O: Shrinks back into the object, the action plays in reverse
+```
+
+- **Never blocked:** a tap anywhere finishes the sequence; a new target takes over at once. The window is usable as soon as it starts to grow.
+- **Walking** finds a path around the furniture (a 25 cm grid over the floor), swings arms and legs and turns into the direction of travel. It is local only and never changes the shared status.
+- **After closing:** ongoing states (*Liest*, *Arbeitet*, *Kocht*) keep the figure at its place; one-off actions (letter, ping, notes …) walk back.
+- **Your partner reacts:** Mila looks over or waves, unless she is asleep or away.
+- **Animationen: Voll / Kurz / Aus.** *Kurz* is only a short camera move, *Aus* and reduced motion are a plain fade. Switching through the bottom bar always uses a short fade; settings never get a cinematic effect.
+
+| The letter, frame 1 | Frame 2 | Opened |
+| --- | --- | --- |
+| <img src="screenshots/letter-1.png" width="250" alt="The sheet grows out of the side table"> | <img src="screenshots/letter-2.png" width="250" alt="The paper is almost full size"> | <img src="screenshots/letter.png" width="250" alt="The letter, with ink appearing line by line"> |
+
+**An effect for every object**
+
+| Object | Opening | Inside | Closing or finishing |
+| --- | --- | --- | --- |
+| Letter | An unread letter trembles; the envelope lifts, the seal breaks with crumbs, the paper unfolds | Paper texture, handwriting-style heading, ink appears line by line. Your draft is kept | *Falten, versiegeln, hinlegen*: folds, a short vibration for the seal, lands on the table |
+| Bookshelf (quiz) | A book slides out | Each question is a page turn; a right answer gets a bookmark | The book slides back into its gap |
+| Pinboard (dates) | A pin pops out, a card comes loose | Swiped cards fly off | A match is pinned to the board and stays there |
+| Coffee table (games) | Both sit down, the console lights up | Memory cards are dealt and flip in 3D | The winner raises their arms |
+| Calendar (visit) | Pages tear off until the visit date | A hand-drawn heart circles the day | Pages fly back |
+| Picture frames (moments) | The camera moves into the picture | Photos drop in like polaroids; a new one develops | It flies onto the wall |
+| Fridge (notes) | A note peels off under its magnet | Ticking is a pen stroke, deleting crumples the note | Snaps back with a click |
+| Heart lamp (ping) | Hold to charge, the lamp glows brighter | A heart rises and flies out of the window | The simulated reply flies back in |
+| Window | The camera flies through the glass | Swipe to change the view | Flies back into the room |
+| Plant | A watering can tips, drops fall | A new leaf unrolls | The blossom opens at level 6 |
+| Parcels | The ribbon unties, the lid jumps | The note floats up | Stays open-looking |
+| Cat or dog | Runs to your figure | Purrs or wags | Lies down again |
+| Armchair, desk | The figure sits down with a book or laptop | | |
+
+Sounds for paper, pages and magnets are synthesised and off by default (*Töne*).
 
 ## Bottom bar
 
@@ -100,7 +238,7 @@ The bar is **hidden in the room by default**, so the room gets the space.
 | An app is open (from an object or the bar) | visible below the sheet, so you can switch with one tap | visible |
 | Decorating | hidden | hidden |
 
-The bar always starts with **Zimmer**, followed by up to four apps of your choice out of *Spielen, Dates, Momente, Zettel, Brief, Treffen, Wir* (default: Spielen, Dates, Momente, Wir).
+The bar always starts with **Zimmer**, followed by up to four apps of your choice out of *Spielen, Dates, Momente, Zettel, Brief, Treffen, Wir* (default: Spielen, Dates, Momente, Wir). **Swiping sideways on an open sheet** switches to the next app in the same order. Dragging the sheet's handle down closes it, dragging it up expands it.
 
 | Hidden (default) | Shown on demand | Always shown, English |
 | --- | --- | --- |
@@ -108,19 +246,21 @@ The bar always starts with **Zimmer**, followed by up to four apps of your choic
 
 ## Figure states
 
-Each figure has its own state. A state changes **where** the figure is, **how** it sits or stands and **what** it holds, so it can be read without the label.
+Each figure has its own state. A state changes **where** the figure is, **how** it sits or stands and **what** it holds, so it can be read without the label. Changing a state is animated: the figure **walks** to its new place.
 
 | State (German) | In the room | Light |
 | --- | --- | --- |
-| Im Zimmer | Sits on the sofa | day |
+| Im Zimmer | Sits on the sofa; when both are in, two cups appear and they sit closer (*tea for two*) | day |
 | Online | Stands with a glowing phone | dusk |
 | Arbeitet | At the desk with a laptop, typing | day |
 | Kocht | At the stove with a pot, steam rises | day |
 | Liest | In the armchair with a book | day |
-| Braucht Nähe | On the sofa, head down, floating heart | dusk |
+| Braucht Nähe | On the sofa, head down, a small cloud above; the pet settles next to them | dusk |
 | Unterwegs | By the door with a bag | day |
-| Schläft | Lies on the sofa under a blanket, "z z z" | night |
-| Weg | A faded shadow on the sofa | night |
+| Schläft | Walks to the sofa, lies down, the blanket pulls up, "z z z" | night |
+| Weg | Walks out through the **door**; a faded shadow stays on the sofa | night |
+
+Coming back, the figure walks in through the door. **Gute Nacht sagen** also plays *lights out*: the fairy lights and the window light go off one after another, the lamp last. Afterwards a **morning note waits on the pillow**.
 
 | Im Zimmer | Online | Arbeitet |
 | --- | --- | --- |
@@ -129,6 +269,10 @@ Each figure has its own state. A state changes **where** the figure is, **how** 
 | <img src="screenshots/state-kocht.png" width="250" alt="State: cooking"> | <img src="screenshots/state-liest.png" width="250" alt="State: reading"> | <img src="screenshots/state-naehe.png" width="250" alt="State: needs closeness"> |
 | **Unterwegs** | **Schläft** | **Weg** |
 | <img src="screenshots/state-unterwegs.png" width="250" alt="State: out"> | <img src="screenshots/state-schlaeft.png" width="250" alt="State: asleep"> | <img src="screenshots/state-weg.png" width="250" alt="State: away"> |
+
+| Leaving through the door | Lights out |
+| --- | --- |
+| <img src="screenshots/door.png" width="250" alt="Mila walks to the door"> | <img src="screenshots/lights-out.png" width="250" alt="The lights go out one after another"> |
 
 **Choosing your state**
 
@@ -144,7 +288,7 @@ Each figure has its own state. A state changes **where** the figure is, **how** 
 
 Tap your partner's figure or the status line.
 
-- **Umarmen** (hug), **Anlehnen** (lean in), **Stupsen** (poke): both figures act it out for four seconds, hearts rise and the room buttons step aside.
+- **Umarmen** (hug), **Anlehnen** (lean in), **Stupsen** (poke): both figures act it out for four seconds, hearts rise and the room buttons step aside. Each gesture has its own vibration pattern, so it can be felt without looking.
 - **Etwas dalassen** (leave something): coffee, a flower or a cookie appears on the coffee table, up to three at once. It is a trace your partner finds later.
 - If the partner is asleep or away, the message says the gesture waits in the room.
 
@@ -154,28 +298,55 @@ Tap your partner's figure or the status line.
 
 ## Decorating the room
 
-*Einrichten* lowers the camera a little, hides all buttons and opens a tray **below** the room, so every change is visible while you make it. Movable things get a ring: **drag to move, tap to rotate by 45°**. *Fertig* saves. The room belongs to both partners.
+*Einrichten* lowers the camera a little, hides all buttons and opens a tray **below** the room, so every change is visible while you make it. **Tap to choose, drag to move.** A tapped piece, wall or floor gets a selection ring and opens the **inspector**: *Form · Farbe · Material · Lage* (rotate by 45°, reset). Moved furniture never ends up inside other furniture: a drop into an overlap slides to the nearest free spot, and positions snap to 25 cm. Every change can be undone (the arrow in the tray, or the toast). *Fertig* saves. The room belongs to both partners.
 
-| Tab | Options |
+| Tray tab | Content |
 | --- | --- |
-| Farben | 5 moods (Gemütlich, Nordisch, Waldhaus, Nachtzug, Verliebt); 5 wall colours; 4 floors; 5 sofa colours (rug and curtains follow) |
-| Deko | Rug: round, square, heart. Pet: cat, dog, none. Fairy lights. Winter decor (tree in December, snow in the window). Reset with undo |
-| Fenster | New York, Erfurt, Sea, Mountains, Winter forest, each with day, dusk and night |
-| Figuren | For both figures: hair (short, long, bun), glasses, 6 hair colours, 7 top colours (the avatars follow) |
+| Stimmung | 5 moods as starting points (Gemütlich, Nordisch, Waldhaus, Nachtzug, Verliebt); **saved rooms** under your own name, switched with one tap |
+| Zimmer | Walls and floor: form, colour, trim |
+| Möbel | Every piece, opens the inspector |
+| Deko | Pet (cat, dog, none), fairy lights, winter decor, party decor, which moment hangs in which frame |
+| Fenster | New York, Erfurt, Sea, Mountains, Winter forest; *Zwei Himmel* (Erfurt left, New York right) |
+| Figuren | For both figures: 6 hairstyles, 8 hair colours, 6 skin tones, 4 outfits, top and trouser colours, 4 glasses, beanie, scarf, earrings |
 
-**Movable:** heart lamp, side table, armchair, desk, plant, parcels, pet.
+**Forms and materials**
 
-| Colours | Decor | Window | Figures |
+| Item | Forms | Colour, material, details |
+| --- | --- | --- |
+| Sofa | Two-seater, corner sofa, Chesterfield, daybed, floor cushions | Fabric, velvet, leather; own cushion and blanket colours |
+| Armchair | Wingback, round lounge, beanbag, rocking chair | Upholstery and frame |
+| Coffee table, side table | Square, round, oval, nested pair | Wood, painted, terrazzo, glass |
+| Bookshelf | Tall unit, floating shelves, cube grid, ladder | Wood, painted, metal; spine palette |
+| Desk | Study desk, writing bureau, drafting table | Wood, painted, metal |
+| Lamp | Heart, mushroom, arc, paper lantern | Shade and base colour; warm, cool or tinted light |
+| Rug | Round, square, heart, runner, scalloped | Own colour; solid, striped or woven |
+| Curtains | Long drapes, sheer, blind, none | Colour |
+| Window | Grid, arched, wide | White, wood or black frame |
+| Kitchen | Retro rounded or modern flat fridge | Fridge and cabinet colour, handle finish |
+| Picture frames | Plain, wood, brass, polaroid, gallery cluster | Colour |
+| Pinboard | Cork, felt, wire grid | Frame colour |
+| Plant | Bushy, monstera, cactus, fern | Pot shape and colour |
+| Calendar, parcels | | Header and paper colour |
+| Walls | Matte, accent wall, stripes, botanical, dots, wood panelling, brick | Any colour, trim colour |
+| Floor | Planks, herringbone, tiles, concrete | Any colour |
+
+**Colours:** a curated palette, a *Farben in diesem Zimmer* row so new pieces match, and a free picker (hue, saturation, brightness, hex), modelled on the app's `CustomColorPickerDialog`. All forms and colours are free.
+
+> **Rule:** changing a form never breaks the feature. A beanbag is still the reading spot, floating shelves still open the quiz, a paper lantern still sends pings. Hotspots and camera targets are computed from the piece's bounds.
+
+| Moods | Room: walls and floor | Inspector | Free colour |
 | --- | --- | --- | --- |
-| <img src="screenshots/edit-colors.png" width="190" alt="Colours tab"> | <img src="screenshots/edit-decor.png" width="190" alt="Decor tab"> | <img src="screenshots/edit-window.png" width="190" alt="Window tab"> | <img src="screenshots/edit-figures.png" width="190" alt="Figures tab"> |
+| <img src="screenshots/edit-colors.png" width="190" alt="Moods tab"> | <img src="screenshots/edit-room.png" width="190" alt="Botanical wallpaper and herringbone floor"> | <img src="screenshots/edit-inspector.png" width="190" alt="Chesterfield sofa in velvet"> | <img src="screenshots/edit-colour-picker.png" width="190" alt="HSV colour picker"> |
+| **Decor** | **Window** | **Figures** | **The window, full screen** |
+| <img src="screenshots/edit-decor.png" width="190" alt="Decor tab"> | <img src="screenshots/edit-window.png" width="190" alt="Window tab with two skies"> | <img src="screenshots/edit-figures.png" width="190" alt="Figures tab"> | <img src="screenshots/window.png" width="190" alt="Full-screen window view"> |
 
-| Nordic, with a dog and the sea | Smitten, with fairy lights and a blooming plant |
+| Nordic | Smitten |
 | --- | --- |
 | <img src="screenshots/room-nordic.png" width="250" alt="Nordic room"> | <img src="screenshots/room-smitten.png" width="250" alt="Smitten room"> |
 
 ## Apps
 
-Apps open as a bottom sheet over the room. The handle at the top toggles full height. The camera turns towards the object the app belongs to.
+Apps open out of their object (see [Opening things](#opening-things-walk-zoom-grow)). The handle at the top toggles full height, or closes the sheet when dragged down. Drafts (letter, moment title, list entry) are kept.
 
 ### Play
 
@@ -189,15 +360,15 @@ Apps open as a bottom sheet over the room. The handle at the top toggles full he
 - **Weekly duel:** a score for both; the loser plans the next date.
 - **Question of the day:** your partner's answer unlocks only after you answered.
 - **This or That:** four pairs, both choose, at the end a match percentage.
-- **Partner quiz:** three questions with instant right/wrong feedback.
-- **Memory:** six pairs, move counter, the partner "watches".
+- **Partner quiz:** three questions with instant right/wrong feedback, page turns and bookmarks.
+- **Memory:** six pairs dealt onto the table, 3D card flips, move counter, the partner "watches".
 - **Doodle:** draw a word with five colours, the partner guesses.
 
 <img src="screenshots/doodle.png" width="250" alt="Doodle together">
 
 ### Date ideas
 
-Swipe or use the two round buttons. A yes from both is a **date match** with a suggested time in both time zones, which can be added to the calendar.
+Swipe or use the two round buttons. A yes from both is a **date match** with a suggested time in both time zones, which can be added to the calendar. The matched card stays pinned on the board in the room.
 
 | Swiping | Match |
 | --- | --- |
@@ -205,7 +376,7 @@ Swipe or use the two round buttons. A yes from both is a **date match** with a s
 
 ### Moments
 
-A photo grid. Add a moment (title and picture), open it full screen, give hearts, delete with undo, swipe down to close. The two newest moments hang on the wall of the room. In the prototype the "photos" are drawn scenes.
+A photo grid. Add a moment (title and picture), open it full screen, give hearts, delete with undo, swipe down to close. **Zimmer als Moment** saves a picture of the current room as a moment. You choose which moments hang in the frames (*Deko* tab). In the prototype the "photos" are drawn scenes.
 
 | Grid | Full screen | New moment |
 | --- | --- | --- |
@@ -213,24 +384,24 @@ A photo grid. Add a moment (title and picture), open it full screen, give hearts
 
 ### Notes, letter, ping
 
-- **Notes:** the shared list on the fridge. Tick, add with Enter, delete with undo.
-- **Letter:** read the letter lying in the room, reply using a starter text, leave it on the side table.
-- **Ping:** one big button. Heart, good night, miss you or good morning.
+- **Notes:** the shared list on the fridge. Tick (pen stroke), add with Enter, delete (crumple) with undo.
+- **Letter:** read the letter lying in the room, reply on paper using a starter text; sending folds and seals it.
+- **Ping:** hold the big button to charge it, or pick heart, good night, miss you or good morning.
 
-| Notes | Letter | Ping |
+| Notes | Reply | Ping |
 | --- | --- | --- |
-| <img src="screenshots/notes.png" width="250" alt="Shared list"> | <img src="screenshots/letter.png" width="250" alt="Letter"> | <img src="screenshots/ping.png" width="250" alt="Ping"> |
+| <img src="screenshots/notes.png" width="250" alt="Shared list"> | <img src="screenshots/letter-reply.png" width="250" alt="Writing a reply on paper"> | <img src="screenshots/ping.png" width="250" alt="Ping"> |
 
 ### Next visit, us, plant, open when
 
-- **Next visit:** big day counter, editable date (no past dates), both local times with the best time to call, a wish list.
-- **Us:** days together and a list of everything else.
+- **Next visit:** big day counter with a hand-drawn heart, editable date (no past dates), both local times with the best time to call, a wish list.
+- **Us:** days together and a list of everything else, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
 - **Plant:** either partner waters it, six levels, it blooms at the top and **never dies**.
-- **Open when …:** sealed parcels for certain moments ("… you miss me").
+- **Open when …:** sealed parcels for certain moments ("… you miss me"). **Time capsules** open only on a chosen date; you can pack your own.
 
-| Visit | Us | Plant | Open when |
+| Visit | Us | Plant | Open when, capsules |
 | --- | --- | --- | --- |
-| <img src="screenshots/visit.png" width="190" alt="Next visit"> | <img src="screenshots/us.png" width="190" alt="Us"> | <img src="screenshots/plant.png" width="190" alt="Plant"> | <img src="screenshots/open-when.png" width="190" alt="Open when parcels"> |
+| <img src="screenshots/visit.png" width="190" alt="Next visit"> | <img src="screenshots/us.png" width="190" alt="Us"> | <img src="screenshots/plant.png" width="190" alt="Plant"> | <img src="screenshots/capsules.png" width="190" alt="Open when parcels and time capsules"> |
 
 ## Settings
 
@@ -238,14 +409,22 @@ Opened with the gear at the top right. Every change applies immediately and is s
 
 | Group | Setting | Default | Effect in the prototype |
 | --- | --- | --- | --- |
-| Language | Deutsch / English | Deutsch | All texts |
+| Language | Deutsch / English | the browser's language | All texts |
 | Bottom bar | When needed / Always shown | When needed | See [Bottom bar](#bottom-bar) |
 | | Apps in the bar (max. 4) | Play, Dates, Moments, Us | Bar content |
 | Appearance | System / Light / Dark | System | Theme, including the room's backdrop |
-| | Labels in the room | on | Text under the round buttons |
+| | Accent colour: Terracotta / from the room / custom | Terracotta | Buttons and selections. *From the room* takes the sofa colour. Lightness is clamped so text on it keeps at least 4.5:1 in light and dark |
+| | Tint surfaces to the room | off | A hint of the wall colour in the background |
+| | Icons in the room: Always / On touch / Off | Always | Round buttons and name tags |
+| | Highlight: Glow / Outline / Floor ring | Glow | How tappable objects show themselves |
+| | Animations: Full / Short / Off | Full | See [Opening things](#opening-things-walk-zoom-grow) |
+| | Graphics: Automatic / Nice / Battery saver | Automatic | Pixel ratio and shadows; automatic lowers them on slow devices |
 | | Large text | off | Sheets and panel at 118 % |
-| | Reduce motion | off (follows the system) | No camera flights, pulsing or looping animation |
-| | Vibration | on | Short vibration where the device supports it |
+| | Reduce motion | off (follows the system) | No camera flights, walks, pulsing or looping animation |
+| | Zoom buttons | off (shown with reduced motion) | Closer, farther, reset instead of two fingers |
+| | Left-handed | off | Main buttons on the left |
+| | Vibration | on | A distinct pattern per gesture |
+| | Sounds | off | Paper, pages, magnets, quiet |
 | Privacy | Invisible | off | You appear as *Weg* |
 | | Share daily timeline | off | Shows the partner's day as a colour bar in the status sheet |
 | | Hide content on lock screen | on | Lock screen shows only neutral text |
@@ -253,13 +432,12 @@ Opened with the gear at the top right. Every change applies immediately and is s
 | | Visit countdown, new moments | on | Design only, stored but nothing is sent |
 | | Quiet hours 22–7 | on | Design only |
 | Names | Both nicknames (2–30 characters) | Noah, Mila | Everywhere |
-| Room | Decorate, reset (with undo) | | |
-| Previews | Lock screen, widgets | | |
-| Prototype | Simulate offline, show introduction again, reset demo | | For testing states |
+| Room | Decorate, reset (with undo), lock screen and widget previews | | |
+| Prototype | Simulate offline, start the tour, show the introduction again, about this prototype, reset demo | | For testing states |
 
-| Settings, top | Settings, further down |
-| --- | --- |
-| <img src="screenshots/settings.png" width="250" alt="Settings: language and bottom bar"> | <img src="screenshots/settings-more.png" width="250" alt="Settings: appearance and privacy"> |
+| Settings, top | Settings, further down | Custom accent |
+| --- | --- | --- |
+| <img src="screenshots/settings.png" width="250" alt="Settings: language and bottom bar"> | <img src="screenshots/settings-more.png" width="250" alt="Settings: icons, highlight, animations"> | <img src="screenshots/accent-custom.png" width="250" alt="Settings with a green custom accent"> |
 
 ## Lock screen and widgets
 
@@ -270,6 +448,8 @@ Previews of what CoupleBubble could show outside the app. With *hide content* on
 | <img src="screenshots/lock-distance.png" width="190" alt="Lock screen distance"> | <img src="screenshots/lock-status-private.png" width="190" alt="Lock screen with hidden content"> | <img src="screenshots/lock-ping.png" width="190" alt="Lock screen ping"> | <img src="screenshots/widgets.png" width="190" alt="Widgets"> |
 
 ## Dark mode, English, offline
+
+Offline, a **paper plane waits on the windowsill**; it flies off once you are online again.
 
 | Room, dark | "Us", dark | Offline banner |
 | --- | --- | --- |
@@ -293,9 +473,11 @@ The tokens follow the existing app (see [`AGENTS.md`](../../AGENTS.md), section 
 | `secondary` (accent) | `#B8441C` | `#FF8A65` | Main actions |
 | `secondaryContainer` | `#FBE3DA` | `#47291F` | Soft buttons, selection |
 
+**Adaptive accent.** A custom accent (or one taken from the room) is turned into `--accent`, `--onAccent`, `--accentC` and `--onAccentC` by `accentTokens(hex, dark)`: it keeps the hue, then moves the lightness until text reaches at least 4.5:1 on the background, in light and in dark mode. A check over 2000 random colours found no pair below 4.5:1. In Compose this maps to computing `secondary`, `onSecondary` and their container roles from a seed colour.
+
 Figure defaults: Noah `#4ECDC4`, Mila `#FF6B6B`, navy initials on both.
 
-**Type** (Roboto / system font): screen title 22 sp extra bold, list title 15.5 sp bold, body 14 sp, support 13 sp, section label 12 sp uppercase with 1.4 sp tracking, hero number 48–56 sp extra bold.
+**Type** (Roboto / system font): screen title 22 sp extra bold, list title 15.5 sp bold, body 14 sp, support 13 sp, section label 12 sp uppercase with 1.4 sp tracking, hero number 48–56 sp extra bold. The letter uses the system's serif and cursive fonts; nothing is downloaded.
 
 **Shape and space:** sheets 28 dp top corners, feature blocks and tiles 20–24 dp, buttons fully rounded (52 dp high), 20 dp side padding, rows at least 64 dp.
 
@@ -303,9 +485,9 @@ Figure defaults: Noah `#4ECDC4`, Mila `#FF6B6B`, navy initials on both.
 
 **Icons:** 24 dp line icons with 2 dp stroke; use the matching Material Symbols Rounded in the app.
 
-**Motion:** sheets and bar slide with a spring-like ease (about 350–400 ms); the camera eases to its target; figures glide between places. All of it stops with reduced motion.
+**Motion:** the camera follows a critically damped spring; windows grow out of their object (FLIP transform); figures walk at a speed that keeps every walk under 600 ms. All of it stops with reduced motion.
 
-**Haptics:** on confirmed actions (state set, message sent, item saved, game choice).
+**Haptics:** on confirmed actions, with a vocabulary: tick, confirm, hug (long), lean, poke (double), ping (heartbeat), seal, water. Nothing vibrates before the first tap on the page.
 
 **Copy:** German "du", warm and short, no marketing phrases. Success messages say what the partner will see.
 
@@ -316,24 +498,25 @@ One screen (the room) with layers on top. No navigation stack is needed.
 ```
 Room
 ├── Bottom bar (on demand)
-├── App sheet ── full height on demand
-│     └── full-screen viewer (moments)
-├── Decorate tray
+├── App sheet ── grows out of its object, full height on demand
+│     └── full-screen viewer (moments, window)
+├── Decorate tray ── inspector for the selected piece
+├── Tour card
 └── Previews: lock screen, widgets
 ```
 
-**Back order** (Escape in the prototype, system back in the app): overlay, then a game returns to its menu (there is also a back arrow), then sheet or bar, then decorate mode, then leave the app.
+**Back order** (Escape in the prototype, system back in the app): end the tour, skip a running sequence, close an overlay, a game returns to its menu (there is also a back arrow), close the sheet (the zoom plays in reverse) or the bar, leave decorate mode, then leave the app. With predictive back in Android the reverse zoom can follow the system gesture.
 
 ## Building it in Android
 
-This section is a proposal, not something the app already does.
+This section is a proposal, not something the app already does. Start with the [Road to the app](#road-to-the-app).
 
 **Screens and state**
 
 | Prototype | Compose |
 | --- | --- |
 | Room screen | `RoomScreen(state, onEvent)` with a `RoomViewModel` |
-| App sheet | `ModalBottomSheet`, or a custom sheet if the bar has to stay above the scrim |
+| App sheet growing out of an object | Shared element transition from the object's bounds; `ModalBottomSheet` as a fallback |
 | Bottom bar | `NavigationBar` inside `AnimatedVisibility` |
 | Settings | Extend the existing `SettingsScreen` |
 | Toast with undo | `SnackbarHost`, like the existing delete flows |
@@ -343,34 +526,27 @@ This section is a proposal, not something the app already does.
 
 | Option | Good | Bad |
 | --- | --- | --- |
-| Isometric 2D drawing in Compose Canvas | No new library, small, easy widgets | Fixed angle, no free rotation |
+| Isometric 2D drawing in Compose Canvas | No new library, small, easy widgets | Fixed angle, no free rotation, walking is 2D |
 | Filament (or a Compose wrapper such as SceneView) | Real 3D like the prototype | New dependency, larger APK, more work and testing |
 | WebView with this page | Fast to try | Feels non-native, bridge needed, poor for widgets |
 
-Adding a library needs explicit approval (see `AGENTS.md`). A good first step is the 2D isometric room: the states, positions and settings in this document work the same way.
+Adding a library needs explicit approval (see `AGENTS.md`). The spike in [Road to the app](#road-to-the-app) decides it. States, positions, forms and settings in this document work the same way in 2D.
 
 **Data sketch (Firestore, fits the free Spark plan)**
 
 | Path | Fields | Written by |
 | --- | --- | --- |
 | `spaces/{id}/presence/{uid}` | `state`, `until`, `updatedAt` | only that user |
-| `spaces/{id}/room/current` | `wall`, `floor`, `sofa`, `rug`, `view`, `pet`, `lights`, `season`, `positions`, `rotations` | both |
-| `spaces/{id}/room/current.looks.{uid}` | `hair`, `hairColor`, `top`, `glasses` | both |
+| `spaces/{id}/room/current` | `items.{itemId}` = `{form, color, material, …details, pos, rot}`, `view`, `twoSkies`, `pet`, `lights`, `season`, `frames` | both, merged per item field |
+| `spaces/{id}/room/current.looks.{uid}` | `cut`, `hair`, `skin`, `outfit`, `top`, `pants`, `glasses`, `hat`, `scarf`, `earrings` | both |
+| `spaces/{id}/room/presets/{presetId}` | `name`, `items` | both |
 | `spaces/{id}/gestures/{gestureId}` | `type`, `from`, `createdAt` | sender |
 | `spaces/{id}/plant/current` | `level`, `wateredAt` | both |
-| `spaces/{id}/parcels/{parcelId}` | `label`, `text`, `from`, `openedAt` | sender; receiver sets `openedAt` |
+| `spaces/{id}/parcels/{parcelId}` | `label`, `text`, `from`, `opensAt`, `openedAt` | sender; receiver sets `openedAt` |
 
-Notes, moments, reunion and names already exist in the app. Device-only settings (theme, bar, labels, haptics) belong in DataStore. **Invisible** should be done on the sender's device by writing `weg`, so the server never holds the real state. New collections need matching rules in `firebase/firestore.rules`.
+Notes, moments, reunion and names already exist in the app. Device-only settings (theme, accent, surface tint, bar, icons, highlight, animations, graphics, haptics, sounds, left-handed) belong in DataStore. **Invisible** should be done on the sender's device by writing `weg`, so the server never holds the real state. New collections need matching rules in `firebase/firestore.rules`.
 
 Without a push backend the app can only notify while its process is alive, so pings and states cannot be promised "instantly" on the Spark plan.
-
-**Suggested order**
-
-1. Manual presence states with a simple room illustration (highest value).
-2. Shared room colours and window view.
-3. Gestures and gifts.
-4. Furniture positions and figure looks.
-5. Games, plant, parcels.
 
 ## Design decisions
 
@@ -378,211 +554,97 @@ Without a push backend the app can only notify while its process is alive, so pi
 | --- | --- | --- |
 | Home screen | The room | It shows the partner at a glance |
 | Navigation | Tap objects; bar only when needed | More room, still one tap to switch |
+| Opening | Walk, object action, window grows out; always skippable | The room is a place, not a picture behind a menu |
+| After closing | Ongoing states stay, one-off actions walk back | The figure never contradicts the status |
+| Highlight | Glow by default, an outline added in daylight | Fits the warm room and keeps contrast |
 | Status | Set by hand, can expire, invisible mode | Presence must never become surveillance |
 | Status visibility | Pose, place, prop, name tag and text | Never colour alone |
-| Decorating | Tray below the room | Changes stay visible |
+| Decorating | Tray below the room; tap to choose, drag to move | Changes stay visible |
+| Colours | Moods are starting points; every piece can be overridden; the accent is contrast-clamped | Personal rooms without unreadable buttons |
 | Sheets | Bottom sheets, not new screens | The room stays the context |
 | Delete | Undo instead of a confirm dialog | Same as the app |
 | Plant | Cannot die | No guilt mechanics |
 | Money, streaks | No paywall, no ad unlocks, no streak pressure | Common complaints about similar apps |
 | Music | Removed | Not part of the product |
 
+How the after-closing rule was chosen:
+
+![Figure after closing: stays, walks back, mixed](screenshots/ideas/after-close.png)
+
 ## Open decisions
 
-These still need your answer before building:
+These still need an answer before a feature can become `Geplant`:
 
-1. **Is presence part of the product at all?** `AGENTS.md` currently says the app never pretends to know the partner's presence. Manual states are compatible with that idea, but the rule should be reworded first.
-2. **3D or 2D isometric** (table above).
+1. **Is presence part of the product at all?** `AGENTS.md` says the app never pretends to know the partner's presence. Manual states are compatible with that idea, but the rule should be reworded first.
+2. **3D or 2D isometric** (rendering spike).
 3. **Daily timeline:** keep it as an opt-in, or drop it? It is the feature closest to monitoring.
 4. **Relationship to the current app:** does the room replace the dashboard, or become a third tab?
 5. **Long-distance only?** Visit countdown, time zones and remote dates assume it.
-6. **Room conflicts:** what happens when both decorate at the same time? Proposal: last write wins per field.
+6. **Room conflicts:** what happens when both decorate at the same time? Proposal: last write wins per item field, plus *live co-decorating* (see [New ideas](#new-ideas)).
 
 ## Ideas
 
-Everything in this section is **not built yet**. It describes where the prototype should go next. Screenshots show how things look **today**; flows that do not exist yet are drawn as diagrams. Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large.
+**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [New ideas](#new-ideas) · [Moments on a map](#moments-on-a-map) · [Suggested order](#suggested-order)
 
-**Decisions with mockups:** [Decisions](#decisions)
+Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large. Everything here is `Konzept` until it passes the gate in `AGENTS.md`.
 
-**In this section:** [Living figures](#1-living-figures) · [Zoom and open](#2-zoom-and-open) · [Hide icons, highlight objects](#3-hide-the-icons-highlight-what-can-be-tapped) · [Peak usability](#4-peak-usability) · [Moments on a map](#5-moments-on-a-map) · [Deep customisation](#6-deep-customisation-furniture-forms-and-colour-schemes) · [More ideas](#7-more-ideas) · [Order of work](#8-suggested-order)
+### Built in the prototype
 
-### 1. Living figures
-
-**Idea:** tapping something makes **your figure walk there** before anything opens. The room then feels like a place you move through, not a menu with a 3D picture behind it.
-
-```mermaid
-flowchart LR
-    A[Tap the letter] --> B[Your figure stands up]
-    B --> C[Walks around the furniture]
-    C --> D[Turns to the table and reaches]
-    D --> E[Camera closes in]
-    E --> F[Letter opens]
-```
-
-**How it should behave**
-
-- **Real walking:** legs and arms swing, the figure turns into the direction of travel and slows down before arriving.
-- **Paths go around furniture.** Because furniture can be moved, the path has to be calculated (a small grid over the floor is enough).
-- **Each place has its own arrival pose:** reach for the letter, pull a book, sit down at the coffee table, water the plant, crouch to the pet.
-- **Your partner reacts:** looks over, waves, or makes room on the sofa.
-- **Tap the empty floor** and your figure walks there.
-- **Status changes are visible too.** Switching to *Unterwegs* or *Weg* sends the figure out through a door; coming back, it walks in again. Falling asleep: it walks to the sofa and pulls up the blanket.
-- **Never in the way:** a second tap skips the walk. The walk takes at most about 600 ms, however far it is.
-
-> **Important rule:** walking is only a local animation. It does **not** change the shared status. Otherwise tapping the bookshelf would tell your partner that you are reading.
-
-### 2. Zoom and open
-
-**The problem today:** tapping an icon moves the camera a little, but the sheet slides up at the same moment and covers exactly that movement. The effect is there and nobody sees it.
-
-| Today: the sheet appears, the room hardly matters |
-| --- |
-| <img src="screenshots/letter.png" width="230" alt="Today the letter opens as a plain sheet"> |
-
-**New sequence: three beats, then the content**
-
-```mermaid
-sequenceDiagram
-    participant Y as You
-    participant F as Figure
-    participant C as Camera
-    participant O as Object
-    participant W as Window
-    Y->>O: Tap
-    F->>O: Walks over
-    C->>O: Flies in until the object fills the screen
-    O->>O: Does its own action
-    O->>W: Window grows out of the object
-    Y->>W: Close
-    W->>O: Shrinks back, the action plays in reverse
-    C->>C: Returns to the room
-```
-
-1. **Approach** (about 350 ms, overlaps the walk): everything else softens, the camera flies right up to the object.
-2. **Object action** (about 400 ms): the object does what the real thing would do.
-3. **Window** (about 300 ms): the app grows **out of the object** instead of sliding up from the bottom.
-
-All motion uses springs, as the app's design rules require.
-
-**The letter as the showcase**
-
-| Step | What you see |
+| Idea | Where |
 | --- | --- |
-| 1 | The camera dives to the side table. An unread letter trembles slightly |
-| 2 | The envelope lifts and turns towards you |
-| 3 | The seal breaks, the flap folds open, small paper crumbs fall |
-| 4 | The sheet of paper slides out and unfolds in two folds |
-| 5 | The paper grows to full screen. Its texture and handwriting-style heading stay: you are reading *that* letter |
-| Sending | The paper folds up, slips into an envelope, the seal is stamped (short vibration), the envelope lands on the table |
+| Letter pilot: tremble, seal, unfold, ink, fold and seal | [Opening things](#opening-things-walk-zoom-grow) |
+| Walking figures with paths around furniture, arrival poses, partner reactions, tap the floor to walk | [Opening things](#opening-things-walk-zoom-grow) |
+| An opening effect for every object, skippable; *Animationen: Voll / Kurz / Aus* | [Opening things](#opening-things-walk-zoom-grow) |
+| Pinch, two-finger pan, double tap to reset, sheet drag and sideways swipe, 48 px targets | [The room](#the-room), [Bottom bar](#bottom-bar) |
+| Furniture collision, snapping and undo | [Decorating](#decorating-the-room) |
+| Long press quick actions, one-time gesture hints | [The room](#the-room) |
+| Icons always / on touch / off; glow, outline, floor ring; a long press on the floor shows everything | [The room](#the-room) |
+| News on the object and *since your last visit*; drafts | [The room](#the-room), [Apps](#apps) |
+| Left-handed mode, synthesised sounds, paper plane while offline, adaptive graphics | [Settings](#settings) |
+| Door, animated status changes, lights out | [Figure states](#figure-states) |
+| Deep customisation: 18 items with forms, materials, details and any colour, saved rooms, more figure options and skin tones | [Decorating](#decorating-the-room) |
+| Custom accent with contrast clamp, surface tint | [Design system](#design-system) |
+| Tea for two, two skies, morning note, time capsule, own photos in frames, mood cloud, sleeping pet, anniversary decor, room snapshot | [Figure states](#figure-states), [Apps](#apps) |
+| Guided tour, browser language, status labels, about sheet, WebGL fallback | [Guided tour](#guided-tour-and-first-start) |
+| Keyboard and screen reader access to the 3D objects | [Accessibility](#accessibility) |
+| Deep links and the screenshot/check script | [Technical notes](#technical-notes) |
 
-**An effect for every object**
+### Still open
 
-| Object | Opening | Inside | Closing or finishing |
-| --- | --- | --- | --- |
-| Letter | Envelope opens, paper unfolds | Ink appears line by line on a new letter | Folds back and is sealed |
-| Bookshelf (quiz) | The figure pulls out a book, it flies to you and opens | Next question is a page turn; right answers get a bookmark | Book closes and slides back into its gap |
-| Pinboard (dates) | A pin pops out, a card comes loose | Swiped cards fly off the board; on a match two cards are pinned together | Matched date stays visible on the board |
-| Coffee table (games) | Both sit down, the console lights up | Cards are dealt, memory cards flip in 3D | Figures lean back; the winner raises their arms |
-| Calendar (visit) | Pages tear off quickly until the visit date | A hand-drawn heart circles the day | Pages fly back to today |
-| Picture frames (moments) | The camera moves *into* the picture | Other photos drop in like polaroids | A new moment develops like a polaroid and flies onto the wall |
-| Fridge (notes) | A note peels off under its magnet | Checking off is a pen stroke, deleting crumples the paper | The note snaps back with a click |
-| Heart lamp (ping) | Hold to charge: the lamp glows brighter | A heart rises out of the lamp | It flies out of the window towards your partner; an incoming ping flies in |
-| Window | The camera flies through the glass into the view | Swipe to change the view | Fly back into the room |
-| Plant | A watering can tips, drops fall | A new leaf unrolls | At level 6 the blossom opens |
-| Parcels | The ribbon unties, the lid jumps off | The note floats up | Lid closes, the parcel stays open-looking |
-| Cat or dog | The pet runs to your figure | Purrs or wags | Lies down again |
-| Armchair and desk | The figure sits down, opens a book or laptop | | Stands up |
-
-**Keep it fast**
-
-| Situation | Animation |
-| --- | --- |
-| First time an object is opened | Full |
-| Every later time | Full, one tap anywhere skips it |
-| Switching through the bottom bar | Short (about 200 ms fade), so switching stays quick |
-| *Reduce motion* is on | No flights, a plain crossfade |
-| Settings and the gear | No cinematic effect, it is a tool |
-
-New setting **Animationen: Voll / Kurz / Aus**.
-
-**In Compose:** shared element transitions for "grows out of the object", predictive back to scrub the zoom backwards with the system gesture.
-
-### 3. Hide the icons, highlight what can be tapped
-
-**Idea:** the round buttons can be switched off. The room is then clean, and the **objects themselves** show that they can be tapped.
-
-| Today: eight buttons and two name tags on the room |
-| --- |
-| <img src="screenshots/room.png" width="230" alt="Today the room carries many buttons"> |
-
-New setting **Symbole im Zimmer** (replaces *Beschriftungen im Zimmer*):
-
-| Value | Behaviour |
-| --- | --- |
-| Immer | As today |
-| Beim Antippen | Hidden; touching the room shows them for two seconds |
-| Aus | Never; objects are highlighted instead |
-
-**Highlight styles** (selectable)
-
-| Style | Look | Best for |
+| Idea | What it adds | Effort |
 | --- | --- | --- |
-| Outline | A terracotta line around the object, slowly "breathing" | Clarity, the default |
-| Glow | The object itself shines warmly from within | Night rooms |
-| Floor ring | A soft coloured ring under the object | Calm, minimal |
+| Moments on a map | See [below](#moments-on-a-map) | L |
+| While you were away | The hug or poke you missed is played again when you come back | M |
+| Both tap | Both touch the same object at the same time, something special happens | M |
+| Visit day | A suitcase fills up over the last week; on the day the door opens and the figures meet | M |
+| Souvenir shelf | Every visit and milestone leaves an object | M |
+| Voice note on the side table | Hear the voice, not only read | M |
+| Fridge drawings | Sketch directly on a note | M |
+| Draw your own poster | A personal picture for the empty wall | M |
+| Unlock by milestones | New furniture at 100 and 365 days, free | M |
+| Balcony or kitchen | A second area for stargazing or cooking dates | L |
+| Interactive widget | Send a heart straight from the home screen | M |
+| Live wallpaper | The room as the phone's wallpaper | L |
+| Watch tile | Partner state and a ping on the wrist | L |
 
-**Rules**
+**Considered and rejected:** music player (removed), automatic presence from phone sensors or location, "last seen" times and read receipts, paid pet food, streaks that break.
 
-- **News is stronger than normal:** an unread letter, a new parcel or a thirsty plant pulses more brightly and bounces once.
-- **Long press on the floor:** every tappable object lights up with its name for two seconds ("show me everything").
-- **Finger down on an object:** it lifts a little and its name appears; sliding away cancels.
-- **First start with icons off:** the objects light up one after another, once.
-- **Never colour alone:** outline and movement carry the same information.
-- **Screen readers and keyboard** still find every button; it is only invisible.
-- **Name tags** follow the same setting, so a clean room is really clean.
+### New ideas
 
-### 4. Peak usability
-
-**Gaps in the current prototype, to fix first**
-
-| Gap | Fix | Effort |
+| Idea | What it adds | Effort |
 | --- | --- | --- |
-| No two-finger zoom, only the mouse wheel | Pinch to zoom, two fingers to move | S |
-| A sheet cannot be swiped down | Drag the handle: down closes, up expands | S |
-| Plant, parcels and pet are small targets | Invisible touch areas of at least 48 dp around every object | S |
-| Name tags are under 48 dp | Larger touch area around the tag | S |
-| Furniture can be dragged into other furniture | Collision check and snapping | M |
+| Live co-decorating | While both decorate, you see the partner's selection ring and name on the piece they hold; changes merge per item field. Answers open decision 6 | M |
+| Two halves of one room | Each half carries one city's light and time; on visit day the dividing wall dissolves | L |
+| Room time-lapse | *Unser Zimmer im Wandel*: a year of decorating replayed in 10 seconds, savable as a moment | M |
+| Bedside mode | While charging at night, a dimmed room as a clock; nothing rings | M |
+| High-contrast room | Strong outlines, no glow, flat colours for low vision | S |
+| Breathe together | Both hold the lamp at the same time: a shared one-minute breathing animation | M |
+| Seasons from both places | Opt-out decor for both locales (Advent in Erfurt, Thanksgiving in New York) | S |
+| Gentle weekly check-in | *Wie geht's uns?* on the sofa, private until both have answered | M |
 
-**Gestures**
-
-- **Double tap on the floor:** camera back to the start view.
-- **Long press on an object:** quick actions without opening (lamp: send a heart; letter: write a new one; plant: water).
-- **Swipe sideways on a sheet:** next app.
-- **System back:** plays the zoom backwards.
-- **One-time hints**, only one at a time, like the app's existing gesture hints.
-
-**Orientation**
-
-- **News lives on the object**, not as a number badge: flag up at the letter, new parcel, new photo in the frame.
-- **"Since your last visit":** a short camera tour to what is new (letter, gift on the table, watered plant). Always skippable.
-- **Undo everywhere**, including moving furniture.
-- **Drafts everywhere:** nothing you typed is ever lost.
-
-**Comfort**
-
-- **Left-handed mode:** the *Programme* button and main actions move to the other side.
-- **Sounds per object** (paper, page, click of a magnet), off by default; haptics only for confirmed actions.
-- **Offline you can see:** a paper plane waits on the windowsill and flies off once you are online again.
-- **Battery:** render at full rate only while something moves, otherwise slow down or pause.
-- **Start:** the room is visible within a second; details may appear afterwards.
-
-### 5. Moments on a map
+### Moments on a map
 
 **Idea:** when you save a moment you can attach **where it happened**, and see all your moments on a map.
-
-| Today: moments are a grid without places |
-| --- |
-| <img src="screenshots/moments.png" width="230" alt="Today moments are a photo grid"> |
 
 **Views in *Momente*:** *Raster* · *Karte* · *Zeitachse*
 
@@ -590,9 +652,9 @@ New setting **Symbole im Zimmer** (replaces *Beschriftungen im Zimmer*):
 flowchart TD
     S[Save a moment] --> Q{Add a place?}
     Q -->|No, default| G[Grid and timeline only]
-    Q -->|Set it yourself| M[Pin on the map]
+    Q -->|Set a pin yourself| M[Exact place on the map]
+    Q -->|Use my location, asked right now| M
     Q -->|From the photo, after asking| M
-    Q -->|Rough current location| M
 ```
 
 **On the map**
@@ -605,173 +667,33 @@ flowchart TD
 - **"Ein Jahr her":** the map reminds you what happened at this place.
 - A small summary: cities together, countries, kilometres travelled to each other.
 
-**In the room:** a world map on the wall. Tapping it zooms in until the wall map becomes the real map view, so it fits the effects from section 2.
+**In the room:** a world map on the wall. Tapping it zooms in until the wall map becomes the real map view, like every other object.
 
-**Privacy conflict to decide first**
+**Privacy (decided, see `AGENTS.md`)**
 
-`AGENTS.md` allows only **rough** location (about 10 km) and never fine or background location. A memory map invites exact pins. Proposal:
+Exact places are allowed for moments, under these rules:
 
-- **No place by default.** Every place is chosen per moment.
-- Automatic places are stored at **city level**.
-- An **exact spot** exists only if you put the pin there yourself.
-- Places are visible to the two of you only, can be removed at any time, and are never used to show where someone is now.
+- **No place by default.** A place is attached per moment, only by the user.
+- **Exact** places come from a pin set by hand, or from `ACCESS_FINE_LOCATION` **in the foreground**, asked for at the moment the place is attached. Never in the background.
+- Places are visible to the two of you only, can be removed at any time and are **never used to show where someone is now**.
+- The reunion's live distance stays rounded to about 10 km, as today.
 
 **Technical notes**
 
 - Prototype: a drawn map, because the page must not make external requests.
-- Android: a real map needs a new library (for example Google Maps SDK or MapLibre) and therefore your approval; a drawn map needs none.
+- Android: a real map needs a new library (for example Google Maps SDK or MapLibre) and therefore approval; a drawn map needs none.
 - Data: the moment gets an optional `place` (`name`, `lat`, `lng`, `precision`).
 - Reading the place from a photo has to happen before the photo is compressed, and Android's photo picker may strip location data. Check this early.
 
-### 6. Deep customisation: furniture, forms and colour schemes
+### Suggested order
 
-**Idea:** make as much of the room and its look customisable as possible. Every piece of furniture should have selectable **forms, colours, materials and details**, and the **colour scheme** itself should be built to support customisation instead of locking the couple into a few fixed presets.
-
-| Today: a handful of presets, fixed furniture shapes, rug and curtains tied to the sofa |
-| --- |
-| <img src="screenshots/edit-colors.png" width="230" alt="Today decorate mode offers only a few preset colours"> |
-
-**Every piece of furniture customisable**
-
-In decorate mode, tapping any object (or wall/floor) opens a compact inspector for that item: **Form · Colour · Material · Position/Rotation**.
-
-```mermaid
-flowchart LR
-    A["Tap Einrichten"] --> B["Tap any piece, wall or floor"]
-    B --> C["Choose form and style"]
-    B --> D["Pick colour and material"]
-    B --> E["Drag, rotate or swap"]
-    C --> F["Live preview in the room"]
-    D --> F
-    E --> F
-    F --> G["Save or undo"]
-```
-
-| Item | Form and style options | Colour, material and details |
+| Step | Content | Why |
 | --- | --- | --- |
-| Sofa | Classic two-seater, L-shaped corner sofa, Chesterfield, minimalist daybed, floor cushion lounge | Fabric, velvet or leather; independent cushion and blanket colours |
-| Armchair | Wingback, round lounge chair, beanbag, rocking chair | Independent upholstery and frame wood/metal |
-| Coffee & side table | Round, square, oval, nested pair | Wood tones, painted, stone/terrazzo or glass top |
-| Bookshelf | Tall wooden unit, floating wall shelves, cube grid, ladder shelf | Frame colour/wood; book spine palette |
-| Desk & chair | Sleek study desk, writing bureau, drafting table; matching chair styles | Wood, painted or metal; lamp/accessories on top |
-| Lamp | Heart lamp, mushroom lamp, arched floor lamp, paper lantern | Base/shade colour and warm, cool or tinted light glow |
-| Rug | Round, square, heart, runner, scalloped/organic | Own colour and pattern (solid, striped, woven), independent of the sofa |
-| Curtains & window | Long drapes, sheer curtains, blinds, none; grid, arched or wide frame | Curtain colour/opacity and window frame finish |
-| Kitchen & fridge | Retro rounded or modern flat fridge; compact stove/countertop | Fridge body colour, handle finish, magnet style, countertop material |
-| Wall & decor items | Frame styles (wood, brass, Polaroid, gallery cluster), pinboard shapes (cork, felt, wire grid), plant species and pot shapes | Own colours and finishes for frames, pots, calendar and parcels |
-| Walls & floor | Matte paint, accent wall, wallpaper patterns (stripes, botanical, dots), wood panelling, brick; parquet, herringbone, tiles, concrete | Any wall or floor tone, plus optional trim/baseboard colour |
-| Figures | More hairstyles, outfits, glasses and small accessories | Expanded skin, hair and clothing colours |
-
-> **Important rule:** changing an object's form never breaks its app feature. A beanbag is still the reading spot, floating shelves still open the quiz, and a mushroom lamp still sends pings.
-
-**A colour scheme built for customisation**
-
-Today the UI uses a fixed Navy (`#0F2137`) + Terracotta (`#B8441C`) palette, and room moods bundle walls, floor, sofa, rug and curtains together. Once couples can design their own room freely, a rigid colour scheme starts to clash with their choices.
-
-- **Neutral, adaptable UI chrome:** sheets, top bar and controls use calm, neutral surfaces (or take a subtle tint from the room's palette) so they harmonise with any room — whether warm terracotta, sage green, pastel rose, monochrome or deep forest.
-- **Customisable app accent:** couples can choose their own accent colour for buttons, highlights and selections, or let it derive automatically from their room mood. Contrast is checked and clamped automatically so text and controls stay WCAG-readable in both light and dark mode.
-- **Moods as starting points, not locks:** picking a mood fills in a coordinated base across walls, floor and furniture, after which every single item can be overridden individually. Rug and curtains no longer have to copy the sofa.
-- **Free colour picking with harmony helpers:** offer curated palettes, a *"Colours in this room"* quick row (so new pieces match effortlessly) and a full colour picker for exact shades.
-- **Saved room presets:** save multiple custom room setups (for example *Sommer*, *Winterabend*) and switch between them with one tap.
-- **Shared room, personal UI:** furniture forms, materials and room colours are shared between both partners; light/dark mode and optional UI tint overrides stay per device.
-- **No paywalls:** all furniture forms, materials and colours remain free (matching the app's design decisions; milestone unlocks stay optional and free).
-
-**Technical notes**
-
-- **Data model:** store each customisable item in `spaces/{id}/room/current.items.{itemId}` with `{ form, color, material, pos, rot }`, keeping a small flat document that merges cleanly per item on concurrent edits.
-- **Geometry in 3D / 2D:** build furniture forms from modular procedural parts (or swappable lightweight templates) so adding forms stays small in bundle size and requires no external assets.
-- **Theme tokens:** compute safe `onPrimary` / `onSecondary` / container tones from the chosen accent (similar to Material 3 dynamic colour roles) so dark mode, light mode and large text keep full contrast.
-
-### 7. More ideas
-
-**Together in the room**
-
-| Idea | What it adds | Effort |
-| --- | --- | --- |
-| Tea for two | When both are in the room, two cups appear and both sit closer | S |
-| Lights out | "Gute Nacht": the lights go off one after another, the lamp last | S |
-| While you were away | The hug or poke you missed is played again when you come back | M |
-| Both tap | If both touch the same object at the same time, something special happens | M |
-| Visit day | A suitcase fills up over the last week; on the day the door opens and the figures meet | M |
-| Two skies | The window is split: your sky on one side, your partner's on the other | S |
-
-**Things that stay**
-
-| Idea | What it adds | Effort |
-| --- | --- | --- |
-| Souvenir shelf | Every visit and milestone leaves an object | M |
-| Voice note on the side table | Hear the voice, not only read | M |
-| Fridge drawings | Sketch directly on a note | M |
-| Own photos in frames | Choose which moment hangs where | S |
-| Morning note | A letter waits on the pillow after "good night" | S |
-| Time capsule | A parcel that only opens on a chosen date | S |
-| Draw your own poster | A personal picture for the empty wall | M |
-
-**Small delights**
-
-| Idea | What it adds | Effort |
-| --- | --- | --- |
-| Mood cloud | A small weather symbol above a figure on a rough day | S |
-| Sleeping pet | The pet settles next to whoever needs closeness | S |
-| Birthdays and anniversaries | Garland and cake appear automatically | S |
-| Unlock by milestones | New furniture at 100 and 365 days, free | M |
-| Best time to call | The overlap of both days, one line in the room | M |
-| Balcony or kitchen | A second area for stargazing or cooking dates | L |
-
-**Outside the app**
-
-| Idea | What it adds | Effort |
-| --- | --- | --- |
-| Interactive widget | Send a heart straight from the home screen | M |
-| Live wallpaper | The room as the phone's wallpaper | L |
-| Watch tile | Partner state and a ping on the wrist | L |
-| Room snapshot | Save a picture of the room as a moment | S |
-
-**Considered and rejected:** music player (removed), automatic presence from phone sensors or location, "last seen" times and read receipts, paid pet food, streaks that break.
-
-### 8. Suggested order
-
-| Step | Content | Why first | Effort |
-| --- | --- | --- | --- |
-| 1 | **Letter pilot:** walk, zoom, open, seal | Proves the whole feeling on one object | M |
-| 2 | Touch basics: pinch, swipe sheet, larger targets | Cheap and felt at once | S |
-| 3 | Hide icons and highlight objects | Cleaner room, builds on step 2 | M |
-| 4 | Walking and effects for all other objects | Reuses the pilot | L |
-| 5 | Door and animated status changes | Makes the states come alive | M |
-| 6 | Deep customisation: furniture forms, materials and flexible colour scheme | Makes every room truly personal | L |
-| 7 | Moments map | Needs the privacy decision first | L |
-| 8 | Rituals and small delights | One at a time | S each |
-
-### Decisions
-
-These were open questions. Answers and recommendations, with mockups to decide visually.
-
-**1. Full animation every time, but short.** Every object plays its full sequence on every tap, so the room always feels alive. The total stays under about 1.2 seconds: figure walk at most 600 ms, camera 350 ms, object action 400 ms, window 300 ms. Responsiveness comes from three rules:
-
-- **Never blocked:** a new tap during an animation jumps to the new target at once.
-- **Input first:** the sheet is usable as soon as the window starts to grow, not when the animation ends.
-- **Skippable:** a tap anywhere during the walk finishes it instantly.
-
-**2. Does the figure stay after closing? My recommendation: a mix (C).**
-
-| Option | For | Against |
-| --- | --- | --- |
-| A: stays where it is | The room stays honest. A figure sitting in the armchair means "reading", which is the real status. | After a one-off action such as a letter, the figure stands around as if it were still busy. |
-| B: walks back | Always clean, the room looks like a resting place. | A second walk costs time and makes every tap feel slower. |
-| **C: mixed (recommended)** | Ongoing states (*Liest*, *Arbeitet*, *Kocht*) keep the figure at their place. One-off actions (letter, ping, note) walk back. | Two rules to explain, and the code needs to know which case applies. |
-
-C matches the states you already see in the room, so the figure never contradicts your status. The rule is easy to state: *"it stays while you are doing something, and returns when you are done."*
-
-![Figure after closing: stays, walks back, mixed](screenshots/ideas/after-close.png)
-
-**3. Highlight style: glow (chosen as default).** The mockup shows the three styles on the same spot. Glow reads as light coming from the object, which fits the warm mood of the room. Two things to check when building:
-
-- **Daylight contrast:** on the cream background a glow is weaker than an outline. Test it on the day palette before settling. If it is too faint, the outline can be used automatically in daylight, with glow at night.
-- **Keep the setting:** the style stays selectable, so the choice can be changed without a rebuild.
-
-![Three highlight styles on the same object](screenshots/ideas/highlight-styles.png)
-
-**Everything else:** all ideas are written down in this section, including the ones that were only in conversation. Nothing has been implemented yet.
+| 1 | Answer the open decisions, rendering spike | Gate for anything `Geplant` |
+| 2 | Manual presence with a simple room in Android | Highest value, smallest slice |
+| 3 | Moments on a map (prototype, then app) | The privacy rules are decided now |
+| 4 | Live co-decorating | Needed once the room is shared for real |
+| 5 | Rituals and small delights | One at a time |
 
 ## Privacy
 
@@ -782,25 +704,28 @@ Presence features can slide from care into control. The rules of this design:
 - Invisible mode looks exactly like *Weg*.
 - The timeline is off by default.
 - The lock screen hides content by default.
-- Location is only a distance, as in the app's reunion feature.
+- Live location is only a rough distance, as in the app's reunion feature. Exact places exist only on moments, chosen by the user ([Moments on a map](#moments-on-a-map)).
+- Walking in the room is local and never changes the shared status.
 
 ## Accessibility
 
 - Buttons, switches and checkboxes are real controls with names and states; sheets and toasts have roles.
-- Main touch targets are at least 48 px.
-- Full keyboard use for the interface; Escape goes back. The 3D scene itself is pointer-only, but every object with a feature is also reachable through its round button, the apps or "Us".
-- Status is shown with text and pose, not only colour.
-- Reduced motion and large text settings.
+- **The 3D objects are reachable by keyboard:** the arrow keys move a focus through the objects in a fixed order, the focused object is highlighted in the room and Enter opens it. The round buttons stay in the accessibility tree when icons are hidden.
+- Touch targets are at least 48 px; a tap within 24 px of an object counts for it. The sheet handle and name tags have large hit areas.
+- Every gesture has a non-gesture alternative: zoom buttons, the object buttons, and the long press actions also exist in the sheets.
+- Status is shown with text and pose, not only colour; highlight is light *and* movement.
+- Reduced motion (and *Animationen: Aus*) removes flights, walks and pulsing; the tour no longer advances on its own.
+- Large text setting; the custom accent always keeps 4.5:1.
 
-Name tags above the figures are smaller than 48 px (the status line below the room is the large alternative). Not done yet: a screen reader test, a full contrast audit and focus trapping inside sheets. In the app, follow section 5 of `AGENTS.md`.
+Not done yet: a real screen reader test and focus trapping inside sheets. In the app, follow section 5 of `AGENTS.md`.
 
 ## Limits of the prototype
 
 - The partner is simulated; answers and scores are fixed sample values.
 - No accounts, no sync, no notifications.
-- Gifts on the table and the letter left in the room are gone after a reload; states, room, lists, moments, wishes and settings are kept.
+- Gifts on the table and the letter left in the room are gone after a reload; states, room, saved rooms, lists, moments, wishes, drafts and settings are kept.
 - Moment pictures are drawn scenes, not photo uploads.
-- Tested in desktop Chromium with software rendering, **not on real phones**.
+- Tested with Playwright in Chromium (software rendering, phone viewports, touch emulation), not yet on a range of real phones.
 - The bundled three.js build logs a deprecation warning.
 - Data such as distance and time zones is fixed to Erfurt and New York.
 
@@ -811,9 +736,32 @@ Name tags above the figures are smaller than 48 px (the status line below the ro
 | `index.html` | The whole prototype: styles, data and texts, 3D scene, UI, apps, settings |
 | `lib/three.min.js` | Local copy of three.js |
 | `screenshots/` | Images used in this README (540 px wide) |
+| `tools/shots.mjs` | Screenshot and smoke check script (not served) |
 
 The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Keep the prototype in those two files, or update the Dockerfile together with a split.
 
-- Storage key: `cb3d.v2` in `localStorage`. *Reset demo* in the settings clears it.
-- For scripted testing the page exposes `window.cb`: `open(id)`, `close()`, `setState(who, state)`, `openEdit(tab)`, `closeEdit()`, `openLock(view)`, `openHome()`, `set(key, value)`, `gesture(type, text)`, `state()`.
-- When a visible screen changes, retake the affected screenshots.
+- **Storage:** `cb3d.v3` in `localStorage`, migrated once from `cb3d.v2` (old wall, floor, sofa, rug and figure looks map onto the new item model; *Beschriftungen* becomes *Symbole im Zimmer*). *Reset demo* in the settings clears it.
+- **Rendering:** frames are drawn at full rate only while something moves, at about 15 fps when idle and not at all in a hidden tab. *Grafik: Automatisch* measures frame times and lowers the pixel ratio and shadows on slow devices.
+- **Deep links** (combine with `&`):
+
+| Link | Opens |
+| --- | --- |
+| `#tour` | The guided tour |
+| `#lang=en`, `#lang=de` | Language |
+| `#brief`, `#quiz`, `#dates`, `#spielen`, `#treffen`, `#momente`, `#zettel`, `#ping`, `#pflanze`, `#paeckchen`, `#wir`, `#einstellungen`, `#ueber`, `#status`, `#naehe` | That app |
+| `#einrichten`, `#einrichten/farben`, `#einrichten/zimmer`, `#einrichten/sofa` … | Decorate mode, a tab or a piece in the inspector |
+| `#status/kocht` (any state) | Sets Mila's state |
+| `#fenster`, `#sperrbildschirm`, `#widgets` | Window view, lock screen, widgets |
+
+- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `state()`.
+- **Checks and screenshots** (Playwright; a global install is used if the repository has none):
+
+```
+node docs/mockup3d/tools/shots.mjs --check      # every app, state, form and setting, the tour, deep links,
+                                                # touch, migration, phone viewport, no WebGL; fails on
+                                                # console errors or any non-file request
+node docs/mockup3d/tools/shots.mjs              # retakes all screenshots (540 px wide)
+node docs/mockup3d/tools/shots.mjs room letter  # retakes only these
+```
+
+Run `--check` before every push to `main` that touches `docs/mockup3d/` (it redeploys the live demo), and retake the screenshots of screens that changed visibly.
