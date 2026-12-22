@@ -103,6 +103,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Our book and notes between its pages | `Konzept` | Every answered question of the day is kept with both answers (`book`); a note belongs to a page (`slips`) and says nothing about whether it was found |
 | Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
 | Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
+| Souvenir shelf | `Konzept` | The day count stays `App`. Past visits (`visits`) become snow globes, milestones a heart, blocks and cakes; both come from dates, nothing is collected or lost |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -237,7 +238,7 @@ sequenceDiagram
 | **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
 | **Wall map** | It rolls down like a school map | Pan, zoom, play the story, open a pin, set a place, read the legend | It rolls up |
 | **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, add a wish to the luggage tag | The lid closes |
-| **„Wir“ cabinet** | A brass plate with your days and twelve drawers | Each drawer leads to a place, the previews or the settings | |
+| **„Wir“ cabinet** | A brass plate with your days, a shelf of souvenirs and twelve drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; each drawer leads to a place, the previews or the settings | |
 | **Plant** | The real plant, one step taller per level | Water it; from level 6 it blooms and never dies | |
 | **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; pack a time capsule | |
 | **Window** | The pane fills the screen | Swipe through the views or split it into two skies. **Breathe on the glass** and draw with a finger, it stays until tomorrow. **Derselbe Mond** shows tonight's true moon phase | |
