@@ -514,6 +514,9 @@ textarea.field{height:170px;resize:none;line-height:1.45}
 .tags{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 12px}.tags .ltag{flex:0 0 auto;max-width:210px;min-height:52px;font-weight:700}.tags .ltag b{white-space:nowrap}.ltag.big_{min-height:56px;margin-bottom:8px;background:#F6E2A8;color:#2A2320;font-size:15px;font-weight:700;padding-right:4px}.ltag.big_ span{white-space:normal}.ltag.big_ .icb{color:#2A2320}
 .pass{--ink:#2A2320;--line:#8E7F6C;background:#FFFDF6;color:#2A2320;--pink:#2A2320;--pmut:#5F5348;border-radius:14px;overflow:hidden;padding:0 22px 8px;box-shadow:0 14px 34px rgba(20,14,8,.4)}#stUp .pass h2{background:#B8441C;color:#fff;margin:0 -22px;padding:16px 22px!important}.psR{display:flex;align-items:center;justify-content:space-between;font-size:54px;line-height:1;font-weight:800;letter-spacing:-.03em;padding:24px 0 4px}.psR svg{color:#B8441C}.psC{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
 .psG{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin:24px 0 20px}.psG small{display:block;font-size:13px;color:#5F5348}.psG b{font-size:18px}.psT{height:0;border-top:2.5px dashed #8E7F6C;margin:0 -22px;position:relative}.psT::before,.psT::after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#5B5049;left:-12px}.psT::after{left:auto;right:-12px}.psN{font-size:16px;font-weight:800;margin:20px 0 14px}.psB svg{width:100%;height:58px}
+.kan{touch-action:none;cursor:grab;filter:drop-shadow(0 6px 6px rgba(20,14,8,.35));transition:left .25s,top .25s,transform .25s}.kan svg{width:100%;height:100%;display:block}.kan.drag{cursor:grabbing;transition:transform .08s}.drp{position:absolute;width:8px;height:12px;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:#5FA8D6;pointer-events:none}
+.blot{position:relative;height:300px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(60,40,20,.16),transparent 9%) #FBF5E6;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(60,40,20,.14);margin-bottom:12px}.blot svg{width:170px;height:226px;display:block;filter:saturate(1.9)}.blot.dry svg{filter:none}.blotC{position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,40,20,.2),transparent 9%) #F3EAD3;border-radius:3px;transform-origin:0 50%;backface-visibility:visible}
+.calm .kan{transition:none}
 </style>
 </head>
 <body>
@@ -578,7 +581,7 @@ var DEF={
   invisible:false,timeline:false,lockHide:true,nPing:true,nDaily:true,nVisit:true,nMoments:true,quiet:true,haptics:true,offline:false,onboarded:false,toured:false,revealed:false,hints:{},lastVisit:0},
  room:{view:'ny',pet:'katze',season:true,lights:false,twoSkies:false,water:1,opened:false,boardMatch:null,wall:[null,null],pos:{},rot:{},items:JSON.parse(JSON.stringify(ITEMDEF)),
   look:{noah:look({hair:'#3B2A20',shirt:'#4ECDC4',cut:'kurz'}),mila:look({hair:'#7A3B2E',shirt:'#FF6B6B',cut:'lang',skin:'#F1C9A5',earrings:true})}},
- presets:[],
+ presets:[],bloomAt:'',
  status:{noah:'zimmer',mila:'zimmer'},until:0,wishes:[true,true,false],
  names:{noah:'Noah',mila:'Mila'},meet:'2026-12-25'>=ago(0)?'2026-12-25':ago(-6),
  news:{mail:true,boxes:true,photos:false},morning:false,drafts:{enc:null,air:false,mail:'',moment:'',list:''},
@@ -1296,7 +1299,7 @@ function applyWalls(){var w=I('wand'),b=I('boden'),f=w.form;[mats.wl,mats.wr].fo
  mats.trim.userData.base.set(w.trim);mats.trim.userData.fresh=1;if(mats.fl.map)mats.fl.map.dispose();mats.fl.map=tex(b.form||'dielen',b.form==='fliesen'?[5,5]:b.form==='beton'?[2,2]:[3,3]);mats.fl.needsUpdate=true;mats.fl.userData.base.set(b.color);mats.fl.userData.fresh=1}
 function isParty(){var d=new Date();return d.getMonth()===7&&d.getDate()===24}
 function applyRoom(){var c=data.room;applyWalls();tree.visible=c.season&&new Date().getMonth()===11;lights.visible=c.lights||visiting();syncCase();
- cat.visible=c.pet==='katze';dog.visible=c.pet==='hund';pet.visible=c.pet!=='keins';if(IT.pflanze.R.lvl!==Math.max(1,Math.min(6,c.water)))rebuild('pflanze');IT.pflanze.R.bloom.visible=c.water>=6;
+ cat.visible=c.pet==='katze';dog.visible=c.pet==='hund';pet.visible=c.pet!=='keins';if(IT.pflanze.R.lvl!==Math.max(1,Math.min(6,c.water)))rebuild('pflanze');IT.pflanze.R.bloom.visible=blooms();
  party.visible=isParty()||!!c.party;morningNote.visible=!!data.morning||ST.id==='morning';morningNote.position.y=IT.sofa.R.seat*.9;IT.pinnwand.R.match.visible=!!c.boardMatch;
  Object.keys(FIG).forEach(function(w){var f=FIG[w],l=c.look[w];f.shirt.color.set(l.shirt);f.hair.color.set(l.hair);f.skin.color.set(l.skin||'#FFE0C2');f.pants.color.set(l.pants||'#3E4A66');
   Object.keys(f.cuts).forEach(function(k){f.cuts[k].visible=(l.cut||'kurz')===k&&!(l.hat&&k!=='lang'&&k!=='zopf')});if(l.hat&&l.cut!=='lang'&&l.cut!=='zopf')f.cuts.raspel.visible=false;
@@ -1489,7 +1492,16 @@ function letterPeek(up){var l=IT.post.R.letter,y=IT.post.R.top+.07;if(!l)return;
 /* Pflanze gießen: Gießkanne kippt, Tropfen fallen, ein Blatt rollt sich aus */
 function waterFx(done){var g=MOV.pflanze.g;can.visible=true;can.position.set(g.position.x-.45,1.35,g.position.z+.1);can.rotation.set(0,0,0);haptic('water');
  tw(320,function(p){can.rotation.z=-p*.75},function(){var s=new THREE.Vector3(can.position.x+.22,can.position.y-.1,can.position.z);var n=0,iv=setInterval(function(){crumbs(s,3,'#8FD0F0',.035,-.2);snd('drop');if(++n>4)clearInterval(iv)},90)});
- tw(300,function(p){can.rotation.z=-.75*(1-p)},function(){can.visible=false;var L_=IT.pflanze.R.leaves,s0=L_.scale.x;tw(520,function(p){var k=s0*(1+Math.sin(p*Math.PI)*.12);L_.scale.set(k,k,k)},function(){if(done)done()})},900)}
+ tw(300,function(p){can.rotation.z=-.75*(1-p)},function(){can.visible=false;var L_=IT.pflanze.R.leaves,s0=L_.scale.x;if(done)done();else tw(520,function(p){var k=s0*(1+Math.sin(p*Math.PI)*.12);L_.scale.set(k,k,k)})},900)}
+/* Gepflückt blüht sie am nächsten Tag wieder */
+function blooms(){return data.room.water>=6&&data.bloomAt!==iso(today())}
+/* Nach dem Gießen: die alten Blätter federn, die neuen rollen sich nacheinander auf */
+function leavesOf(){var R=IT.pflanze.R;return R.leaves.children.filter(function(c){return c.type==='Group'&&c!==R.bloom})}
+function growPlant(done){var old=leavesOf().length,w0=data.room.water;data.room.water=Math.min(6,w0+1);save();applyRoom();var R=IT.pflanze.R,g=R.leaves,k0=rest(g).s.x,l=leavesOf();if(w0>=5)burst(MOV.pflanze.g.position.clone().setY(1.2),8);
+ if(!isCalm()){tw(600,function(p){var k=k0*(.86+back(p)*.14);g.scale.set(k,k,k)});snd('page');
+  l.slice(old).forEach(function(c,i){c.scale.set(.001,.001,.001);var m=c.children[0],a=m.rotation.x;tw(480,function(p){var q=ease(p);c.scale.set(.12+.88*Math.max(0,q*1.6-.6),.2+.8*Math.min(1,q*1.5),.2+.8*Math.min(1,q*1.5));m.rotation.x=a*q},null,160+i*130)});
+  if(R.bloom.visible){R.bloom.scale.set(.001,.001,.001);tw(520,function(p){var k=Math.max(.001,back(p));R.bloom.scale.set(k,k,k)},null,520)}}
+ labelHotspots();if(done)done()}
 /* Ein Herz verlässt die Lampe durchs Fenster; die Antwort fliegt zurück */
 function heartFlight(){var LR=IT.lampe.R,from=worldOf(IT.lampe.g).add(new THREE.Vector3(0,LR.top||3,0)),win=IT.fenster.R.b,to=new THREE.Vector3(win?(win.x0+win.x1)/2:.2,2.6,-3.4);
  var s=sprite(heartTex);s.scale.set(.4,.4,.4);s.position.copy(from);tw(isCalm()?0:900,function(p){s.position.lerpVectors(from,to,ease(p));s.position.y+=Math.sin(p*Math.PI)*.6;var k=.4*(1-p*.5);s.scale.set(k,k,k)},function(){scene.remove(s);s.material.dispose()});
@@ -1676,7 +1688,7 @@ $('#stApps').onclick=function(){ui.peek=!ui.peek;haptic();layout();renderDock();
 /* Gesten: Tipp überspringt den Flug, zusammenziehen oder am Rand nach unten wischen geht zurück, zur Seite wischen wechselt */
 (function(){var e=$('#station'),P={},a=null,pin=0;function dist(){var k=Object.keys(P);return k.length>1?Math.hypot(P[k[0]][0]-P[k[1]][0],P[k[0]][1]-P[k[1]][1]):0}
  e.addEventListener('pointerdown',function(v){if(v.target.closest('.map,.cv')){a=null;return}P[v.pointerId]=[v.clientX,v.clientY];ST.fingers=Object.keys(P).length;if(ST.fly&&ST.fly.to){ST.fly.t0=-1e9;finishTweens();wake();a=null;if(!ST.shown)return}
-  pin=dist();var p=boxIn(e),k=phone.getBoundingClientRect().width/412,x=(v.clientX-phone.getBoundingClientRect().left)/k,y=(v.clientY-phone.getBoundingClientRect().top)/k;a=pin||v.target.closest('input,textarea,.leaf,.map,.stack,.nt,.cv,.pane,.lampB,.souvs,.tags,.fogC,#stBar')?null:{x:v.clientX,y:v.clientY,k:k,edge:y<150||x<20||x>392||y>830}},true);
+  pin=dist();var p=boxIn(e),k=phone.getBoundingClientRect().width/412,x=(v.clientX-phone.getBoundingClientRect().left)/k,y=(v.clientY-phone.getBoundingClientRect().top)/k;a=pin||v.target.closest('input,textarea,.leaf,.map,.stack,.nt,.cv,.pane,.lampB,.souvs,.tags,.fogC,.kan,#stBar')?null:{x:v.clientX,y:v.clientY,k:k,edge:y<150||x<20||x>392||y>830}},true);
  e.addEventListener('pointermove',function(v){if(!P[v.pointerId])return;P[v.pointerId]=[v.clientX,v.clientY];if(pin&&dist()&&dist()<pin*.72){pin=0;haptic();if(ST.up)stepBack();else close()}},true);
  function end(v){delete P[v.pointerId];ST.fingers=Object.keys(P).length;if(Object.keys(P).length<2)pin=0;var s=a;a=null;if(!s||v.type!=='pointerup'||ST.up||!ST.id)return;var dx=(v.clientX-s.x)/s.k,dy=(v.clientY-s.y)/s.k;
   if(s.edge&&dy>90&&dy>Math.abs(dx)*1.5){ST.swiped=Date.now();haptic();close();return}
@@ -1816,7 +1828,7 @@ canvas.addEventListener('wheel',function(e){e.preventDefault();goal.r=Math.max(b
 function longPress(p,e){if(editing)return;haptic('ok');if(!p||!p.feature){HLON.all=clock.elapsedTime+2.2;HLON.feat=null;wake();return}var f=p.feature;HLON.feat=null;
  if(f==='ping'){sendHeart();return}
  if(f==='mail'){open('mail',{reply:true,text:data.drafts.mail});return}
- if(f==='plant'){if(data.room.water<6){data.room.water++;save();waterFx(function(){applyRoom()});toast(L('Gegossen. Sie wächst.','Watered. It grows.'),null,null,'leaf')}else toast(L('Sie blüht schon.','It is already blooming.'),null,null,'leaf');return}
+ if(f==='plant'){if(data.room.water<6){waterFx(growPlant);toast(L('Gegossen. Sie wächst.','Watered. It grows.'),null,null,'leaf')}else toast(L('Sie blüht schon.','It is already blooming.'),null,null,'leaf');return}
  if(f==='pet'){petRun();return}
  HLON.all=clock.elapsedTime+1.6;wake()}
 function sendHeart(){haptic('ping');heartFlight();burst(worldOf(IT.lampe.g).add(new THREE.Vector3(0,(IT.lampe.R.top||3)-.3,0)),8);toast(L('Herz ist unterwegs zu ','Heart on its way to ')+N('mila')+'.',null,null,'heart')}
@@ -2523,8 +2535,25 @@ STATIONS.plant={item:'pflanze',fade:function(){return[IT.sessel.g]},px:380,at:[2
  enter:function(){var l=IT.pflanze.R.leaves;snd('paper');rest(l);if(!isCalm())tw(420,function(p){l.rotation.z=Math.sin(p*Math.PI*3)*.05*(1-p)})},
  build:function(b,s){var w=data.room.water,n=Math.min(6,w);titleOn(b,'plant',46,92,320);
   var z=column(b,26,664,360),p=papIn(z,'pmark');h('<b>'+L('Stufe '+w+' von 6','Level '+w+' of 6')+'</b><span class="lv">'+[1,2,3,4,5,6].map(function(i){return '<i class="'+(i<=n?'on':'')+'">'+ic('leaf',18,'currentColor',i<=n)+'</i>'}).join('')+'</span>','lvR',p);
-  h(w>=6?L('Sie blüht. Das habt ihr zusammen geschafft.','It is blooming. You did that together.'):L('Sie wächst, wenn einer von euch gießt. Sie geht nie ein.','It grows whenever one of you waters it. It never dies.'),'',p);
-  if(w<6)btn(z,ic('drop',20)+L('Gießen','Water'),'',function(){if(s.busy)return;s.busy=true;var end=function(){s.busy=false;data.room.water=Math.min(6,data.room.water+1);save();applyRoom();rest(IT.pflanze.R.leaves);var l=IT.pflanze.R.leaves,k0=l.scale.x;if(!isCalm())tw(600,function(p){var k=k0*(.86+back(p)*.14);l.scale.set(k,k,k)});if(data.room.water>=6)burst(MOV.pflanze.g.position.clone().setY(1.2),8);if(ui.prog==='plant')render();labelHotspots()};waterFx(end)})}};
+  h(w>=6?blooms()?L('Sie blüht. Das habt ihr zusammen geschafft.','It is blooming. You did that together.'):L('Die Blüte ist gepflückt. Morgen geht eine neue auf.','The blossom is picked. A new one opens tomorrow.'):L('Kipp die Kanne über den Topf. Eingehen kann sie nicht.','Tilt the can over the pot. It never dies.'),'',p);
+  if(w<6){btn(z,ic('drop',20)+L('Gießen','Water'),'',function(){if(s.busy)return;s.busy=true;waterFx(function(){s.busy=false;growPlant(function(){if(ui.prog==='plant')render()})})});wateringCan(b,s)}
+  else if(blooms())btn(z,ic('leaf',20)+L('Blüte pflücken','Pick the blossom'),'',function(){haptic();snd('paper');pickUp('bluete')}).dataset.up='bluete';
+  else if(data.pressed>0)btn(z,ic('mail',20)+L('Einem Brief beilegen','Enclose in a letter'),'',flowerMail)},
+ up:function(u,key,s){var p=upPaper(u),done=!blooms();upTitle(p,done?L('Gepresst','Pressed'):L('Frisch gepflückt','Freshly picked'));var f=h('<span>'+PRESSED+'</span>','blot'+(done?' dry':''),p);
+  h(done?L('Trocken und flach. Du kannst sie einem Brief beilegen.','Dry and flat. You can enclose it in a letter.'):L('Leg sie zwischen zwei Seiten, dann hält sie für immer.','Put it between two pages and it lasts forever.'),'',p);var q=h('','btns',p);
+  if(done){btn(q,ic('mail',20)+L('Einem Brief beilegen','Enclose in a letter'),'',flowerMail);return}
+  btn(q,L('Seiten zuklappen und pressen','Close the pages and press'),'',function(){if(s.pr)return;s.pr=true;function end(){s.pr=false;data.pressed++;data.bloomAt=iso(today());save();applyRoom();haptic('seal');snd('seal');render();labelHotspots();$('#stUpT').focus({preventScroll:true})}snd('page');if(isCalm()){end();return}var c=h('','blotC',f);c.animate([{transform:'perspective(900px) rotateY(-150deg)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.4,.1,.3,1)'});f.firstChild.animate([{transform:'none'},{transform:'scale(1.06,.94)'}],{duration:260,delay:420,fill:'forwards'});later(end,900)})}};
+function flowerMail(){data.drafts.enc={f:1};save();open('mail',{reply:true,text:data.drafts.mail})}
+/* Die Kanne folgt dem Finger und kippt, je näher sie dem Topf kommt; nach einer guten Sekunde Wasser wächst die Pflanze */
+function wateringCan(b,s){var c=h('<svg viewBox="0 0 120 96"><path d="M94 34c26-6 26 40-2 38" fill="none" stroke="#4F8A69" stroke-width="7"/><path d="M50 62 14 24l-7 7 40 50z" fill="#5F9E7B"/><path d="M2 34 20 16l4 4L6 38z" fill="#4F8A69"/><path d="M46 30h50l5 56a6 6 0 0 1-6 6H47a6 6 0 0 1-6-6z" fill="#6FAE8A"/><path d="M46 30h50l.8 9H45.200z" fill="#4F8A69"/><path d="M53 48l-2 32" stroke="#A5D3B9" stroke-width="5" stroke-linecap="round"/></svg>','kan',b),X=290,Y=520,p0=null,k=1,a=0,wet=0,iv=0;c.setAttribute('aria-hidden','true');put(c,X,Y,112,90);
+ function tilt(v){a=v;c.style.transform='rotate('+-v+'deg)'}
+ function home(){clearInterval(iv);iv=0;p0=null;put(c,X,Y);tilt(0);c.classList.remove('drag')}
+ function drip(){if(!c.isConnected||s.busy){clearInterval(iv);iv=0;return}if(a<32||wet>=1100)return;wet+=110;snd('drop');var t=a*Math.PI/180,x=c.offsetLeft+56-48*Math.cos(t)-20*Math.sin(t),y=c.offsetTop+45+48*Math.sin(t)-20*Math.cos(t);
+  if(!isCalm()){var d=h('','drp',b);d.style.left=x-4+'px';d.style.top=y+'px';d.animate([{transform:'none',opacity:1},{transform:'translate(-14px,'+Math.max(8,476-y)+'px)',opacity:.7}],{duration:340,easing:'cubic-bezier(.5,0,1,.6)'}).onfinish=function(){d.remove()}}
+  if(wet>=1100){haptic('water');home();s.busy=true;later(function(){s.busy=false;growPlant(function(){if(ui.prog==='plant')render()})},200)}}
+ c.addEventListener('pointerdown',function(e){if(e.button||s.busy)return;k=phone.getBoundingClientRect().width/412;p0=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch(x_){}c.classList.add('drag');haptic();if(!iv)iv=setInterval(drip,110)});
+ c.addEventListener('pointermove',function(e){if(!p0)return;if(ST.fingers>1){home();return}var x=Math.max(150,Math.min(296,X+(e.clientX-p0[0])/k)),y=Math.max(230,Math.min(560,Y+(e.clientY-p0[1])/k));put(c,x,y);tilt(Math.max(0,Math.min(58,(X-x)*.75)))});
+ ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,home)})}
 var opened={},OPENW=[[['du mich vermisst','you miss me'],['Ich vermisse dich auch. Schau aus dem Fenster: gleicher Mond.','I miss you too. Look outside: same moon.']],[['du nicht schlafen kannst','you cannot sleep'],['Atme mit mir: vier ein, sechs aus. Ich bin morgen früh da.','Breathe with me: in for four, out for six. I will be there in the morning.']],[['du einen schlechten Tag hattest','you had a bad day'],['Du musst heute nichts mehr schaffen. Ich bin stolz auf dich.','You do not have to achieve anything else today. I am proud of you.']]];
 /* Päckchen: Anhänger lesen, eins nehmen, Schleife ziehen, Deckel ab */
 def('boxes',t_('Öffne, wenn …','Open when …'));
