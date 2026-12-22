@@ -16,6 +16,10 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 | --- | --- | --- |
 | <img src="screenshots/room.png" width="250" alt="3D room with both figures"> | <img src="screenshots/letter.png" width="250" alt="A paper letter grown out of the side table"> | <img src="screenshots/edit-inspector.png" width="250" alt="Inspector for the sofa: form, colour, material"> |
 
+| Your moments on a drawn map | The suitcase fills up | Visit day |
+| --- | --- | --- |
+| <img src="screenshots/map.png" width="250" alt="Map with small polaroids between New York and Erfurt"> | <img src="screenshots/suitcase.png" width="250" alt="Mila's suitcase, five of seven things packed"> | <img src="screenshots/visit-day.png" width="250" alt="Both figures hug by the door"> |
+
 ## Contents
 
 1. [Case study](#case-study)
@@ -37,7 +41,7 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 17. [Building it in Android](#building-it-in-android)
 18. [Design decisions](#design-decisions)
 19. [Open decisions](#open-decisions)
-20. [Ideas](#ideas): what was built, what is next, new ideas, moments map
+20. [Ideas](#ideas): what was built, what is next, new ideas
 21. [Privacy](#privacy)
 22. [Accessibility](#accessibility)
 23. [Limits of the prototype](#limits-of-the-prototype)
@@ -60,7 +64,7 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 - Tapping an object plays three short beats (walk, the object's own action, the window grows out of it) and never blocks: one tap skips.
 - The room belongs to both; the look of the interface belongs to each device.
 
-**What was built.** A one-file prototype of about 240 KB: a lit, rotatable room with two walking figures, a door, nine states, 22 apps with an effect per object, a furniture inspector (18 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, deep links and a Playwright check that keeps it free of errors and external requests.
+**What was built.** A one-file prototype of about 300 KB: a lit, rotatable room with two walking figures, a door, nine states, 24 apps with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside open sheets, deep links and a Playwright check that keeps it free of errors and external requests.
 
 ## Feature status
 
@@ -74,9 +78,11 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Moments (photos, full screen, delete with undo) | `App` | The app has real photos, two per moment |
+| Moments (photos, date, timeline by year, full screen, delete with undo) | `App` | The app has real photos, two per moment |
+| Moments on a map, places, wish places, *Ein Jahr her*, wall map | `Konzept` | The privacy rules are decided, a map in the app needs a library or a drawn map |
 | Shared notes and lists (fridge) | `App` | |
 | Reunion countdown (calendar) | `App` | The app shows distance from rough location, rounded to about 10 km |
+| Suitcase and visit day | `Konzept` | What the partner packs needs shared data; the scene itself is local |
 | Days together, milestones („Wir“) | `App` | |
 | Nicknames and accent colours of both partners | `App` | |
 | Light and dark mode | `App` | |
@@ -144,7 +150,9 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 | Bookshelf | Quiz | |
 | Pinboard | Date ideas (a matched date stays pinned) | |
 | Coffee table with console | Games | |
+| Wall map above the pinboard (a pin for every moment) | Moments on the map | |
 | Wall calendar | Next visit | |
+| Suitcase by the door (last week before a visit) | What Mila has packed | |
 | Picture frames (show the moments you chose) | Moments | |
 | Fridge | Shared notes | |
 | Side table with a letter | Letter | Write a reply at once |
@@ -161,7 +169,7 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 
 **Gestures in the room:** drag to turn, pinch or scroll to zoom, two fingers to move, double tap on the floor to reset the camera. Every gesture has a button alternative (zoom buttons, the round object buttons, the apps). Touch areas are at least 48 px, and a tap close to an object counts for it.
 
-**Icons and highlight.** The round buttons can be shown always, only on touch or never (*Symbole im Zimmer*). With fewer icons the **objects themselves** show that they can be tapped, in one of three styles:
+**Icons and highlight.** The round buttons can be shown always, only on touch or never (*Symbole im Zimmer*). Buttons that would cover each other move apart, and a name looks for a free place below, above or beside its button; if there is none, only the icon stays. With fewer icons the **objects themselves** show that they can be tapped, in one of three styles:
 
 | Revealed with a long press | Three highlight styles |
 | --- | --- |
@@ -215,6 +223,8 @@ sequenceDiagram
 | Bookshelf (quiz) | A book slides out | Each question is a page turn; a right answer gets a bookmark | The book slides back into its gap |
 | Pinboard (dates) | A pin pops out, a card comes loose | Swiped cards fly off | A match is pinned to the board and stays there |
 | Coffee table (games) | Both sit down, the console lights up | Memory cards are dealt and flip in 3D | The winner raises their arms |
+| Wall map | The camera flies to the map, the pins pop out of it | The sheet opens as the map, the distance line draws itself | |
+| Suitcase | The packed things hop up once | Today's piece is on top | |
 | Calendar (visit) | Pages tear off until the visit date | A hand-drawn heart circles the day | Pages fly back |
 | Picture frames (moments) | The camera moves into the picture | Photos drop in like polaroids; a new one develops | It flies onto the wall |
 | Fridge (notes) | A note peels off under its magnet | Ticking is a pen stroke, deleting crumples the note | Snaps back with a click |
@@ -326,6 +336,7 @@ Tap your partner's figure or the status line.
 | Picture frames | Plain, wood, brass, polaroid, gallery cluster | Colour |
 | Pinboard | Cork, felt, wire grid | Frame colour |
 | Plant | Bushy, monstera, cactus, fern | Pot shape and colour |
+| Wall map | Paper, midnight blue | Frame colour |
 | Calendar, parcels | | Header and paper colour |
 | Walls | Matte, accent wall, stripes, botanical, dots, wood panelling, brick | Any colour, trim colour |
 | Floor | Planks, herringbone, tiles, concrete | Any colour |
@@ -376,11 +387,32 @@ Swipe or use the two round buttons. A yes from both is a **date match** with a s
 
 ### Moments
 
-A photo grid. Add a moment (title and picture), open it full screen, give hearts, delete with undo, swipe down to close. **Zimmer als Moment** saves a picture of the current room as a moment. You choose which moments hang in the frames (*Deko* tab). In the prototype the "photos" are drawn scenes.
+Three views of the same moments: **Raster** (grid), **Karte** (map) and **Zeitachse** (timeline by year). Add a moment with title, picture, date and, only if you want, a place. Open it full screen, **swipe sideways for the next one in time**, give hearts, delete with undo, swipe down to close. **Zimmer als Moment** saves a picture of the current room as a moment. You choose which moments hang in the frames (*Deko* tab). In the prototype the "photos" are drawn scenes.
 
 | Grid | Full screen | New moment |
 | --- | --- | --- |
 | <img src="screenshots/moments.png" width="250" alt="Moments grid"> | <img src="screenshots/moment-fullscreen.png" width="250" alt="Full screen viewer"> | <img src="screenshots/moment-new.png" width="250" alt="Adding a moment"> |
+
+#### Moments on a map
+
+| Map | Your story, playing | Setting a place | Timeline |
+| --- | --- | --- | --- |
+| <img src="screenshots/map.png" width="190" alt="Map with polaroids and the line between Erfurt and New York"> | <img src="screenshots/map-story.png" width="190" alt="The pins drop one after another"> | <img src="screenshots/map-place.png" width="190" alt="A fixed pin over a movable map"> | <img src="screenshots/timeline.png" width="190" alt="Timeline by year"> |
+
+<img src="screenshots/map-dark.png" width="250" alt="The map in dark mode">
+
+- **Small polaroids** stand where the moments were. Close ones stack with a count; tapping a stack zooms in until it splits, tapping a photo opens it.
+- Drag, pinch, scroll, double tap, the three buttons, or the keyboard (arrow keys, plus, minus).
+- **Filter by year.** The play button and the slider tell your story: the pins drop one after another.
+- A curved line (great circle) joins Erfurt and New York with the distance.
+- **Wish places** are hollow pins. They come from date ideas with a place, once both said yes (*Nordlichter in Tromsø* is already there).
+- **Ein Jahr her:** a moment whose day comes round within three days is offered at the top of the timeline and below the map.
+- A small summary: how many places, and the kilometres from moment to moment.
+- **On the wall,** a map with a pin for every moment hangs above the pinboard and opens this view.
+
+**Setting a place.** No moment has a place until someone adds one. The pin stays in the middle and the map moves under it; a tap recentres. The nearest city is suggested as a name and you can write your own. *Meinen Standort nehmen* asks at that moment and only for this one moment. In the prototype it is simulated: the pin lands in Erfurt and the browser's location is never requested. A place can be changed or removed at any time, with undo.
+
+The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/) data (public domain), simplified and embedded in the page. The outline is coarse on purpose: it shows the region, not the street.
 
 ### Notes, letter, ping
 
@@ -394,7 +426,7 @@ A photo grid. Add a moment (title and picture), open it full screen, give hearts
 
 ### Next visit, us, plant, open when
 
-- **Next visit:** big day counter with a hand-drawn heart, editable date (no past dates), both local times with the best time to call, a wish list.
+- **Next visit:** big day counter with a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a preview of the visit day, a wish list.
 - **Us:** days together and a list of everything else, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
 - **Plant:** either partner waters it, six levels, it blooms at the top and **never dies**.
 - **Open when …:** sealed parcels for certain moments ("… you miss me"). **Time capsules** open only on a chosen date; you can pack your own.
@@ -402,6 +434,18 @@ A photo grid. Add a moment (title and picture), open it full screen, give hearts
 | Visit | Us | Plant | Open when, capsules |
 | --- | --- | --- | --- |
 | <img src="screenshots/visit.png" width="190" alt="Next visit"> | <img src="screenshots/us.png" width="190" alt="Us"> | <img src="screenshots/plant.png" width="190" alt="Plant"> | <img src="screenshots/capsules.png" width="190" alt="Open when parcels and time capsules"> |
+
+### Suitcase and visit day
+
+**The last week.** Seven days before the visit a suitcase appears next to the door. Every day Mila packs one more thing (a coat, the camera, maple syrup, socks, a book, cookies, the boarding pass), and you see it lying in the open case. You can add up to five wishes under *Bitte mitbringen*.
+
+**The day itself.** The suitcase stands closed by the door, the fairy lights are on and the scene plays once by itself: the door opens, Mila comes in, both walk towards each other and hug. Then they sit down on the sofa. The top bar says *Mila ist da*, the countdown says *Heute*, and the panel steps back: *Handy weg. Das Zimmer wartet, bis ihr wieder zwei Städte braucht.*
+
+*Besuchstag ansehen* (calendar or suitcase) shows the day at any time and leaves nothing behind when it ends. With reduced motion both simply stand together. A visit date in the past moves on to a new one, so the demo always has something to look forward to.
+
+| Suitcase | The door opens, a hug |
+| --- | --- |
+| <img src="screenshots/suitcase.png" width="250" alt="Suitcase sheet"> | <img src="screenshots/visit-day.png" width="250" alt="Hug by the door"> |
 
 ## Settings
 
@@ -541,6 +585,9 @@ Adding a library needs explicit approval (see `AGENTS.md`). The spike in [Road t
 | `spaces/{id}/room/current.looks.{uid}` | `cut`, `hair`, `skin`, `outfit`, `top`, `pants`, `glasses`, `hat`, `scarf`, `earrings` | both |
 | `spaces/{id}/room/presets/{presetId}` | `name`, `items` | both |
 | `spaces/{id}/gestures/{gestureId}` | `type`, `from`, `createdAt` | sender |
+| `spaces/{id}/memories/{id}` (exists) | plus optional `place` = `{name, lat, lng}` | both |
+| `spaces/{id}/wishPlaces/{placeId}` | `name`, `lat`, `lng`, `from` | both |
+| `spaces/{id}/suitcase/current` | `packed`, `wishes` | the traveller packs, the other adds wishes |
 | `spaces/{id}/plant/current` | `level`, `wateredAt` | both |
 | `spaces/{id}/parcels/{parcelId}` | `label`, `text`, `from`, `opensAt`, `openedAt` | sender; receiver sets `openedAt` |
 
@@ -584,7 +631,7 @@ These still need an answer before a feature can become `Geplant`:
 
 ## Ideas
 
-**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [New ideas](#new-ideas) · [Moments on a map](#moments-on-a-map) · [Suggested order](#suggested-order)
+**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
 
 Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large. Everything here is `Konzept` until it passes the gate in `AGENTS.md`.
 
@@ -602,7 +649,10 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | News on the object and *since your last visit*; drafts | [The room](#the-room), [Apps](#apps) |
 | Left-handed mode, synthesised sounds, paper plane while offline, adaptive graphics | [Settings](#settings) |
 | Door, animated status changes, lights out | [Figure states](#figure-states) |
-| Deep customisation: 18 items with forms, materials, details and any colour, saved rooms, more figure options and skin tones | [Decorating](#decorating-the-room) |
+| **Moments on a map:** polaroids, stacks, year filter, story slider, wish places, *Ein Jahr her*, places by hand, wall map, timeline | [Moments on a map](#moments-on-a-map) |
+| **Visit day:** suitcase, reunion at the door, preview | [Suitcase and visit day](#suitcase-and-visit-day) |
+| Names that never overlap, focus that stays inside sheets | [The room](#the-room), [Accessibility](#accessibility) |
+| Deep customisation: 19 items with forms, materials, details and any colour, saved rooms, more figure options and skin tones | [Decorating](#decorating-the-room) |
 | Custom accent with contrast clamp, surface tint | [Design system](#design-system) |
 | Tea for two, two skies, morning note, time capsule, own photos in frames, mood cloud, sleeping pet, anniversary decor, room snapshot | [Figure states](#figure-states), [Apps](#apps) |
 | Guided tour, browser language, status labels, about sheet, WebGL fallback | [Guided tour](#guided-tour-and-first-start) |
@@ -613,11 +663,10 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 
 | Idea | What it adds | Effort |
 | --- | --- | --- |
-| Moments on a map | See [below](#moments-on-a-map) | L |
+| Place from the photo | Suggests where a moment was, after asking | M |
 | While you were away | The hug or poke you missed is played again when you come back | M |
 | Both tap | Both touch the same object at the same time, something special happens | M |
-| Visit day | A suitcase fills up over the last week; on the day the door opens and the figures meet | M |
-| Souvenir shelf | Every visit and milestone leaves an object | M |
+| Souvenir shelf | Every visit and milestone leaves an object; the natural next step after the visit day | M |
 | Voice note on the side table | Hear the voice, not only read | M |
 | Fridge drawings | Sketch directly on a note | M |
 | Draw your own poster | A personal picture for the empty wall | M |
@@ -640,38 +689,15 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | High-contrast room | Strong outlines, no glow, flat colours for low vision | S |
 | Breathe together | Both hold the lamp at the same time: a shared one-minute breathing animation | M |
 | Seasons from both places | Opt-out decor for both locales (Advent in Erfurt, Thanksgiving in New York) | S |
+| The way home | After a visit the suitcase stands by the door again and Mila leaves something on the sofa | S |
+| Postcards | A pin on the map can be sent as a postcard and lands with the letters | M |
 | Gentle weekly check-in | *Wie geht's uns?* on the sofa, private until both have answered | M |
 
-### Moments on a map
+### A map in the app
 
-**Idea:** when you save a moment you can attach **where it happened**, and see all your moments on a map.
-
-**Views in *Momente*:** *Raster* · *Karte* · *Zeitachse*
-
-```mermaid
-flowchart TD
-    S[Save a moment] --> Q{Add a place?}
-    Q -->|No, default| G[Grid and timeline only]
-    Q -->|Set a pin yourself| M[Exact place on the map]
-    Q -->|Use my location, asked right now| M
-    Q -->|From the photo, after asking| M
-```
-
-**On the map**
-
-- Moments appear as **small polaroids**; close ones stack with a count.
-- Tap one to open the photo, swipe to the next one in time.
-- Filter by year; a slider "plays" your story and lets the pins drop one after another.
-- A curved line between Erfurt and New York with the distance.
-- **Wish places** as hollow pins, connected to the date ideas.
-- **"Ein Jahr her":** the map reminds you what happened at this place.
-- A small summary: cities together, countries, kilometres travelled to each other.
-
-**In the room:** a world map on the wall. Tapping it zooms in until the wall map becomes the real map view, like every other object.
+The prototype shows how it should feel ([Moments on a map](#moments-on-a-map)). For Android these points are settled or open:
 
 **Privacy (decided, see `AGENTS.md`)**
-
-Exact places are allowed for moments, under these rules:
 
 - **No place by default.** A place is attached per moment, only by the user.
 - **Exact** places come from a pin set by hand, or from `ACCESS_FINE_LOCATION` **in the foreground**, asked for at the moment the place is attached. Never in the background.
@@ -680,9 +706,8 @@ Exact places are allowed for moments, under these rules:
 
 **Technical notes**
 
-- Prototype: a drawn map, because the page must not make external requests.
-- Android: a real map needs a new library (for example Google Maps SDK or MapLibre) and therefore approval; a drawn map needs none.
-- Data: the moment gets an optional `place` (`name`, `lat`, `lng`, `precision`).
+- A real map needs a new library (for example Google Maps SDK or MapLibre) and therefore approval. The drawn map needs none: about 10 KB of outlines and a Compose Canvas.
+- Data: the moment gets an optional `place` (`name`, `lat`, `lng`).
 - Reading the place from a photo has to happen before the photo is compressed, and Android's photo picker may strip location data. Check this early.
 
 ### Suggested order
@@ -691,9 +716,9 @@ Exact places are allowed for moments, under these rules:
 | --- | --- | --- |
 | 1 | Answer the open decisions, rendering spike | Gate for anything `Geplant` |
 | 2 | Manual presence with a simple room in Android | Highest value, smallest slice |
-| 3 | Moments on a map (prototype, then app) | The privacy rules are decided now |
+| 3 | Moments on a map in the app | The prototype and the privacy rules are ready; works without the room |
 | 4 | Live co-decorating | Needed once the room is shared for real |
-| 5 | Rituals and small delights | One at a time |
+| 5 | Souvenir shelf, then other rituals | One at a time |
 
 ## Privacy
 
@@ -715,16 +740,20 @@ Presence features can slide from care into control. The rules of this design:
 - Every gesture has a non-gesture alternative: zoom buttons, the object buttons, and the long press actions also exist in the sheets.
 - Status is shown with text and pose, not only colour; highlight is light *and* movement.
 - Reduced motion (and *Animationen: Aus*) removes flights, walks and pulsing; the tour no longer advances on its own.
+- **Focus stays where you are:** Tab moves only inside the open sheet and bar, the full-screen viewer or the tour, and returns to where it was when a layer closes. Opening a sheet moves the focus to its title. Focus rings appear for the keyboard, not after a tap.
+- The map works with the arrow keys, plus and minus; every pin is a button with title, place and date.
 - Large text setting; the custom accent always keeps 4.5:1.
 
-Not done yet: a real screen reader test and focus trapping inside sheets. In the app, follow section 5 of `AGENTS.md`.
+Not done yet: a test with a real screen reader (TalkBack, VoiceOver). In the app, follow section 5 of `AGENTS.md`.
 
 ## Limits of the prototype
 
 - The partner is simulated; answers and scores are fixed sample values.
 - No accounts, no sync, no notifications.
-- Gifts on the table and the letter left in the room are gone after a reload; states, room, saved rooms, lists, moments, wishes, drafts and settings are kept.
+- Gifts on the table and the letter left in the room are gone after a reload; states, room, saved rooms, lists, moments, places, wishes, drafts and settings are kept.
 - Moment pictures are drawn scenes, not photo uploads.
+- The map is a simplified outline without streets or search; *Meinen Standort nehmen* is simulated.
+- Mila's packing list is fixed; dates of the sample moments are counted back from today.
 - Tested with Playwright in Chromium (software rendering, phone viewports, touch emulation), not yet on a range of real phones.
 - The bundled three.js build logs a deprecation warning.
 - Data such as distance and time zones is fixed to Erfurt and New York.
@@ -741,6 +770,8 @@ Not done yet: a real screen reader test and focus trapping inside sheets. In the
 The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Keep the prototype in those two files, or update the Dockerfile together with a split.
 
 - **Storage:** `cb3d.v3` in `localStorage`, migrated once from `cb3d.v2` (old wall, floor, sofa, rug and figure looks map onto the new item model; *Beschriftungen* becomes *Symbole im Zimmer*). *Reset demo* in the settings clears it.
+- **Older saved data:** moments saved before the map get a date and stay without a place; sample moments get their sample place.
+- **Map data:** `GEO` holds Natural Earth 1:50m land and borders as delta-coded text (0.1°, about 10 KB, public domain), drawn in Web Mercator on a canvas. `drawMap` serves the sheet and the wall map.
 - **Rendering:** frames are drawn at full rate only while something moves, at about 15 fps when idle and not at all in a hidden tab. *Grafik: Automatisch* measures frame times and lowers the pixel ratio and shadows on slow devices.
 - **Deep links** (combine with `&`):
 
@@ -748,18 +779,21 @@ The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Ke
 | --- | --- |
 | `#tour` | The guided tour |
 | `#lang=en`, `#lang=de` | Language |
-| `#brief`, `#quiz`, `#dates`, `#spielen`, `#treffen`, `#momente`, `#zettel`, `#ping`, `#pflanze`, `#paeckchen`, `#wir`, `#einstellungen`, `#ueber`, `#status`, `#naehe` | That app |
+| `#brief`, `#quiz`, `#dates`, `#spielen`, `#treffen`, `#momente`, `#karte`, `#zeitachse`, `#koffer`, `#zettel`, `#ping`, `#pflanze`, `#paeckchen`, `#wir`, `#einstellungen`, `#ueber`, `#status`, `#naehe` | That app |
 | `#einrichten`, `#einrichten/farben`, `#einrichten/zimmer`, `#einrichten/sofa` … | Decorate mode, a tab or a piece in the inspector |
 | `#status/kocht` (any state) | Sets Mila's state |
+| `#besuchstag` | Preview of the visit day |
 | `#fenster`, `#sperrbildschirm`, `#widgets` | Window view, lock screen, widgets |
 
-- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `state()`.
+- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `state()`.
 - **Checks and screenshots** (Playwright; a global install is used if the repository has none):
 
 ```
 node docs/mockup3d/tools/shots.mjs --check      # every app, state, form and setting, the tour, deep links,
-                                                # touch, migration, phone viewport, no WebGL; fails on
+                                                # touch, map, visit day, focus trap, overlapping names,
+                                                # migration, phone viewport, no WebGL; fails on
                                                 # console errors or any non-file request
+node docs/mockup3d/tools/shots.mjs --check map  # only the checks with "map" in their name
 node docs/mockup3d/tools/shots.mjs              # retakes all screenshots (540 px wide)
 node docs/mockup3d/tools/shots.mjs room letter  # retakes only these
 ```
