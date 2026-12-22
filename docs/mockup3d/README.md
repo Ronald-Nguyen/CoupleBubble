@@ -101,6 +101,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Picture extras: a back with one line from each of you, slide night | `Konzept` | A moment gets `lines` per person (60 characters); the slide night only reads moments |
 | Calendar extras: month page with circling, band of hours, stamps | `Konzept` | The date itself stays the `App` feature. The band uses hours each of you sets by hand (`wake`), never activity; stamps come from past visits and milestones |
 | Our book and notes between its pages | `Konzept` | Every answered question of the day is kept with both answers (`book`); a note belongs to a page (`slips`) and says nothing about whether it was found |
+| Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -223,7 +224,7 @@ sequenceDiagram
 
 | Object | The surface | What you do | Closing |
 | --- | --- | --- | --- |
-| **Letter** | The sealed envelope on the side table, seen from above | Break the seal: the flap opens, the paper unfolds in three folds, ink appears. Reply on the same paper; drafts are kept | The paper folds up, the flap closes. Sending folds, seals and leaves the letter on the table |
+| **Letter** | The sealed envelope on the side table, seen from above | Break the seal: the flap opens, the paper unfolds in three folds, ink appears. Reply on the same paper; drafts are kept. Enclose a photo or a pressed flower, choose airmail (there tomorrow morning) or leave it at once; the wax has the sender's colour; old letters lie in a ribboned bundle | The paper folds up, the flap closes. Sending folds, seals and leaves the letter on the table |
 | **Fridge** | The door with your notes under magnets | Tick on the note; take it in your hand to add and delete (with undo). Up to four notes hang where you drag them (or press *Umhängen*), letter magnets spell one shared word, and behind the door is what you still need for the next cooking date | The notes slide back under their magnets |
 | **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; turn to the month page and circle the day with a finger or tap it; stamps mark milestones and past visits; a 24-hour band shows when you are both usually awake; wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
 | **Key board** (status) | Two house-shaped tags and nine signs next to the door | Turn a sign to set your state, choose how long, go invisible, say good night | The tags hang still |
