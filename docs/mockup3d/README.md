@@ -99,6 +99,8 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Fridge extras: several notes, dragging, letter magnets, looking inside | `Konzept` | The shared list itself stays `App`. In the app each note would be its own list document; the word is one field of the space |
 | Lamp extras: knocking, a light for each greeting | `Konzept` | A knock is a list of up to 24 times within five seconds, played as light and vibration |
 | Picture extras: a back with one line from each of you, slide night | `Konzept` | A moment gets `lines` per person (60 characters); the slide night only reads moments |
+| Calendar extras: month page with circling, band of hours, stamps | `Konzept` | The date itself stays the `App` feature. The band uses hours each of you sets by hand (`wake`), never activity; stamps come from past visits and milestones |
+| Our book and notes between its pages | `Konzept` | Every answered question of the day is kept with both answers (`book`); a note belongs to a page (`slips`) and says nothing about whether it was found |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -223,12 +225,12 @@ sequenceDiagram
 | --- | --- | --- | --- |
 | **Letter** | The sealed envelope on the side table, seen from above | Break the seal: the flap opens, the paper unfolds in three folds, ink appears. Reply on the same paper; drafts are kept | The paper folds up, the flap closes. Sending folds, seals and leaves the letter on the table |
 | **Fridge** | The door with your notes under magnets | Tick on the note; take it in your hand to add and delete (with undo). Up to four notes hang where you drag them (or press *Umhängen*), letter magnets spell one shared word, and behind the door is what you still need for the next cooking date | The notes slide back under their magnets |
-| **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; set the date, wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
+| **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; turn to the month page and circle the day with a finger or tap it; stamps mark milestones and past visits; a 24-hour band shows when you are both usually awake; wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
 | **Key board** (status) | Two house-shaped tags and nine signs next to the door | Turn a sign to set your state, choose how long, go invisible, say good night | The tags hang still |
 | **Close to Mila** | Both figures at eye level, a small tray below | Hug, lean in, poke, leave a coffee, flower or cookie, write a letter | |
 | **Lamp** (ping) | The lamp shade itself in a darker room | Hold it to charge, it glows brighter; four greetings, each in its own light and named (warm red, moon blue, amber, sun yellow). **Klopfzeichen:** tap a rhythm of up to five seconds, it arrives as light and vibration | The room gets light again |
 | **Coffee table** (games) | The table top from above: slate, console, deck, drawing pad | Read the weekly duel, take the memory deck or the pad in your hand; the console leads to the shelf | Deck and pad go back to their place |
-| **Bookshelf** (questions) | Four books at eye level | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer | The book goes back into its gap |
+| **Bookshelf** (questions) | Five books at eye level | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer. **Unser Buch** keeps every answered question of the day and gets thicker; slip a note between two pages | The book goes back into its gap |
 | **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons; an agreed idea stays pinned | The cards return to their pins |
 | **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
 | **Wall map** | It rolls down like a school map | Pan, zoom, play the story, open a pin, set a place, read the legend | It rolls up |
@@ -249,7 +251,7 @@ More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots
 
 | The shelf | The table | A parcel | The note on the pillow |
 | --- | --- | --- | --- |
-| <img src="screenshots/quiz.png" width="190" alt="Four question books on the shelf"> | <img src="screenshots/games.png" width="190" alt="Slate, console, memory deck and drawing pad on the table"> | <img src="screenshots/parcel.png" width="190" alt="An opened parcel with its note"> | <img src="screenshots/morning.png" width="190" alt="A note leaning on the sofa pillow"> |
+| <img src="screenshots/quiz.png" width="190" alt="Four question books and our own book on the shelf"> | <img src="screenshots/games.png" width="190" alt="Slate, console, memory deck and drawing pad on the table"> | <img src="screenshots/parcel.png" width="190" alt="An opened parcel with its note"> | <img src="screenshots/morning.png" width="190" alt="A note leaning on the sofa pillow"> |
 
 **Walking.** When a state changes or you tap the floor, your figure finds a path around the furniture (a 25 cm grid), swings arms and legs and turns into the direction of travel. A tap on the armchair or the desk lets it sit down there; the cat or dog runs to you. Walking to a spot on the floor is local and never changes the shared status.
 

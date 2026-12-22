@@ -475,6 +475,18 @@ textarea.field{height:170px;resize:none;line-height:1.45}
 .diaT{position:absolute;left:20px;right:20px;top:560px;font-size:14px;line-height:1.5}.diaT h2{font-size:20px;margin:0 0 2px;color:inherit}
 .dia .btns{position:absolute;left:0;right:0;top:680px;margin:0;justify-content:center;gap:18px}.dia .icb{width:56px;height:56px;background:#FFFDF6;color:#2A2320}
 .proj{position:absolute;left:50%;bottom:0;width:150px;height:66px;margin-left:-75px;background:#3A3D46;border-radius:12px 12px 0 0}.proj::before{content:'';position:absolute;left:57px;top:-10px;width:36px;height:14px;border-radius:5px 5px 0 0;background:#FFE9B0}.proj i{position:absolute;top:20px;left:16px;width:34px;height:34px;border-radius:50%;border:7px solid #20222A;background:#6A6E7B}.proj i+i{left:auto;right:16px}
+/* Kalender: Monatsblatt und 24-Stunden-Band */
+.slips .wide{grid-column:1/3}.monH{display:flex;align-items:center;justify-content:space-between;gap:6px}.monH h2{margin:0;font-size:20px}.monH .icb,.stp .icb{width:48px;height:48px;background:none;color:var(--pink);border:1px solid var(--pline)}.monH .icb:disabled,.stp .icb:disabled{opacity:.35}
+#stUp .monP{padding-left:14px;padding-right:14px}.mon{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));touch-action:none;margin-top:8px}.mon .wd{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--pmut);padding:4px 0}
+.day{position:relative;min-height:50px;border-top:1px solid var(--pline);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;font-size:16px;line-height:1.1;color:var(--pink)}.day b{font-weight:700}.day:disabled b{font-weight:500;color:var(--pmut)}.day.now b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.day svg{pointer-events:none}.day>svg{position:absolute;left:50%;top:-6px;width:50px;height:50px;margin-left:-25px}.day>svg path,.ink path{fill:none;stroke:var(--pacc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.day.on>svg{top:-9px}.day i{color:var(--pacc);border:1.5px solid currentColor;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);margin-top:1px}
+.ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.monS{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;font-weight:700;border-top:1px solid var(--pline);padding-top:8px}.monS span{display:inline-flex;align-items:center;gap:6px}.monN{font-size:13.5px;color:var(--pmut);margin:8px 0 0}.monN .kz{margin-left:8px}
+.band{position:relative;margin:12px 0 6px}.band b{display:block;font-size:14px;margin-top:8px}.bl{display:flex;height:26px;border-radius:4px;overflow:hidden}.bl i,.bk i{flex:1;background:#33415E}.bl i+i{border-left:1px solid rgba(255,253,246,.25)}.bl .up,.bk .up{background:#E9C489}.bl .both,.bk .both{background:#C8562E}
+.bt{display:flex;font-size:12.5px;color:var(--pmut);font-variant-numeric:tabular-nums}.bt span{flex:1}.slips .band.mini{margin:7px 0 0}.mini .bl{height:8px;border-radius:2px;margin-top:2px}.bl{position:relative}.band u{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#FFFDF6;border:1px solid #2A2320;border-width:0 1px}
+.wkT{font-size:15px;line-height:1.45}.bk{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;margin:10px 0}.bk span{margin-right:8px}.bk i{flex:0 0 14px;height:14px;border-radius:3px}.stp{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;border-top:1px solid var(--pline);padding:6px 0}.stp .val{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+/* Unser Buch */
+.slipN,.slipB{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;font-size:14.5px;font-weight:700;color:var(--pacc)}.slipN{background:#F6E2A8;color:#2A2320;padding:8px 14px;margin:6px 0;box-shadow:0 2px 6px rgba(20,14,8,.25);transform:rotate(-.8deg)}.slipN .hand{color:#27406B;font-size:21px;font-weight:400}.slipN .grow{font-weight:500}
+.ans{font-size:22px;color:var(--pink)}.slipB{margin-top:auto}.slipB+.pgn{margin-top:0}.pgn{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;font-size:14px;font-weight:700}.pgn .icb{width:48px;height:48px;background:none;color:var(--pink);border:1px solid var(--pline)}.pgn .icb:disabled{opacity:.35}
 </style>
 </head>
 <body>
@@ -553,6 +565,8 @@ var DEF={
   {id:'m3',t:['Erfurt bei Nacht','Erfurt at night'],v:'erfurt',m:'night',by:'noah',h:1,d:ago(365),place:{name:['Krämerbrücke, Erfurt','Krämerbrücke, Erfurt'],lat:50.979,lng:11.031}},
   {id:'m4',t:['Milas Fensterblick','Mila’s window view'],v:'ny',m:'dusk',by:'mila',h:3,d:ago(410),place:{name:['Brooklyn, New York','Brooklyn, New York'],lat:40.68,lng:-73.95}},
   {id:'m5',t:['Wandertag','Hiking day'],v:'berge',m:'day',by:'mila',h:5,d:ago(450),place:{name:['Garmisch-Partenkirchen','Garmisch-Partenkirchen'],lat:47.49,lng:11.1}}],
+ book:[{d:ago(9),q:['Welches Geräusch erinnert dich an mich?','Which sound reminds you of me?'],noah:['Dein Schlüssel in der Tür.','Your key in the door.'],mila:['Dein Lachen durch zwei Wände.','Your laugh through two walls.']},{d:ago(6),q:['Was machen wir an unserem ersten freien Sonntag?','What do we do on our first free Sunday?'],noah:['Nichts. Und das bis mittags.','Nothing. And that until noon.'],mila:['Flohmarkt, dann Kuchen.','Flea market, then cake.']},{d:ago(2),q:['Was kannst du inzwischen besser als vor einem Jahr?','What are you better at than a year ago?'],noah:['Zuhören. Glaube ich.','Listening. I think.'],mila:['Warten. Leider.','Waiting. Sadly.']}],slips:[{at:1,by:'mila',t:['Hab ich dir heute schon gesagt, dass ich dich gern habe? Jetzt schon.','Have I told you today that I like you? I have now.']}],
+ visits:[{d:ago(450),t:['Garmisch','Garmisch']},{d:ago(240),t:['Lissabon','Lisbon']},{d:ago(157),t:['Warnemünde','Warnemünde']}],wake:{noah:[7,23],mila:[7,23]},
  wishPlaces:['tromso'],packWish:[],visitSeen:''
 };
 function copy(o){return JSON.parse(JSON.stringify(o))}
@@ -939,14 +953,17 @@ BUILD.tisch=function(g,it){var m=fin(it.color,it.mat,.35),lm=it.mat==='glas'?fin
  on(200,258,168,190,.018,mat('#FFFDF6'));on(200,258,168,18,.026,mat('#B8441C'));
  return R};
 // Bücherregal
-var GBOOKS=['daily','tot','know','who'],GB_H=[.6,.55,.62,.57];
+var GBOOKS=['daily','tot','know','who','buch'],GB_H=[.6,.55,.62,.57,.64];
+/* „Unser Buch“ wird mit jeder beantworteten Tagesfrage dicker */
+function bookW(){return .118+Math.min(10,data.book.length)*.004}
+function bookZ(i){return i<4?.283-i*.134:-.268}
 var SHELF=itemOf('regal','quiz');
 var SPINES={bunt:['#B8441C','#1A6B99','#F4B942','#4ECDC4','#FF6B6B','#5B3A63','#6FAE8A'],pastell:['#F3C6B8','#BFD8EC','#F6E2A8','#BFE6DF','#F7C3C3','#D6C4DE','#CFE3D2']};
 BUILD.regal=function(g,it){var m=fin(it.color,it.mat,.35),dk=fin(shade(it.color,-.2),it.mat,.35),f=it.form,R={books:[],games:[]};
  var pal=(SPINES[it.spines]||[0,1,2,3,4,5,6].map(function(i){return shade(it.color,(i-3)*.05,-.1)})),cols=pal;pal=pal.map(function(c){return tm(c,{},.3)});
  function books(x,y,z0,z1,maxH,seed){var z=z0,j=0;while(z<z1-.1){var w=.1+((j*7+seed*3)%4)*.035,hh=Math.min(maxH,.6+((j*5+seed)%3)*.07);if(z+w>z1)break;var b=box(g,.34,hh,w,pal[(j+seed*2)%7],x,y+hh/2+.02,z+w/2);b.userData.home=b.position.clone();R.books.push(b);z+=w+.012;j++}}
  /* Vier Fragebücher stehen in Augenhöhe nebeneinander, mit einem Papierschild auf dem Rücken */
- function gameBooks(x,y){R.eye={x:x+.172,y:y+.02};GBOOKS.forEach(function(k,i){var hh=GB_H[i],z=-.7+(1.5-i)*.168,b=box(g,.34,hh,.156,pal[[1,0,6,2][i]],x,y+hh/2+.02,z);box(b,.004,.42,.1,mat('#FFFDF6'),.171,.03,0);b.userData.col=cols[[1,0,6,2][i]];R.games.push(b)})}
+ function gameBooks(x,y){R.eye={x:x+.172,y:y+.02};GBOOKS.forEach(function(k,i){var hh=GB_H[i],w=i<4?.126:bookW(),b=box(g,.34,hh,w,i<4?pal[[1,0,6,2][i]]:mat('#0F2137',{r:.8}),x,y+hh/2+.02,-.7+bookZ(i));box(b,.004,.42,.09,mat('#FFFDF6'),.171,.03,0);b.userData.col=i<4?cols[[1,0,6,2][i]]:'#0F2137';R.games.push(b)})}
  function shelf(x,y,z0,z1,mh,ri){if(ri!==1){books(x,y,z0,z1,mh,ri);return}books(x,y,z0,-1.05,mh,ri);gameBooks(x,y);books(x,y,-.35,z1,mh,ri+1)}
  if(f==='hoch'){box(g,.7,3.5,2.3,m,-2.7,1.75,-.7);box(g,.1,3.3,2.1,dk,-2.4,1.75,-.7);[.3,1.35,2.45].forEach(function(y,ri){shelf(-2.3,y,-1.7,.25,.84,ri);box(g,.5,.06,2.2,dk,-2.4,y-.02,-.7)})}
  if(f==='schweben'){[.95,1.85,2.75].forEach(function(y,ri){box(g,.46,.06,2.1,m,-2.8,y,-.7);[-1.5,.1].forEach(function(z){box(g,.04,.2,.04,dark,-2.98,y-.1,z)});shelf(-2.82,y+.01,-1.6,.2,.7,ri)})}
@@ -1493,7 +1510,7 @@ var STAT={photos:'app',map:'konzept',suitcase:'konzept',list:'app',calendar:'app
 function statusOf(id){return STAT[id]||'konzept'}
 function badge(id){var s=statusOf(id);return s==='app'?'<button class="badge app" data-about="1">'+L('In der App','In the app')+'</button>':s==='konzept'?'<button class="badge" data-about="1">'+L('Konzept','Concept')+'</button>':''}
 /* Spiele wohnen in einem Gegenstand: das Buch im Regal, der Kartenstapel auf dem Tisch */
-var INSIDE={daily:'quiz',tot:'quiz',know:'quiz',who:'quiz',memory:'games',doodle:'games'};
+var INSIDE={daily:'quiz',buch:'quiz',tot:'quiz',know:'quiz',who:'quiz',memory:'games',doodle:'games'};
 function open(id,state){if(!PROG[id])return;if(editing)closeEdit(true);
  if(state){if(state.placing)state.up='place';if(state.adding)state.up='add'}
  if(INSIDE[id]){state=Object.assign({up:id},state);id=INSIDE[id]}
@@ -2003,6 +2020,38 @@ def('calendar',t_('Wiedersehen','Next visit'));
 function leafOf(b,k){var n=daysToMeet()-k,d=today();d.setDate(d.getDate()+k);var e=h('<div class="lbl">'+new Intl.DateTimeFormat(L('de-DE','en-GB'),{weekday:'long',day:'numeric',month:'long'}).format(d)+(k?kz():'')+'</div><div class="num'+(n?'':' txt')+'">'+(n||L('Heute','Today'))+'<svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="'+HEART+'"/></svg></div><div class="big">'+(n?L(dayWord(n)+' bis ihr euch seht',dayWord(n)+' until you meet'):k?L('An diesem Tag seht ihr euch','This is the day you meet'):L('seht ihr euch','you meet'))+'</div>',k?'leaf':'leaf now',b);
  if(k&&!n)$('.num',e).firstChild.nodeValue=L('Da!','Here!');
  if(!k){h('<span>Erfurt <b>'+clockNow('Europe/Berlin')+'</b></span><span>New York <b>'+clockNow('America/New_York')+'</b></span><span>'+L('6.300','6,300')+' km</span>','tz',e);h(L('Am besten telefoniert ihr 19 bis 21 Uhr','Best time to call: 7 to 9 pm'),'tz',e)}return e}
+/* Besuche und Meilensteine: Stempel im Kalender, Andenken im Wir-Schrank */
+var DAY1='2025-08-24';
+function plusDays(d,n){var x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return iso(x).slice(0,10)}
+function steps(){var y=+DAY1.slice(0,4),o=[{d:DAY1,i:'heart',t:L('Tag 1','Day 1')},{d:plusDays(DAY1,99),i:'star',t:L('100 Tage','100 days')},{d:plusDays(DAY1,499),i:'star',t:L('500 Tage','500 days')},{d:plusDays(DAY1,999),i:'star',t:L('1.000 Tage','1,000 days')}];
+ [1,2,3].forEach(function(n){o.push({d:(y+n)+DAY1.slice(4),i:'heart',t:n===1?L('Ein Jahr','One year'):n+L(' Jahre',' years')})});data.visits.forEach(function(v){o.push({d:v.d,i:'plane',v:1,t:L('Besuch: ','Visit: ')+T(v.t)})});return o.sort(function(a,b){return a.d<b.d?-1:1})}
+function setMeet(d){if(d<iso(today()))return;if(data.meet<iso(today())&&data.visitSeen===data.meet&&!data.visits.some(function(v){return v.d===data.meet}))data.visits.push({d:data.meet,t:['Erfurt','Erfurt']});
+ data.meet=d;if(ui.state)ui.state.leaf=0;save();haptic('ok');applyRoom();dirty.anchors=dirty.nav=true;refresh();if(visiting()){data.visitSeen=data.meet;save();putBack(true);playVisit()}}
+/* Monatsblatt: Tag antippen oder mit dem Finger einkreisen */
+function monthPage(p,s){var m=s.mon||data.meet.slice(0,7),t0=iso(today()),a=new Date(m+'-01T12:00:00'),n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),lead=(a.getDay()+6)%7,hd=h('','monH',p),ev=steps();
+ function go(k){var x=new Date(a);x.setMonth(x.getMonth()+k);s.mon=iso(x).slice(0,7);haptic();snd('page');render();var f=$('#stUp .monH button:'+(k<0?'first':'last')+'-of-type');if(f&&!f.disabled)f.focus({preventScroll:true})}
+ var b1=el('button','icb',ic('back',20),hd,function(){go(-1)});upTitle(hd,new Intl.DateTimeFormat(L('de-DE','en-GB'),{month:'long',year:'numeric'}).format(a));var b2=el('button','icb',ic('chev',20),hd,function(){go(1)});
+ b1.setAttribute('aria-label',L('Voriger Monat','Previous month'));b2.setAttribute('aria-label',L('Nächster Monat','Next month'));b1.disabled=m<=DAY1.slice(0,7);b2.disabled=m>=plusDays(t0,730).slice(0,7);
+ var g=h('','mon',p),i,here=[];L('Mo,Di,Mi,Do,Fr,Sa,So','Mo,Tu,We,Th,Fr,Sa,Su').split(',').forEach(function(x){h(x,'wd',g).setAttribute('aria-hidden','true')});for(i=0;i<lead;i++)h('','',g);
+ for(i=1;i<=n;i++)(function(d){var e=ev.filter(function(x){return x.d===d}),on=d===data.meet,b=el('button','day'+(on?' on':'')+(d===t0?' now':''),'<b>'+(+d.slice(8))+'</b>'+(on?'<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M31 5C15 1 4 12 5 26 6 40 19 47 32 44 46 40 49 23 42 13 36 5 24 3 15 8"/></svg>':'')+(e.length?'<i>'+ic(e[0].i,15)+'</i>':''),g,function(){pick(d)});b.dataset.d=d;b.disabled=d<t0;b.setAttribute('aria-label',fmtDate(d)+e.map(function(x){return ', '+x.t}).join('')+(on?L(', Wiedersehen',', next visit'):''));b.setAttribute('aria-pressed',on);here=here.concat(e)})(m+'-'+('0'+i).slice(-2));
+ function pick(d){setMeet(d);if(!ST.up)return;render();var f=$('#stUp .day.on');if(f)f.focus({preventScroll:true})}
+ var sv=null,P=null,k=1,R=null;g.onpointerdown=function(e){R=g.getBoundingClientRect();k=R.width/g.offsetWidth;P=[[(e.clientX-R.left)/k,(e.clientY-R.top)/k]]};
+ g.onpointermove=function(e){if(!P)return;if(ST.fingers>1){stop();return}var q=[(e.clientX-R.left)/k,(e.clientY-R.top)/k],z=P[0];if(!sv){if(Math.hypot(q[0]-z[0],q[1]-z[1])<9)return;g.setPointerCapture(e.pointerId);g.insertAdjacentHTML('beforeend','<svg class="ink" aria-hidden="true"><path/></svg>');sv=g.lastChild}P.push(q);sv.firstChild.setAttribute('d','M'+P.map(function(c){return c[0].toFixed(1)+' '+c[1].toFixed(1)}).join('L'))};
+ function stop(){if(sv)sv.remove();sv=P=null}
+ g.onpointercancel=stop;g.onpointerup=function(){if(!sv){P=null;return}var x=P.map(function(c){return c[0]}),y=P.map(function(c){return c[1]}),cx=(Math.min.apply(0,x)+Math.max.apply(0,x))/2,cy=(Math.min.apply(0,y)+Math.max.apply(0,y))/2,hit=$$('.day',g).filter(function(b){return cx>=b.offsetLeft&&cx<b.offsetLeft+b.offsetWidth&&cy>=b.offsetTop&&cy<b.offsetTop+b.offsetHeight})[0];stop();if(hit&&!hit.disabled)pick(hit.dataset.d);else if(hit)toast(L('Dieser Tag ist schon vorbei.','That day has already passed.'),null,null,'calendar')};
+ if(here.length)h(here.map(function(x){return '<span>'+ic(x.i,16)+(+x.d.slice(8))+'. '+esc(x.t)+'</span>'}).join(''),'monS',p);
+ h(L('Kreise einen Tag mit dem Finger ein oder tippe ihn an.','Circle a day with your finger or tap it.')+kz(),'monN',p);btn(h('','btns',p),fmtDate(data.meet)+' · '+(daysToMeet()?L('noch ','')+daysToMeet()+' '+dayWord(daysToMeet())+L('',' to go'):L('Heute','Today')),'',function(){putBack()})}
+/* 24-Stunden-Band: wann ihr meistens beide wach seid. Jeder stellt nur die eigenen Zeiten ein. */
+function awake(){var off=((hourIn('America/New_York')-hourIn('Europe/Berlin')+36)%24)-12,W=data.wake,N_=[],M_=[],B=[],h0;function up(w,x){x=(x+48)%24;return x>=w[0]&&x<w[1]||x+24<w[1]}
+ for(h0=0;h0<24;h0++){N_.push(up(W.noah,h0));M_.push(up(W.mila,h0+off));B.push(N_[h0]&&M_[h0])}
+ var best=[0,0];for(h0=0;h0<24;h0++){var n=0;while(n<24&&B[(h0+n)%24])n++;if(n>best[1])best=[h0,n]}var a=best[0],z=(a+best[1])%24;return{off:off,noah:N_,mila:M_,both:B,text:best[1]?L(a+' bis '+(z||24)+' Uhr in Erfurt',a+':00 to '+(z||24)+':00 in Erfurt'):L('Gerade nie gleichzeitig','Never at the same time'),other:best[1]?L(((a+off+24)%24)+' bis '+((z+off+24)%24||24)+' Uhr in New York',((a+off+24)%24)+':00 to '+((z+off+24)%24||24)+':00 in New York'):''}}
+function band(A,mini){var now=(new Date().getUTCMinutes()/60+hourIn('Europe/Berlin'))/24*100;function line(w){return '<div class="bl">'+A[w].map(function(on,i){return '<i class="'+(on?A.both[i]?'both':'up':'')+'"></i>'}).join('')+(mini?'':'<u style="left:'+now+'%"></u>')+'</div>'}
+ function tick(o){return '<div class="bt">'+[0,6,12,18].map(function(x){return '<span>'+((x+o+24)%24)+'</span>'}).join('')+'</div>'}
+ return '<div class="band'+(mini?' mini':'')+'"'+(mini?' aria-hidden="true"':' role="img" aria-label="'+A.text+(A.other?', '+A.other:'')+'"')+'>'+(mini?'':'<b>Erfurt</b>'+tick(0))+line('noah')+(mini?'':'<b>New York</b>'+tick(A.off))+line('mila')+'</div>'}
+function wakePage(p,s){var A=awake(),W=data.wake.noah;upTitle(p,L('Wann ihr beide wach seid','When you are both awake')+' '+kz());h('<b>'+A.text+'</b>'+(A.other?'<br>'+A.other:''),'wkT',p);p.insertAdjacentHTML('beforeend',band(A));h('<i class="both"></i><span>'+L('beide wach','both awake')+'</span><i class="up"></i><span>'+L('einer wach','one awake')+'</span><i></i><span>'+L('Schlaf','asleep')+'</span>','bk',p);
+ [[0,L('Ich stehe meistens auf','I usually get up'),4,12],[1,L('Ich schlafe meistens ein','I usually fall asleep'),18,26]].forEach(function(x){var r=h('<span class="grow">'+x[1]+'</span>','stp',p);function st(k,l,c){var b=el('button','icb',ic(k<0?'back':'chev',20),r,function(){W[x[0]]+=k;save();haptic();render();var f=$$('#stUp .stp button')[c];if(f)f.focus({preventScroll:true})});b.disabled=W[x[0]]+k<x[2]||W[x[0]]+k>x[3];b.setAttribute('aria-label',x[1]+': '+l)}
+  st(-1,L('früher','earlier'),x[0]*2);h((W[x[0]]%24)+L(' Uhr',':00'),'val',r);st(1,L('später','later'),x[0]*2+1)});
+ h(L('Ihr stellt das selbst ein, jeder nur für sich.','You set this yourselves, each for your own times.'),'mut',p);btn(h('','btns',p),L('Fertig','Done'),'',function(){putBack()})}
 STATIONS.calendar={item:'kalender',px:380,at:[206,358],place:['Kalender','Calendar'],
  surface:function(){return{c:new THREE.Vector3(-1.7,2.5,-2.9195),yaw:0,pitch:0,w:.8,h:1.12}},
  enter:function(){snd('paper');var g=IT.kalender.box;g.rotation.z=0;tw(320,function(p){var a=Math.sin(p*Math.PI*2)*.02*(1-p);g.position.set(-Math.sin(a)*-3.06+(-1.7)*(1-Math.cos(a)),(3.06)*(1-Math.cos(a))-Math.sin(a)*-1.7,0);g.rotation.z=a},function(){g.position.set(0,0,0);g.rotation.z=0})},
@@ -2017,13 +2066,13 @@ STATIONS.calendar={item:'kalender',px:380,at:[206,358],place:['Kalender','Calend
   var y0=null,k=1;e.onpointerdown=function(v){if(s.leaf>=n||v.target.closest('button'))return;y0=v.clientY;k=phone.getBoundingClientRect().width/412;e.setPointerCapture(v.pointerId)};
   e.onpointermove=function(v){if(y0===null)return;var dy=Math.max(0,(v.clientY-y0)/k);e.style.transform='translateY('+dy*.55+'px) rotate('+dy*.02+'deg)'};
   e.onpointerup=e.onpointercancel=function(v){if(y0===null)return;var dy=(v.clientY-y0)/k;y0=null;if(dy>70&&v.type==='pointerup')tear(dy*.55);else{var t=e.style.transform;e.style.transform='';if(!isCalm()&&t)e.animate([{transform:t},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.9,.3,1.3)'})}};
-  var w=h('','slips',b),lb=el('label','','<b>'+L('Datum','Date')+'</b><span>'+fmtDate(data.meet)+'</span>',w),i=el('input','',undefined,lb);i.type='date';i.value=data.meet;i.setAttribute('aria-label',L('Datum des Wiedersehens','Date of the visit'));i.min=iso(today());i.onclick=function(){if(i.showPicker)try{i.showPicker()}catch(x){}};
-  i.onchange=function(){if(i.value&&i.value>=i.min){data.meet=i.value;s.leaf=0;save();haptic();applyRoom();dirty.anchors=dirty.nav=true;refresh();if(visiting()){data.visitSeen=data.meet;save();playVisit()}}};i.onblur=function(){i.value=data.meet};
+  var w=h('','slips',b),dq=el('button','','<b>'+L('Datum','Date')+'</b><span>'+fmtDate(data.meet)+'</span>',w,function(){s.mon=null;pickUp('monat','.day.on')});dq.dataset.up='monat';
   function slip(t,x,fn,key){var q=el('button','','<b>'+t+'</b>'+(x?'<span>'+x+'</span>':'')+kz(),w,fn);if(key)q.dataset.up=key}
   var on=data.wishes.filter(Boolean).length;slip(L('Wunschzettel','Wish list'),L(on+' von '+WISHES.length+' mit Herz',on+' of '+WISHES.length+' with a heart'),function(){pickUp('wunsch')},'wunsch');
   slip(L(N('mila')+'s Koffer',N('mila')+'’s suitcase'),packed()?L(packed()+' von '+PACK.length+' eingepackt',packed()+' of '+PACK.length+' packed'):L('Wird bald gepackt','Gets packed soon'),function(){open('suitcase')});
-  if(!visiting())slip(L('Besuchstag ansehen','Preview the visit day'),'',function(){playVisit(true)})},
- up:function(u){var p=h('<h2 id="stUpT" tabindex="-1">'+L('Wunschzettel für den Besuch','Wish list for the visit')+'</h2>','wl stz',u);WISHES.forEach(function(w,i){var on=!!data.wishes[i],r=row(p,'star',T(w[0]),L('Wunsch von ','Wished by ')+N(w[1]),function(){data.wishes[i]=!on;save();haptic();render()},ic('heart',22,on?'var(--pacc)':'var(--pmut)',on));r.setAttribute('aria-pressed',on)})}};
+  if(!visiting())slip(L('Besuchstag ansehen','Preview the visit day'),'',function(){playVisit(true)});
+  var A=awake(),bw=el('button','wide','<b>'+L('Beide wach','Both awake')+'</b><span>'+A.text+'</span>'+band(A,true)+kz(),w,function(){pickUp('wach')});bw.dataset.up='wach'},
+ up:function(u,key,s){if(key==='monat'){monthPage(upPaper(u,'monP'),s);return}if(key==='wach'){wakePage(upPaper(u),s);return}var p=h('<h2 id="stUpT" tabindex="-1">'+L('Wunschzettel für den Besuch','Wish list for the visit')+'</h2>','wl stz',u);WISHES.forEach(function(w,i){var on=!!data.wishes[i],r=row(p,'star',T(w[0]),L('Wunsch von ','Wished by ')+N(w[1]),function(){data.wishes[i]=!on;save();haptic();render()},ic('heart',22,on?'var(--pacc)':'var(--pmut)',on));r.setAttribute('aria-pressed',on)})}};
 /* Der Morgenzettel lehnt am Sofakissen */
 def('morning',t_('Ein Zettel auf dem Kissen','A note on the pillow'));
 STATIONS.morning={cover:function(on){morningNote.children[0].visible=!on},item:'sofa',px:340,at:[206,400],place:['Kissen','Pillow'],
@@ -2054,18 +2103,32 @@ def('quiz',t_('Quiz','Quiz'));
 STATIONS.quiz={item:'regal',px:412,at:[206,424],place:['Regal','Shelf'],
  surface:function(){var e=IT.regal.R.eye;return{c:new THREE.Vector3(e.x,e.y+.33,-.7),yaw:Math.PI/2,pitch:0,w:1,h:.66}},
  enter:function(){snd('paper')},
- build:function(b){var G=IT.regal.R.games;GBOOKS.forEach(function(k,i){var hh=GB_H[i]*412,e=el('button','spine','<span>'+PROG[k].title({})+'</span>',b,function(){pickUp(k)});e.dataset.up=k;e.style.background=G[i].userData.col;put(e,206+(i-1.5)*69.2-32,560-hh,64,hh)});titleOn(b,'quiz',106,572,200)},
+ build:function(b){var G=IT.regal.R.games;GBOOKS.forEach(function(k,i){var hh=GB_H[i]*412,e=el('button','spine','<span>'+PROG[k].title({})+'</span>',b,function(){pickUp(k)});e.dataset.up=k;e.style.background=G[i].userData.col;var w=(i<4?.126:bookW())*412;put(e,206-bookZ(i)*412-w/2,560-hh,w,hh)});titleOn(b,'quiz',106,572,200)},
  up:function(u,key,s){var x=s[key]=s[key]||{},k=h('','book',u),a=h('','pap pg rows stz',k),z=h('','pap pg stz',k);k.style.background=IT.regal.R.games[GBOOKS.indexOf(key)].userData.col;a.next=z;upTitle(a,PROG[key].title(x));PROG[key].body(a,x);
   if(ui.turn){ui.turn=false;var t=h('','leafT',k);t.animate([{transform:'rotateX(0)'},{transform:'rotateX(180deg)'}],{duration:420,easing:'cubic-bezier(.4,.1,.3,1)',fill:'forwards'}).onfinish=function(){t.remove()}}}};
 /* Umblättern: das untere Blatt klappt über den Falz nach oben */
 function pageTurn(){if(isCalm())return;ui.turn=true;snd('page')}
 IC.shuffle='<path d="M4 7h4l8 10h4M4 17h4l2-2.5M14 9.5L16 7h4M18 5l2 2-2 2M18 15l2 2-2 2"/>';
+/* Unser Buch: jede beantwortete Tagesfrage ist eine Doppelseite, dazwischen liegen Zettel */
+def('buch',t_('Unser Buch','Our book'),function(b,s){var B=data.book,z=b.next;if(!B.length){h(L('Noch leer. Beantwortet die Tagesfrage, dann steht hier eure erste Seite.','Still empty. Answer the question of the day and your first page appears here.'),'big',b);return}
+ var n=B.length,i=s.i=Math.min(s.i===undefined?n-1:s.i,n-1),e=B[i],sl=data.slips.filter(function(x){return x.at===i}),mine=sl.filter(function(x){return x.by==='noah'})[0],theirs=sl.filter(function(x){return x.by==='mila'})[0];
+ function foc(q){var f=$('#stUp '+q);if(f)f.focus({preventScroll:true})}
+ if(s.write){lbl(b,L('Ein Zettel für '+N('mila'),'A note for '+N('mila')));var ta=el('textarea','field',undefined,b);ta.maxLength=140;ta.value=s.note||'';ta.placeholder=L('Irgendwann findet '+N('mila')+' ihn hier.',N('mila')+' will find it here one day.');ta.setAttribute('aria-label',L('Zettel schreiben','Write a note'));var r0=h('','btns',b);btn(r0,L('Abbrechen','Cancel'),'ghost',function(){s.write=false;haptic();render();foc('.slipB')});
+  var ok=btn(r0,L('Hineinlegen','Slip it in'),'',function(){data.slips.push({at:i,by:'noah',t:ta.value.trim()});s.write=false;s.note='';save();haptic('ok');snd('paper');render();foc('.slipB')});var chk=function(){s.note=ta.value;ok.disabled=!ta.value.trim();ok.style.opacity=ok.disabled?.45:1};ta.oninput=chk;chk();later(function(){if(ta.isConnected)ta.focus({preventScroll:true})},60)}
+ else{h(fmtDate(e.d),'mut',b);h(esc(T(e.q)),'big',b);
+  if(theirs)el('button','slipN'+(s.read===i?' open':''),s.read===i?'<span class="hand">'+esc(T(theirs.t))+'</span>':ic('note',20)+L('Hier liegt ein Zettel','There is a note in here'),b,function(){s.read=s.read===i?null:i;haptic();snd('paper');render();foc('.slipN')});}
+ lbl(z,L('Du','You'));h(esc(T(e.noah)),'hand ans',z);lbl(z,N('mila'));h(esc(T(e.mila)),'hand ans',z);if(!s.write){
+  if(mine)el('button','slipN slipB',ic('note',20)+'<span class="grow">'+esc(T(mine.t))+'</span>'+L('Herausnehmen','Take out'),z,function(){data.slips.splice(data.slips.indexOf(mine),1);save();haptic();render();toast(L('Zettel herausgenommen.','Note taken out.'),L('Rückgängig','Undo'),function(){data.slips.push(mine);save();render()},'note')});
+  else el('button','slipB',ic('plus',20)+L('Zettel dazwischenlegen','Slip a note in here'),z,function(){s.write=true;haptic();render()})}
+ var r=h('','pgn',z);function to(d){s.i=i+d;s.read=null;s.write=false;pageTurn();haptic();render();var f=$$('#stUp .pgn button')[d<0?0:1];if(f)f.focus({preventScroll:true})}
+ var p1=el('button','icb',ic('back',20),r,function(){to(-1)});h(L('Seite '+(i+1)+' von '+n,'Page '+(i+1)+' of '+n),'',r);var p2=el('button','icb',ic('chev',20),r,function(){to(1)});p1.disabled=!i;p2.disabled=i>=n-1;p1.setAttribute('aria-label',L('Vorige Seite','Previous page'));p2.setAttribute('aria-label',L('Nächste Seite','Next page'))});
+var DAILYQ=['Was würdest du heute gern mit mir essen?','What would you like to eat with me today?'],DAILYA=['Die Pasta von unserem ersten Abend. Mit zu viel Parmesan.','The pasta from our first evening. With far too much parmesan.'];
 def('daily',t_('Tagesfrage','Question of the day'),function(b,s){
- h(L('Was würdest du heute gern mit mir essen?','What would you like to eat with me today?'),'big',b);b=b.next;
+ var td=iso(today()),bk=data.book.filter(function(x){return x.d===td})[0];if(bk){s.sent=true;s.a=T(bk.noah)}h(T(DAILYQ),'big',b);b=b.next;
  if(!s.sent){var ta=el('textarea','field',undefined,b);ta.value=s.a||'';ta.maxLength=200;ta.placeholder=L('Deine Antwort','Your answer');ta.setAttribute('aria-label',ta.placeholder);
-  var send=btn(b,L('Antwort senden','Send answer'),'',function(){s.sent=true;haptic();render()});function check(){s.a=ta.value;send.disabled=!ta.value.trim();send.style.opacity=send.disabled?.45:1}ta.oninput=check;check();
+  var send=btn(b,L('Antwort senden','Send answer'),'',function(){s.sent=true;data.book.push({d:td,q:DAILYQ,noah:s.a.trim(),mila:DAILYA});save();rebuild('regal');haptic();render()});function check(){s.a=ta.value;send.disabled=!ta.value.trim();send.style.opacity=send.disabled?.45:1}ta.oninput=check;check();
   h(ic('lock',16)+'<span>'+L(N('mila')+'s Antwort siehst du, sobald du geantwortet hast.','You see '+N('mila')+'’s answer once you have answered.')+'</span>','mut lockT',b)}
- else{lbl(b,L('Du','You'));h(esc(s.a),'',b);lbl(b,N('mila'));h(L('Die Pasta von unserem ersten Abend. Mit zu viel Parmesan.','The pasta from our first evening. With far too much parmesan.'),'',b)}});
+ else{lbl(b,L('Du','You'));h(esc(s.a),'',b);lbl(b,N('mila'));h(T(DAILYA),'',b);btn(b,L('In unserem Buch ansehen','See it in our book'),'ghost',function(){ui.state.buch={};ST.up.key='buch';pageTurn();haptic();render();$('#stUpT').focus({preventScroll:true})})}});
 function progress(b,i,n){h(bar(i,n),'',b);h(Math.min(i,n)+' / '+n,'mut',b)}
 var TOT=[[['Strandurlaub','Beach holiday'],['Berghütte','Mountain cabin'],'wave','mountain',0],[['Süßes Frühstück','Sweet breakfast'],['Herzhaftes Frühstück','Savoury breakfast'],'cup','pot',1],[['Film','Film'],['Serie','Series'],'film','phone',0],[['Nachteule','Night owl'],['Frühaufsteher','Early bird'],'moon','sun',1]];
 def('tot',function(){return 'This or That'},function(b,s){s.i=s.i||0;s.log=s.log||[];
