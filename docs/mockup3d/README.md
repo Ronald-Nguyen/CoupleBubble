@@ -97,6 +97,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Walking, opening effects, highlight styles, lights out | `Konzept` | |
 | Close-ups of every object | `Konzept` | Only the way of opening. What the fridge, the calendar, the picture wall and „Wir“ do stays `App`; tearing off calendar pages, the wish list, the suitcase and the visit preview are `Konzept` and marked one by one on the calendar |
 | Fridge extras: several notes, dragging, letter magnets, looking inside | `Konzept` | The shared list itself stays `App`. In the app each note would be its own list document; the word is one field of the space |
+| Lamp extras: knocking, a light for each greeting | `Konzept` | A knock is a list of up to 24 times within five seconds, played as light and vibration |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -224,7 +225,7 @@ sequenceDiagram
 | **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; set the date, wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
 | **Key board** (status) | Two house-shaped tags and nine signs next to the door | Turn a sign to set your state, choose how long, go invisible, say good night | The tags hang still |
 | **Close to Mila** | Both figures at eye level, a small tray below | Hug, lean in, poke, leave a coffee, flower or cookie, write a letter | |
-| **Lamp** (ping) | The lamp shade itself in a darker room | Hold it to charge, it glows brighter; four greetings hang below | The room gets light again |
+| **Lamp** (ping) | The lamp shade itself in a darker room | Hold it to charge, it glows brighter; four greetings, each in its own light and named (warm red, moon blue, amber, sun yellow). **Klopfzeichen:** tap a rhythm of up to five seconds, it arrives as light and vibration | The room gets light again |
 | **Coffee table** (games) | The table top from above: slate, console, deck, drawing pad | Read the weekly duel, take the memory deck or the pad in your hand; the console leads to the shelf | Deck and pad go back to their place |
 | **Bookshelf** (questions) | Four books at eye level | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer | The book goes back into its gap |
 | **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons; an agreed idea stays pinned | The cards return to their pins |

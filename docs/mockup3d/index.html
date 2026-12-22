@@ -463,6 +463,8 @@ textarea.field{height:170px;resize:none;line-height:1.45}
 .food.off svg{filter:grayscale(1) brightness(1.1) opacity(.5)}.food.off span{border:1.5px dashed #6B5E52;background:#F4FAFC;box-shadow:none}.food.drop svg{animation:foodIn .34s cubic-bezier(.3,1.5,.5,1)}@keyframes foodIn{from{transform:translateY(-46px);opacity:0}}
 .ice .iceA{position:absolute;left:26px;right:26px;top:762px}
 .iceDoor{position:absolute;inset:0;transform-origin:100% 50%;backface-visibility:hidden;box-shadow:0 0 40px rgba(20,14,8,.4);z-index:4;overflow:hidden}
+.tagP small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:2px}.tagP small i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(42,35,32,.45)}
+.beats{height:54px;overflow:hidden}.beats i{position:absolute;top:11px;width:10px;height:32px;margin-left:-5px;border-radius:5px;background:var(--pacc)}.beats span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}.lampB.off{opacity:.35;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1855,22 +1857,34 @@ STATIONS.near={px:400,at:[206,300],place:['Nähe','Close'],
 
 /* ---------- Anpingen und Brief ---------- */
 var PINGS=[['heart',['Herz','Heart']],['moon',['Gute Nacht','Good night']],['hug',['Vermisse dich','Miss you']],['sun',['Guten Morgen','Good morning']]];
+/* Jeder Gruß hat sein eigenes Licht; der Name steht dabei, damit es nicht nur die Farbe sagt */
+var PLIGHT=[['#FF5A4D',['warmes Rot','warm red']],['#3D95E8',['Mondblau','moon blue']],['#FF9A3D',['Bernstein','amber']],['#FFE36E',['Sonnengelb','sun yellow']]],MKNOCK=[0,320,640,1300,1620];
+function lampTint(hex){var R=IT.lampe.R,to=new THREE.Color(hex),M=[R.shade];if(R.heart)M.push(R.heart.material);M.forEach(function(m){m.userData.c0=m.userData.c0||m.color.clone()});var own=hex===R.glow,a=M.map(function(m){return m.emissive.clone()}),c=M.map(function(m){return m.color.clone()}),n=R.tint=(R.tint||0)+1;tw(isCalm()?0:320,function(p){if(R.tint!==n)return;M.forEach(function(m,i){m.emissive.copy(a[i]).lerp(to,p);m.color.copy(c[i]).lerp(own?m.userData.c0:to,p)});lampL.color.copy(R.shade.emissive).lerp(new THREE.Color('#FFFFFF'),.35)});wake()}
+function lampFlash(){var n=ui.flash=(ui.flash||0)+1;ui.charge=isCalm()?.45:1;wake();tw(260,function(q){if(ui.flash===n)ui.charge=(isCalm()?.45:1)*(1-q)})}
+function playKnock(l,done){l.forEach(function(t){later(function(){lampFlash();snd('seal')},t)});if(S.haptics&&navigator.vibrate)try{navigator.vibrate(l.reduce(function(o,t,i){if(i)o.push(Math.max(10,t-l[i-1]-60));o.push(60);return o},[]))}catch(e){}later(done||function(){},(l[l.length-1]||0)+320)}
 /* Die Lampe ist der Knopf: im dunklen Zimmer halten, dann leuchtet der Schirm heller */
 def('ping',t_('Anpingen','Ping'));
 STATIONS.ping={item:'lampe',dim:.86,at:[206,322],place:['Lampe','Lamp'],
  get px(){return {herz:300,pilz:360,bogen:330,laterne:250}[I('lampe').form]||300},
  surface:function(){var g=IT.lampe.g,f=IT.lampe.R.face;g.updateMatrixWorld(true);var c=new THREE.Vector3(f[0],f[1],f[2]).applyMatrix4(g.matrixWorld),n=f[3]*.5;c.x+=Math.SQRT1_2*n;c.z+=Math.SQRT1_2*n;return{c:c,yaw:Math.PI/4,pitch:0,w:f[3],h:f[4]}},
  bg:function(){return '#0B111C'},
- enter:function(){haptic('ping')},
- leave:function(){ui.charge=0},
- build:function(b,s){s.sel=s.sel||0;var f=I('lampe').form,ch=null,p=el('button','lampB '+f,ic(PINGS[s.sel][0],72,'currentColor',s.sel===0),b);
+ enter:function(s){haptic('ping');lampTint(PLIGHT[s.sel||0][0])},
+ leave:function(){ui.charge=0;lampTint(IT.lampe.R.glow)},
+ build:function(b,s){s.sel=s.sel||0;var f=I('lampe').form,ch=null,p=el('button','lampB '+f,ic(PINGS[s.sel][0],72,s.sel===3?'#5A3A00':'currentColor',s.sel===0),b);
   function fire(){var k=ui.charge||0;tw(300,function(q){ui.charge=k*(1-q)});haptic('ping');heartFlight();burst(worldOf(IT.lampe.g).add(new THREE.Vector3(0,IT.lampe.R.face[1]+.3,0)),Math.round(10+k*18));toast(T(PINGS[s.sel][1])+L(' ist unterwegs.',' is on its way.')+' '+(away()?L(N('mila')+' sieht es auf dem Sperrbildschirm.',N('mila')+' sees it on the lock screen.'):''),null,null,PINGS[s.sel][0])}
   function stop(){if(!ch)return false;clearInterval(ch);ch=null;p.style.transform='';return true}
   p.onpointerdown=function(e){p.setPointerCapture(e.pointerId);var t0=Date.now();ch=setInterval(function(){if(!p.isConnected){stop();ui.charge=0;return}ui.charge=Math.min(1,(Date.now()-t0)/900);if(!isCalm())p.style.transform='scale('+(1+ui.charge*.12)+')';wake()},30)};
   p.onpointerup=function(){if(stop())fire()};p.onpointercancel=function(){if(stop())ui.charge=0};p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fire()}};
   p.setAttribute('aria-label',T(PINGS[s.sel][1])+L(' senden, halten macht heller',' send, hold to make it brighter'));
-  titleOn(b,'ping',46,590,320);h(L('Lampe halten, dann leuchtet sie heller.','Hold the lamp and it glows brighter.'),'glowT',b);put(b.lastChild,46,642,320);
-  PINGS.forEach(function(x,i){var o=el('button','tagP'+(s.sel===i?' on':''),ic(x[0],20)+T(x[1]),b,function(){s.sel=i;haptic();render()});o.setAttribute('aria-pressed',s.sel===i);put(o,26+(i%2)*184,684+Math.floor(i/2)*64,176,54)})}};
+  if(s.knock){p.onpointerup=p.onpointercancel=null;p.onpointerdown=function(){tap()};p.onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();tap()}};p.innerHTML=ic('hand',72);p.setAttribute('aria-label',L('Klopfen, höchstens fünf Sekunden','Knock, five seconds at most'))}
+  function tap(){if(s.play)return;var K=s.beats=s.beats||[],now=performance.now();if(!K.length)s.t0=now;var t=Math.round(now-s.t0);if(t>5000||K.length>23){haptic();return}K.push(t);lampFlash();haptic();snd('seal');dots()}
+  function dots(){var w=$('.beats',b);if(!w)return;var K=s.beats||[];w.innerHTML=K.map(function(t){return '<i style="left:'+(3+t/5000*94)+'%"></i>'}).join('')+(K.length?'':'<span>'+L('Tippe deinen Rhythmus auf die Lampe','Tap your rhythm on the lamp')+'</span>');w.setAttribute('aria-label',K.length+L(' Schläge',' beats'));$$('.needs',b).forEach(function(x){x.disabled=!K.length;x.style.opacity=K.length?1:.5})}
+  function play(l,after){if(s.play)return;s.play=true;p.classList.add('off');playKnock(l,function(){s.play=false;p.classList.remove('off');if(after)after()})}
+  titleOn(b,'ping',46,560,320);h(s.knock?L('Bis fünf Sekunden, als Licht und Vibration.','Up to five seconds, as light and vibration.'):L('Lampe halten, dann leuchtet sie heller.','Hold the lamp and it glows brighter.'),'glowT',b);put(b.lastChild,26,612,360);
+  if(s.knock){var w=pap(b,26,652,360,'beats');w.setAttribute('role','img');var r1=h('','btns',b);put(r1,26,716,360);r1.style.margin=0;btn(r1,L('Nochmal','Again'),'slip needs',function(){if(s.play)return;s.beats=[];haptic();dots()});btn(r1,ic('heart',20,'currentColor',1)+L('Senden','Send'),'needs',function(){play(s.beats,function(){heartFlight();toast(L('Dein Klopfzeichen ist unterwegs.','Your knock is on its way.'),null,null,'hand');s.beats=[];dots()})});
+   var r2=h('','btns',b);put(r2,26,780,360);r2.style.margin=0;btn(r2,ic('back',20)+L('Grüße','Greetings'),'slip',function(){s.knock=false;haptic();render();lampTint(PLIGHT[s.sel][0])});btn(r2,ic('play',20)+L(N('mila')+'s Klopfen',N('mila')+'’s knock'),'slip',function(){play(MKNOCK)});dots();return}
+  PINGS.forEach(function(x,i){var o=el('button','tagP'+(s.sel===i?' on':''),ic(x[0],20)+'<span>'+T(x[1])+'<small><i style="background:'+PLIGHT[i][0]+'"></i>'+T(PLIGHT[i][1])+'</small></span>',b,function(){s.sel=i;haptic();render();lampTint(PLIGHT[i][0])});o.setAttribute('aria-pressed',s.sel===i);put(o,26+(i%2)*184,652+Math.floor(i/2)*64,176,56)});
+  put(btn(b,ic('hand',20)+L('Klopfzeichen','Knock'),'slip',function(){s.knock=true;s.beats=[];haptic();render()}),26,782,360)}};
 function ink(text,wait){return text.replace(/([.!?…])\s+/g,'$1\n').split('\n').map(function(l,i){return '<span class="ink" style="animation-delay:'+(isCalm()?0:(wait===undefined?.25:wait)+i*.45)+'s">'+l+'</span>'}).join(' ')}
 /* Der Brief: Beistelltisch von oben, auf eurem eigenen Holz */
 def('mail',t_('Brief','Letter'));
