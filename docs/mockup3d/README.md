@@ -102,6 +102,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Calendar extras: month page with circling, band of hours, stamps | `Konzept` | The date itself stays the `App` feature. The band uses hours each of you sets by hand (`wake`), never activity; stamps come from past visits and milestones |
 | Our book and notes between its pages | `Konzept` | Every answered question of the day is kept with both answers (`book`); a note belongs to a page (`slips`) and says nothing about whether it was found |
 | Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
+| Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -239,7 +240,7 @@ sequenceDiagram
 | **„Wir“ cabinet** | A brass plate with your days and twelve drawers | Each drawer leads to a place, the previews or the settings | |
 | **Plant** | The real plant, one step taller per level | Water it; from level 6 it blooms and never dies | |
 | **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; pack a time capsule | |
-| **Window** | The pane fills the screen | Swipe through the views or split it into two skies | |
+| **Window** | The pane fills the screen | Swipe through the views or split it into two skies. **Breathe on the glass** and draw with a finger, it stays until tomorrow. **Derselbe Mond** shows tonight's true moon phase | |
 | **Note on the pillow** | The folded card on the sofa | Read it, put it away | It is gone until the next good night |
 
 ![Film strip: the camera flies to the letter, the seal breaks, the paper unfolds](screenshots/strip-letter.png)
