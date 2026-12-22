@@ -109,6 +109,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Day and night on the map, thread through your story | `Konzept` | The sun’s position is calculated from the clock (checked against solstices and equinox); nothing about the two of you is derived from it |
 | Suitcase extras: tags, boarding pass, side pocket, way home | `Konzept` | The side pocket opens only on the visit day; for two days after a visit the case stands packed again (`after`), and the visit joins the souvenirs |
 | Plant: tilt the can, pressed blossom | `Konzept` | Pouring needs the can tilted over the pot for a good second; the picked blossom is back the next day (`bloomAt`) and joins the pressed flowers for letters and parcels |
+| Parcels: wrapping table, shaking | `Konzept` | Paper, ribbon and content are yours to choose (`packed`); a photo stays on your wall, a pressed flower is used up. The hint word is written by the sender or follows from the content |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -245,7 +246,7 @@ sequenceDiagram
 | **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, tie wishes on as luggage tags, open the boarding pass at full size. The side pocket opens only on the visit day; afterwards the case stands packed for the way home | The lid closes |
 | **„Wir“ cabinet** | A brass plate with your days, a shelf of souvenirs and twelve drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; each drawer leads to a place, the previews or the settings | |
 | **Plant** | The real plant, one step taller per level | Tilt the can over the pot (or tap the button), the new leaves unroll one by one; from level 6 it blooms, you pick the blossom, press it and enclose it in a letter. It never dies | |
-| **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; pack a time capsule | |
+| **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; shake a sealed one (by hand or with the button) and it rattles and gives one word away; wrap a parcel of your own at the wrapping table; pack a time capsule | |
 | **Window** | The pane fills the screen | Swipe through the views or split it into two skies. **Breathe on the glass** and draw with a finger, it stays until tomorrow. **Derselbe Mond** shows tonight's true moon phase | |
 | **Note on the pillow** | The folded card on the sofa | Read it, put it away | It is gone until the next good night |
 
