@@ -105,6 +105,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
 | Souvenir shelf | `Konzept` | The day count stays `App`. Past visits (`visits`) become snow globes, milestones a heart, blocks and cakes; both come from dates, nothing is collected or lost |
 | Puzzle from a moment | `Konzept` | Twelve pieces, each of you holds six; the partner’s moves are simulated |
+| Pinboard extras: thread on a match, time filter, your own card, ticket stubs | `Konzept` | Own cards (`own`), agreed dates (`plan`) and stubs (`stubs`) are kept; a stub opens the form for a new moment |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -235,7 +236,7 @@ sequenceDiagram
 | **Lamp** (ping) | The lamp shade itself in a darker room | Hold it to charge, it glows brighter; four greetings, each in its own light and named (warm red, moon blue, amber, sun yellow). **Klopfzeichen:** tap a rhythm of up to five seconds, it arrives as light and vibration | The room gets light again |
 | **Coffee table** (games) | The table top from above: slate, console, deck, drawing pad | Read the weekly duel, deal the memory cards onto the table top, lay a puzzle made from one of your moments (each of you holds half of the pieces) or take the pad in your hand; the console leads to the shelf | Deck and pad go back to their place |
 | **Bookshelf** (questions) | Five books at eye level | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer. **Unser Buch** keeps every answered question of the day and gets thicker; slip a note between two pages | The book goes back into its gap |
-| **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons; an agreed idea stays pinned | The cards return to their pins |
+| **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons, choose how much time you have, pin your own card. On a match a red thread ties both pins; a finished date leaves a ticket stub that starts a new moment | The cards return to their pins |
 | **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
 | **Wall map** | It rolls down like a school map | Pan, zoom, play the story, open a pin, set a place, read the legend | It rolls up |
 | **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, add a wish to the luggage tag | The lid closes |
