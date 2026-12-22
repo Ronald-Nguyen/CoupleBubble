@@ -12,9 +12,9 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 
 > Everything is sample data. The partner ("Mila") is simulated, nothing is sent anywhere and the page makes no external requests. Your changes stay in your browser's `localStorage`.
 
-| The room | The letter opens out of the room | Decorating, piece by piece |
+| The room | The letter, read on its table | Decorating, piece by piece |
 | --- | --- | --- |
-| <img src="screenshots/room.png" width="250" alt="3D room with both figures"> | <img src="screenshots/letter.png" width="250" alt="A paper letter grown out of the side table"> | <img src="screenshots/edit-inspector.png" width="250" alt="Inspector for the sofa: form, colour, material"> |
+| <img src="screenshots/room.png" width="250" alt="3D room with both figures"> | <img src="screenshots/letter.png" width="250" alt="A paper letter unfolded on the side table"> | <img src="screenshots/edit-inspector.png" width="250" alt="Inspector for the sofa: form, colour, material"> |
 
 | Your moments on a drawn map | The suitcase fills up | Visit day |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 3. [Road to the app](#road-to-the-app)
 4. [Guided tour and first start](#guided-tour-and-first-start)
 5. [The room](#the-room)
-6. [Opening things: walk, zoom, grow](#opening-things-walk-zoom-grow)
+6. [Opening things: close-ups and sheets](#opening-things-close-ups-and-sheets)
 7. [Bottom bar](#bottom-bar)
 8. [Figure states](#figure-states)
 9. [Closeness: gestures and gifts](#closeness-gestures-and-gifts)
@@ -61,18 +61,18 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 
 - The room *is* the home screen, and its objects are the menu.
 - A state changes where a figure is, how it sits and what it holds, so it reads without colour or text.
-- Tapping an object plays three short beats (walk, the object's own action, the window grows out of it) and never blocks: one tap skips.
+- An object is used where it stands: the camera flies up to it until it fills the screen, and its own surface becomes the interface. Letter, fridge and calendar work this way; the other objects still open a sheet and follow step by step. Nothing blocks: one tap skips.
 - The room belongs to both; the look of the interface belongs to each device.
 
-**What was built.** A one-file prototype of about 300 KB: a lit, rotatable room with two walking figures, a door, nine states, 24 apps with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside open sheets, deep links and a Playwright check that keeps it free of errors and external requests.
+**What was built.** A one-file prototype of about 340 KB: a lit, rotatable room with two walking figures, a door, nine states, 24 apps with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside open sheets, deep links and a Playwright check that keeps it free of errors and external requests.
 
 ## Feature status
 
 | Status | Meaning |
 | --- | --- |
-| `App` | Exists in the Android app today. The prototype shows it in the room's style; its sheet carries a quiet „In der App“ label |
+| `App` | Exists in the Android app today. The prototype shows it in the room's style; its sheet or object carries a quiet „In der App“ label |
 | `Geplant` | Decided for the app; the prototype is its specification |
-| `Konzept` | Showcase or exploration only, no commitment. Its sheet carries the quiet „Konzept“ label |
+| `Konzept` | Showcase or exploration only, no commitment. Its sheet or object carries the quiet „Konzept“ label |
 
 The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENTS.md) (*Prototype-First Workflow (3D Room)*).
 
@@ -95,6 +95,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Plant, „Öffne, wenn …“ parcels, time capsules | `Konzept` | |
 | Decorating: inspector, forms, materials, saved rooms, custom accent | `Konzept` | |
 | Walking, opening effects, highlight styles, lights out | `Konzept` | |
+| Close-ups (letter, fridge, calendar) | `Konzept` | Only the way of opening. What the fridge and the calendar do stays `App`; tearing off calendar pages, the wish list, the suitcase and the visit preview are `Konzept` and marked one by one on the calendar |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -183,51 +184,71 @@ News lives on the object, not in a number badge: an unread letter trembles, a ne
 
 **Light** follows the **partner's** state: day (warm), dusk (coral, online or needs closeness) and night (asleep or away). The window shows one view; with *Zwei Himmel* it is split into Erfurt and New York by their real clocks.
 
-## Opening things: walk, zoom, grow
+## Opening things: close-ups and sheets
 
-Tapping an object no longer just slides a sheet over the room. It plays three short beats:
+Objects are moving from sheets to **close-ups**, one group at a time. The pilots are the **letter**, the **fridge** and the **calendar**; every other object still opens a sheet.
+
+### Close-ups
 
 ```mermaid
 sequenceDiagram
     participant Y as You
-    participant F as Your figure
     participant C as Camera
     participant O as Object
-    participant W as Window
+    participant S as Its surface (HTML)
     Y->>O: Tap
     par
-        F->>O: Walks over (max. 600 ms, around furniture)
-        C->>O: Flies in, the rest of the room softens
+        C->>O: Flies until it stands square in front (540 ms)
+        O->>O: Reacts at once: the envelope lifts, the note grows, the calendar swings
     end
-    O->>O: Does its own action (about 400 ms)
-    O->>W: The window grows out of the object (about 300 ms)
-    Y->>W: Close, Escape or back
-    W->>O: Shrinks back into the object, the action plays in reverse
+    O->>S: The real controls fade in exactly on the surface (120 ms)
+    Y->>S: Use it, pick one thing up, put it back
+    Y->>C: „Zimmer“, pinch, swipe down at the edge or Escape
+    O->>O: Its action plays in reverse
+    C->>Y: Back to the angle you had before
 ```
+
+- **No panel.** The room's bars leave, the scene takes the full height and the object is the window. Its title is written on it: on the envelope, on a strip of tape, on the calendar's header.
+- **One level deeper at most.** You can pick one thing up (the list, the wish list). Back order: the thing in your hand, the object, the room.
+- **Never blocked.** A tap skips the flight, a new target takes over in mid-air, and closing halfway leaves nothing faded, resized or misplaced.
+- **It is your furniture.** Forms, colours, rotation and position from *Einrichten* are kept; whatever stands in the way fades for as long as you are there.
+- **Sideways:** a swipe glides to the next close-up straight through the room.
+- **Animationen:** *Voll* 540 ms, *Kurz* 250 ms, *Aus* and reduced motion a 150 ms fade without a flight.
+
+| Object | The surface | What you do | Closing |
+| --- | --- | --- | --- |
+| **Letter** | The sealed envelope on the side table, seen from above | Break the seal: the flap opens, the paper unfolds in three folds, ink appears. Reply on the same paper; drafts are kept | The paper folds up, the flap closes. Sending folds, seals and leaves the letter on the table |
+| **Fridge** | The door with your notes under magnets | Tick on the note; take it in your hand to add and delete (with undo) | The notes slide back under their magnets |
+| **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; set the date, wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
+
+![Film strip: the camera flies to the letter, the seal breaks, the paper unfolds](screenshots/strip-letter.png)
+
+More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots/strip-calendar.png).
+
+| Sealed | Opened | The list in your hand | Wish list |
+| --- | --- | --- | --- |
+| <img src="screenshots/letter-1.png" width="190" alt="Sealed envelope on the side table"> | <img src="screenshots/letter.png" width="190" alt="The unfolded letter"> | <img src="screenshots/notes-list.png" width="190" alt="The shared list taken off the fridge"> | <img src="screenshots/visit-wishes.png" width="190" alt="Wish list in front of the calendar"> |
+
+### Sheets (all other objects)
+
+A tap plays three short beats: your figure walks over (at most 600 ms, around the furniture) while the camera flies in, the object does its own action (about 400 ms), and the sheet grows out of it (about 300 ms). Closing plays it in reverse.
 
 - **Never blocked:** a tap anywhere finishes the sequence; a new target takes over at once. The window is usable as soon as it starts to grow.
 - **Walking** finds a path around the furniture (a 25 cm grid over the floor), swings arms and legs and turns into the direction of travel. It is local only and never changes the shared status.
-- **After closing:** ongoing states (*Liest*, *Arbeitet*, *Kocht*) keep the figure at its place; one-off actions (letter, ping, notes …) walk back.
+- **After closing:** ongoing states (*Liest*, *Arbeitet*, *Kocht*) keep the figure at its place; one-off actions (ping, games …) walk back. The camera returns to the angle you had before.
 - **Your partner reacts:** Mila looks over or waves, unless she is asleep or away.
-- **Animationen: Voll / Kurz / Aus.** *Kurz* is only a short camera move, *Aus* and reduced motion are a plain fade. Switching through the bottom bar always uses a short fade; settings never get a cinematic effect.
+- **Animationen: Voll / Kurz / Aus.** *Kurz* is only a short camera move, *Aus* and reduced motion are a plain fade. Switching between sheets through the bottom bar always uses a short fade; settings never get a cinematic effect.
 
-| The letter, frame 1 | Frame 2 | Opened |
-| --- | --- | --- |
-| <img src="screenshots/letter-1.png" width="250" alt="The sheet grows out of the side table"> | <img src="screenshots/letter-2.png" width="250" alt="The paper is almost full size"> | <img src="screenshots/letter.png" width="250" alt="The letter, with ink appearing line by line"> |
-
-**An effect for every object**
+**An effect for every object that opens a sheet**
 
 | Object | Opening | Inside | Closing or finishing |
 | --- | --- | --- | --- |
-| Letter | An unread letter trembles; the envelope lifts, the seal breaks with crumbs, the paper unfolds | Paper texture, handwriting-style heading, ink appears line by line. Your draft is kept | *Falten, versiegeln, hinlegen*: folds, a short vibration for the seal, lands on the table |
 | Bookshelf (quiz) | A book slides out | Each question is a page turn; a right answer gets a bookmark | The book slides back into its gap |
 | Pinboard (dates) | A pin pops out, a card comes loose | Swiped cards fly off | A match is pinned to the board and stays there |
 | Coffee table (games) | Both sit down, the console lights up | Memory cards are dealt and flip in 3D | The winner raises their arms |
 | Wall map | The camera flies to the map, the pins pop out of it | The sheet opens as the map, the distance line draws itself | |
 | Suitcase | The packed things hop up once | Today's piece is on top | |
-| Calendar (visit) | Pages tear off until the visit date | A hand-drawn heart circles the day | Pages fly back |
 | Picture frames (moments) | The camera moves into the picture | Photos drop in like polaroids; a new one develops | It flies onto the wall |
-| Fridge (notes) | A note peels off under its magnet | Ticking is a pen stroke, deleting crumples the note | Snaps back with a click |
 | Heart lamp (ping) | Hold to charge, the lamp glows brighter | A heart rises and flies out of the window | The simulated reply flies back in |
 | Window | The camera flies through the glass | Swipe to change the view | Flies back into the room |
 | Plant | A watering can tips, drops fall | A new leaf unrolls | The blossom opens at level 6 |
@@ -246,6 +267,7 @@ The bar is **hidden in the room by default**, so the room gets the space.
 | Looking at the room | hidden, a *Programme* button is shown | visible |
 | Tapped *Programme* | slides up; tapping the room hides it | visible |
 | An app is open (from an object or the bar) | visible below the sheet, so you can switch with one tap | visible |
+| A close-up is open | hidden; the round button at the top right shows it | visible |
 | Decorating | hidden | hidden |
 
 The bar always starts with **Zimmer**, followed by up to four apps of your choice out of *Spielen, Dates, Momente, Zettel, Brief, Treffen, Wir* (default: Spielen, Dates, Momente, Wir). **Swiping sideways on an open sheet** switches to the next app in the same order. Dragging the sheet's handle down closes it, dragging it up expands it.
@@ -357,7 +379,7 @@ Tap your partner's figure or the status line.
 
 ## Apps
 
-Apps open out of their object (see [Opening things](#opening-things-walk-zoom-grow)). The handle at the top toggles full height, or closes the sheet when dragged down. Drafts (letter, moment title, list entry) are kept.
+Letter, notes and next visit are used in a close-up, the other apps open as a sheet out of their object (see [Opening things](#opening-things-close-ups-and-sheets)). A sheet's handle toggles full height, or closes it when dragged down. Drafts (letter, moment title, list entry) are kept.
 
 ### Play
 
@@ -416,8 +438,8 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 
 ### Notes, letter, ping
 
-- **Notes:** the shared list on the fridge. Tick (pen stroke), add with Enter, delete (crumple) with undo.
-- **Letter:** read the letter lying in the room, reply on paper using a starter text; sending folds and seals it.
+- **Notes:** the shared list on the fridge door. Tick it there (pen stroke), or take it in your hand to add with Enter and delete (crumple) with undo.
+- **Letter:** break the seal of the letter lying in the room, read it, reply on paper using a starter text; sending folds and seals it.
 - **Ping:** hold the big button to charge it, or pick heart, good night, miss you or good morning.
 
 | Notes | Reply | Ping |
@@ -426,7 +448,7 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 
 ### Next visit, us, plant, open when
 
-- **Next visit:** big day counter with a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a preview of the visit day, a wish list.
+- **Next visit:** a tear-off calendar with a big day counter and a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a preview of the visit day, a wish list.
 - **Us:** days together and a list of everything else, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
 - **Plant:** either partner waters it, six levels, it blooms at the top and **never dies**.
 - **Open when …:** sealed parcels for certain moments ("… you miss me"). **Time capsules** open only on a chosen date; you can pack your own.
@@ -461,7 +483,7 @@ Opened with the gear at the top right. Every change applies immediately and is s
 | | Tint surfaces to the room | off | A hint of the wall colour in the background |
 | | Icons in the room: Always / On touch / Off | Always | Round buttons and name tags |
 | | Highlight: Glow / Outline / Floor ring | Glow | How tappable objects show themselves |
-| | Animations: Full / Short / Off | Full | See [Opening things](#opening-things-walk-zoom-grow) |
+| | Animations: Full / Short / Off | Full | See [Opening things](#opening-things-close-ups-and-sheets) |
 | | Graphics: Automatic / Nice / Battery saver | Automatic | Pixel ratio and shadows; automatic lowers them on slow devices |
 | | Large text | off | Sheets and panel at 118 % |
 | | Reduce motion | off (follows the system) | No camera flights, walks, pulsing or looping animation |
@@ -529,7 +551,7 @@ Figure defaults: Noah `#4ECDC4`, Mila `#FF6B6B`, navy initials on both.
 
 **Icons:** 24 dp line icons with 2 dp stroke; use the matching Material Symbols Rounded in the app.
 
-**Motion:** the camera follows a critically damped spring; windows grow out of their object (FLIP transform); figures walk at a speed that keeps every walk under 600 ms. All of it stops with reduced motion.
+**Motion:** the camera follows a critically damped spring; close-ups fly for 540 ms and slow down towards the end; sheets grow out of their object (FLIP transform); figures walk at a speed that keeps every walk under 600 ms. All of it stops with reduced motion.
 
 **Haptics:** on confirmed actions, with a vocabulary: tick, confirm, hug (long), lean, poke (double), ping (heartbeat), seal, water. Nothing vibrates before the first tap on the page.
 
@@ -542,14 +564,15 @@ One screen (the room) with layers on top. No navigation stack is needed.
 ```
 Room
 ├── Bottom bar (on demand)
-├── App sheet ── grows out of its object, full height on demand
+├── Close-up (letter, fridge, calendar) ── one thing picked up at most
+├── App sheet (all other objects) ── grows out of its object, full height on demand
 │     └── full-screen viewer (moments, window)
 ├── Decorate tray ── inspector for the selected piece
 ├── Tour card
 └── Previews: lock screen, widgets
 ```
 
-**Back order** (Escape in the prototype, system back in the app): end the tour, skip a running sequence, close an overlay, a game returns to its menu (there is also a back arrow), close the sheet (the zoom plays in reverse) or the bar, leave decorate mode, then leave the app. With predictive back in Android the reverse zoom can follow the system gesture.
+**Back order** (Escape in the prototype, system back in the app): end the tour, skip a running sequence, close an overlay, a game returns to its menu (there is also a back arrow), put back the thing in your hand, leave the close-up or close the sheet (both play in reverse), close the bar, leave decorate mode, then leave the app. With predictive back in Android the reverse zoom can follow the system gesture.
 
 ## Building it in Android
 
@@ -560,6 +583,7 @@ This section is a proposal, not something the app already does. Start with the [
 | Prototype | Compose |
 | --- | --- |
 | Room screen | `RoomScreen(state, onEvent)` with a `RoomViewModel` |
+| Close-up of an object | A camera pose per object; the content is a composable placed on the projected corners with a `graphicsLayer` matrix. Without 3D: a drawn full-screen object with a shared element transition |
 | App sheet growing out of an object | Shared element transition from the object's bounds; `ModalBottomSheet` as a fallback |
 | Bottom bar | `NavigationBar` inside `AnimatedVisibility` |
 | Settings | Extend the existing `SettingsScreen` |
@@ -601,14 +625,14 @@ Without a push backend the app can only notify while its process is alive, so pi
 | --- | --- | --- |
 | Home screen | The room | It shows the partner at a glance |
 | Navigation | Tap objects; bar only when needed | More room, still one tap to switch |
-| Opening | Walk, object action, window grows out; always skippable | The room is a place, not a picture behind a menu |
+| Opening | The camera goes to the object (pilots) or the window grows out of it; always skippable | The room is a place, not a picture behind a menu |
 | After closing | Ongoing states stay, one-off actions walk back | The figure never contradicts the status |
 | Highlight | Glow by default, an outline added in daylight | Fits the warm room and keeps contrast |
 | Status | Set by hand, can expire, invisible mode | Presence must never become surveillance |
 | Status visibility | Pose, place, prop, name tag and text | Never colour alone |
 | Decorating | Tray below the room; tap to choose, drag to move | Changes stay visible |
 | Colours | Moods are starting points; every piece can be overridden; the accent is contrast-clamped | Personal rooms without unreadable buttons |
-| Sheets | Bottom sheets, not new screens | The room stays the context |
+| Room objects | Close-ups instead of bottom sheets, object by object | A sheet over the room made every object feel like the same menu. In a close-up the letter is paper and the fridge is a door, and the way back is the way you came. Settings and status stay sheets for now |
 | Delete | Undo instead of a confirm dialog | Same as the app |
 | Plant | Cannot die | No guilt mechanics |
 | Money, streaks | No paywall, no ad unlocks, no streak pressure | Common complaints about similar apps |
@@ -639,9 +663,10 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 
 | Idea | Where |
 | --- | --- |
-| Letter pilot: tremble, seal, unfold, ink, fold and seal | [Opening things](#opening-things-walk-zoom-grow) |
-| Walking figures with paths around furniture, arrival poses, partner reactions, tap the floor to walk | [Opening things](#opening-things-walk-zoom-grow) |
-| An opening effect for every object, skippable; *Animationen: Voll / Kurz / Aus* | [Opening things](#opening-things-walk-zoom-grow) |
+| **Close-ups:** letter, fridge and calendar are used on the object itself, camera returns to your angle | [Opening things](#opening-things-close-ups-and-sheets) |
+| Letter pilot: tremble, seal, unfold, ink, fold and seal | [Opening things](#opening-things-close-ups-and-sheets) |
+| Walking figures with paths around furniture, arrival poses, partner reactions, tap the floor to walk | [Opening things](#opening-things-close-ups-and-sheets) |
+| An opening effect for every object, skippable; *Animationen: Voll / Kurz / Aus* | [Opening things](#opening-things-close-ups-and-sheets) |
 | Pinch, two-finger pan, double tap to reset, sheet drag and sideways swipe, 48 px targets | [The room](#the-room), [Bottom bar](#bottom-bar) |
 | Furniture collision, snapping and undo | [Decorating](#decorating-the-room) |
 | Long press quick actions, one-time gesture hints | [The room](#the-room) |
@@ -663,6 +688,7 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 
 | Idea | What it adds | Effort |
 | --- | --- | --- |
+| Close-ups for the remaining objects | Bookshelf, pinboard, table, map, frames, plant, lamp … used on the object, no sheets left in the room | L |
 | Place from the photo | Suggests where a moment was, after asking | M |
 | While you were away | The hug or poke you missed is played again when you come back | M |
 | Both tap | Both touch the same object at the same time, something special happens | M |
@@ -740,7 +766,8 @@ Presence features can slide from care into control. The rules of this design:
 - Every gesture has a non-gesture alternative: zoom buttons, the object buttons, and the long press actions also exist in the sheets.
 - Status is shown with text and pose, not only colour; highlight is light *and* movement.
 - Reduced motion (and *Animationen: Aus*) removes flights, walks and pulsing; the tour no longer advances on its own.
-- **Focus stays where you are:** Tab moves only inside the open sheet and bar, the full-screen viewer or the tour, and returns to where it was when a layer closes. Opening a sheet moves the focus to its title. Focus rings appear for the keyboard, not after a tap.
+- **Close-ups are real controls:** buttons, checkboxes and fields lie on the 3D surface as HTML. Swipes, pinch and dragging a calendar page each have a button.
+- **Focus stays where you are:** Tab moves only inside the open close-up or sheet and the bar, the full-screen viewer or the tour, and returns to where it was when a layer closes. Opening one moves the focus to its title. Focus rings appear for the keyboard, not after a tap.
 - The map works with the arrow keys, plus and minus; every pin is a button with title, place and date.
 - Large text setting; the custom accent always keeps 4.5:1.
 
@@ -755,6 +782,7 @@ Not done yet: a test with a real screen reader (TalkBack, VoiceOver). In the app
 - The map is a simplified outline without streets or search; *Meinen Standort nehmen* is simulated.
 - Mila's packing list is fixed; dates of the sample moments are counted back from today.
 - Tested with Playwright in Chromium (software rendering, phone viewports, touch emulation), not yet on a range of real phones.
+- Close-ups exist for three objects so far. Their speed was measured with software rendering on a computer, not on a phone.
 - The bundled three.js build logs a deprecation warning.
 - Data such as distance and time zones is fixed to Erfurt and New York.
 
@@ -772,7 +800,8 @@ The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Ke
 - **Storage:** `cb3d.v3` in `localStorage`, migrated once from `cb3d.v2` (old wall, floor, sofa, rug and figure looks map onto the new item model; *Beschriftungen* becomes *Symbole im Zimmer*). *Reset demo* in the settings clears it.
 - **Older saved data:** moments saved before the map get a date and stay without a place; sample moments get their sample place.
 - **Map data:** `GEO` holds Natural Earth 1:50m land and borders as delta-coded text (0.1°, about 10 KB, public domain), drawn in Web Mercator on a canvas. `drawMap` serves the sheet and the wall map.
-- **Rendering:** frames are drawn at full rate only while something moves, at about 15 fps when idle and not at all in a hidden tab. *Grafik: Automatisch* measures frame times and lowers the pixel ratio and shadows on slow devices.
+- **Close-ups:** `STATIONS[id]` describes an object (its surface in the room, its width and place on the screen, what it does on entering and leaving, its HTML). The code around it knows no single object: it derives the camera pose from the surface, puts the HTML on the four projected corners with `matrix3d`, fades whatever a ray hits in front of it and flies back to the room camera. A new object only needs a new entry and its checks.
+- **Rendering:** nothing is drawn while a close-up stands still. In the room, frames are drawn at full rate only while something moves, at about 15 fps when idle and not at all in a hidden tab. *Grafik: Automatisch* measures frame times and lowers the pixel ratio and shadows on slow devices.
 - **Deep links** (combine with `&`):
 
 | Link | Opens |
@@ -785,17 +814,19 @@ The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Ke
 | `#besuchstag` | Preview of the visit day |
 | `#fenster`, `#sperrbildschirm`, `#widgets` | Window view, lock screen, widgets |
 
-- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `state()`.
+- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `state()`, `station()` (state of the open close-up, for the checks).
 - **Checks and screenshots** (Playwright; a global install is used if the repository has none):
 
 ```
 node docs/mockup3d/tools/shots.mjs --check      # every app, state, form and setting, the tour, deep links,
                                                 # touch, map, visit day, focus trap, overlapping names,
-                                                # migration, phone viewport, no WebGL; fails on
+                                                # migration, phone viewport, no WebGL, close-ups
+                                                # (fit, traces, contrast, targets, speed); fails on
                                                 # console errors or any non-file request
 node docs/mockup3d/tools/shots.mjs --check map  # only the checks with "map" in their name
 node docs/mockup3d/tools/shots.mjs              # retakes all screenshots (540 px wide)
 node docs/mockup3d/tools/shots.mjs room letter  # retakes only these
+node docs/mockup3d/tools/shots.mjs --strip      # films the close-ups with a hand-stepped clock
 ```
 
 Run `--check` before every push to `main` that touches `docs/mockup3d/` (it redeploys the live demo), and retake the screenshots of screens that changed visibly.
