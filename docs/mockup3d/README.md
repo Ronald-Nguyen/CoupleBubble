@@ -104,6 +104,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
 | Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
 | Souvenir shelf | `Konzept` | The day count stays `App`. Past visits (`visits`) become snow globes, milestones a heart, blocks and cakes; both come from dates, nothing is collected or lost |
+| Puzzle from a moment | `Konzept` | Twelve pieces, each of you holds six; the partner’s moves are simulated |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -232,7 +233,7 @@ sequenceDiagram
 | **Key board** (status) | Two house-shaped tags and nine signs next to the door | Turn a sign to set your state, choose how long, go invisible, say good night | The tags hang still |
 | **Close to Mila** | Both figures at eye level, a small tray below | Hug, lean in, poke, leave a coffee, flower or cookie, write a letter | |
 | **Lamp** (ping) | The lamp shade itself in a darker room | Hold it to charge, it glows brighter; four greetings, each in its own light and named (warm red, moon blue, amber, sun yellow). **Klopfzeichen:** tap a rhythm of up to five seconds, it arrives as light and vibration | The room gets light again |
-| **Coffee table** (games) | The table top from above: slate, console, deck, drawing pad | Read the weekly duel, take the memory deck or the pad in your hand; the console leads to the shelf | Deck and pad go back to their place |
+| **Coffee table** (games) | The table top from above: slate, console, deck, drawing pad | Read the weekly duel, deal the memory cards onto the table top, lay a puzzle made from one of your moments (each of you holds half of the pieces) or take the pad in your hand; the console leads to the shelf | Deck and pad go back to their place |
 | **Bookshelf** (questions) | Five books at eye level | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer. **Unser Buch** keeps every answered question of the day and gets thicker; slip a note between two pages | The book goes back into its gap |
 | **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons; an agreed idea stays pinned | The cards return to their pins |
 | **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
