@@ -98,6 +98,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Close-ups of every object | `Konzept` | Only the way of opening. What the fridge, the calendar, the picture wall and „Wir“ do stays `App`; tearing off calendar pages, the wish list, the suitcase and the visit preview are `Konzept` and marked one by one on the calendar |
 | Fridge extras: several notes, dragging, letter magnets, looking inside | `Konzept` | The shared list itself stays `App`. In the app each note would be its own list document; the word is one field of the space |
 | Lamp extras: knocking, a light for each greeting | `Konzept` | A knock is a list of up to 24 times within five seconds, played as light and vibration |
+| Picture extras: a back with one line from each of you, slide night | `Konzept` | A moment gets `lines` per person (60 characters); the slide night only reads moments |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
