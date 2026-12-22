@@ -96,6 +96,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Decorating: inspector, forms, materials, saved rooms, custom accent | `Konzept` | |
 | Walking, opening effects, highlight styles, lights out | `Konzept` | |
 | Close-ups of every object | `Konzept` | Only the way of opening. What the fridge, the calendar, the picture wall and „Wir“ do stays `App`; tearing off calendar pages, the wish list, the suitcase and the visit preview are `Konzept` and marked one by one on the calendar |
+| Fridge extras: several notes, dragging, letter magnets, looking inside | `Konzept` | The shared list itself stays `App`. In the app each note would be its own list document; the word is one field of the space |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -219,7 +220,7 @@ sequenceDiagram
 | Object | The surface | What you do | Closing |
 | --- | --- | --- | --- |
 | **Letter** | The sealed envelope on the side table, seen from above | Break the seal: the flap opens, the paper unfolds in three folds, ink appears. Reply on the same paper; drafts are kept | The paper folds up, the flap closes. Sending folds, seals and leaves the letter on the table |
-| **Fridge** | The door with your notes under magnets | Tick on the note; take it in your hand to add and delete (with undo) | The notes slide back under their magnets |
+| **Fridge** | The door with your notes under magnets | Tick on the note; take it in your hand to add and delete (with undo). Up to four notes hang where you drag them (or press *Umhängen*), letter magnets spell one shared word, and behind the door is what you still need for the next cooking date | The notes slide back under their magnets |
 | **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; set the date, wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
 | **Key board** (status) | Two house-shaped tags and nine signs next to the door | Turn a sign to set your state, choose how long, go invisible, say good night | The tags hang still |
 | **Close to Mila** | Both figures at eye level, a small tray below | Hug, lean in, poke, leave a coffee, flower or cookie, write a letter | |
@@ -445,6 +446,7 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 - **Next visit:** a tear-off calendar with a big day counter and a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a preview of the visit day, a wish list.
 - **Us:** days together and a list of everything else, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
 - **Plant:** either partner waters it, six levels, it blooms at the top and **never dies**.
+- **Fridge:** *Kühlschrank öffnen* swings the door open. What you have stands on the shelf, what is missing is an outline; one button puts the missing things on your list.
 - **Open when …:** sealed parcels for certain moments ("… you miss me"). **Time capsules** open only on a chosen date; you can pack your own.
 
 | Visit | Us | Plant | Open when, capsules |
