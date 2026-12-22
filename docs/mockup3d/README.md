@@ -107,6 +107,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Puzzle from a moment | `Konzept` | Twelve pieces, each of you holds six; the partner’s moves are simulated |
 | Pinboard extras: thread on a match, time filter, your own card, ticket stubs | `Konzept` | Own cards (`own`), agreed dates (`plan`) and stubs (`stubs`) are kept; a stub opens the form for a new moment |
 | Day and night on the map, thread through your story | `Konzept` | The sun’s position is calculated from the clock (checked against solstices and equinox); nothing about the two of you is derived from it |
+| Suitcase extras: tags, boarding pass, side pocket, way home | `Konzept` | The side pocket opens only on the visit day; for two days after a visit the case stands packed again (`after`), and the visit joins the souvenirs |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
@@ -240,7 +241,7 @@ sequenceDiagram
 | **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons, choose how much time you have, pin your own card. On a match a red thread ties both pins; a finished date leaves a ticket stub that starts a new moment | The cards return to their pins |
 | **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
 | **Wall map** | It rolls down like a school map | Pan, zoom, play the story (a red thread runs from pin to pin), open a pin, set a place, read the legend. The shaded part is where it is night right now | It rolls up |
-| **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, add a wish to the luggage tag | The lid closes |
+| **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, tie wishes on as luggage tags, open the boarding pass at full size. The side pocket opens only on the visit day; afterwards the case stands packed for the way home | The lid closes |
 | **„Wir“ cabinet** | A brass plate with your days, a shelf of souvenirs and twelve drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; each drawer leads to a place, the previews or the settings | |
 | **Plant** | The real plant, one step taller per level | Water it; from level 6 it blooms and never dies | |
 | **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; pack a time capsule | |

@@ -509,6 +509,11 @@ textarea.field{height:170px;resize:none;line-height:1.45}
 .thr{position:relative;height:66px;margin:-34px -20px 0}.thr .pin2{left:46px;top:9px}.thr .pin2.pinB{left:286px}.thr svg{position:absolute;left:0;top:0;width:332px;height:84px;overflow:visible}.thr path{fill:none;stroke:#C2231B;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 2px 1px rgba(20,14,8,.35))}.thr .tie{stroke-dasharray:420;stroke-dashoffset:420;animation:draw .8s .1s ease-out forwards}.avT{position:absolute;left:0;right:0;top:4px;display:flex;justify-content:center;gap:4px}.mtch{gap:10px}.mtch .thr+div{margin-top:12px}
 .tmR{padding:10px 14px 8px}.tmR .lbl{margin:0 0 6px}.tmR .segm{margin:0}.stub{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;margin-top:10px;padding:8px 14px 8px 20px;text-align:left;background:#F6E2A8;color:#2A2320;position:relative;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6px 92%,0 84%,6px 76%,0 68%,6px 60%,0 52%,6px 44%,0 36%,6px 28%,0 20%,6px 12%)}.stub b{display:block;font-size:14.5px}.stub span span{font-size:13px}.stub em{font-style:normal;font-size:13px;font-weight:800;color:#8A2F0E;max-width:104px;text-align:right;line-height:1.25}
 .leg .kn,.leg .kt{flex:none;width:18px;height:18px;border-radius:4px;background:linear-gradient(115deg,#DCE9EC 48%,#8B96B4 52%);border:1px solid var(--pline)}.leg .kt{height:0;border:0;border-top:3px solid #C2231B;border-radius:0;background:none}
+.leg .kn,.leg .kt{margin:0 5px}
+/* Koffer: Anhänger, Bordkarte */
+.tags{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 12px}.tags .ltag{flex:0 0 auto;max-width:210px;min-height:52px;font-weight:700}.tags .ltag b{white-space:nowrap}.ltag.big_{min-height:56px;margin-bottom:8px;background:#F6E2A8;color:#2A2320;font-size:15px;font-weight:700;padding-right:4px}.ltag.big_ span{white-space:normal}.ltag.big_ .icb{color:#2A2320}
+.pass{--ink:#2A2320;--line:#8E7F6C;background:#FFFDF6;color:#2A2320;--pink:#2A2320;--pmut:#5F5348;border-radius:14px;overflow:hidden;padding:0 22px 8px;box-shadow:0 14px 34px rgba(20,14,8,.4)}#stUp .pass h2{background:#B8441C;color:#fff;margin:0 -22px;padding:16px 22px!important}.psR{display:flex;align-items:center;justify-content:space-between;font-size:54px;line-height:1;font-weight:800;letter-spacing:-.03em;padding:24px 0 4px}.psR svg{color:#B8441C}.psC{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.psG{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin:24px 0 20px}.psG small{display:block;font-size:13px;color:#5F5348}.psG b{font-size:18px}.psT{height:0;border-top:2.5px dashed #8E7F6C;margin:0 -22px;position:relative}.psT::before,.psT::after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#5B5049;left:-12px}.psT::after{left:auto;right:-12px}.psN{font-size:16px;font-weight:800;margin:20px 0 14px}.psB svg{width:100%;height:58px}
 </style>
 </head>
 <body>
@@ -592,7 +597,7 @@ var DEF={
  letters:[{d:ago(96),by:'mila',t:['Heute habe ich im Supermarkt dein Müsli gesehen und es gekauft. Ich mag es nicht einmal. Aber jetzt steht es hier.','Today I saw your muesli at the store and bought it. I do not even like it. But now it is here.']},{d:ago(61),by:'noah',t:['Auf dem Balkon ist es zu kalt zum Sitzen. Ich sitze trotzdem kurz, weil du dann gerade Mittagspause hast.','It is too cold to sit on the balcony. I still do for a bit, because that is when you have lunch.'],enc:{f:1}},{d:ago(27),by:'mila',t:['Ich zähle nicht mehr die Wochen, nur noch die Wochenenden. Das klingt nach viel weniger.','I stopped counting weeks, only weekends. It sounds like so much less.'],enc:{m:'m2'}}],pressed:1,
  book:[{d:ago(9),q:['Welches Geräusch erinnert dich an mich?','Which sound reminds you of me?'],noah:['Dein Schlüssel in der Tür.','Your key in the door.'],mila:['Dein Lachen durch zwei Wände.','Your laugh through two walls.']},{d:ago(6),q:['Was machen wir an unserem ersten freien Sonntag?','What do we do on our first free Sunday?'],noah:['Nichts. Und das bis mittags.','Nothing. And that until noon.'],mila:['Flohmarkt, dann Kuchen.','Flea market, then cake.']},{d:ago(2),q:['Was kannst du inzwischen besser als vor einem Jahr?','What are you better at than a year ago?'],noah:['Zuhören. Glaube ich.','Listening. I think.'],mila:['Warten. Leider.','Waiting. Sadly.']}],slips:[{at:1,by:'mila',t:['Hab ich dir heute schon gesagt, dass ich dich gern habe? Jetzt schon.','Have I told you today that I like you? I have now.']}],
  visits:[{d:ago(450),t:['Garmisch','Garmisch'],v:'berge'},{d:ago(240),t:['Lissabon','Lisbon'],v:'meer',m:'night'},{d:ago(157),t:['Warnemünde','Warnemünde'],v:'meer',m:'dusk'}],wake:{noah:[7,23],mila:[7,23]},
- wishPlaces:['tromso'],packWish:[],visitSeen:''
+ wishPlaces:['tromso'],packWish:[],visitSeen:'',after:''
 };
 function copy(o){return JSON.parse(JSON.stringify(o))}
 /* Altes Format (cb3d.v2): Wand, Boden, Sofa und Teppich waren feste Schlüssel, Teppich und Vorhang folgten dem Sofa. */
@@ -617,7 +622,7 @@ function load(){var d=copy(DEF),s=null;try{s=JSON.parse(localStorage.getItem(KEY
   var seed=DEF.moments.filter(function(x){return x.id===m.id})[0],at=parseInt(m.id.slice(1),36);if(!/^\d{4}-\d\d-\d\d$/.test(m.d))m.d=seed?seed.d:at>15e11&&at<=Date.now()?iso(new Date(at)):ago(0);if(m.place===undefined)m.place=seed?copy(seed.place):null;if(m.place&&!(isFinite(m.place.lat)&&isFinite(m.place.lng)&&m.place.name))m.place=null});
  d.wishPlaces=d.wishPlaces.filter(function(x){return typeof x==='string'});d.packWish=d.packWish.filter(function(x){return typeof x==='string'}).slice(0,5);
  /* Ein vergangener Besuch rollt weiter, sonst stünde der Countdown für immer auf null */
- if(daysTo(d.meet)<0)d.meet=ago(-6);
+ if(daysTo(d.meet)<0){if(daysTo(d.meet)>=-2&&d.visitSeen===d.meet){d.after=d.meet;if(!d.visits.some(function(v){return v.d===d.meet}))d.visits.push({d:d.meet,t:['Erfurt','Erfurt'],v:'erfurt'})}d.meet=ago(-6)}
  d.list=d.list.filter(function(i){return i&&i.t});d.lists=d.lists.filter(function(l){return l&&l.id&&l.t&&Array.isArray(l.items)}).slice(0,3);d.lists.forEach(function(l){l.items=l.items.filter(function(i){return i&&i.t})});d.noteAt=s.noteAt||{};d.word=d.word.slice(0,8);d.presets=(d.presets||[]).filter(function(p){return p&&p.name&&p.items});d.presets.forEach(function(p){p.items=Object.assign(copy(ITEMDEF),p.items)});
  d.room.pos=s.room&&s.room.pos||{};d.room.rot=s.room&&s.room.rot||{};if(s.set&&s.set.hints)d.set.hints=s.set.hints}catch(e){return copy(DEF)}return d}
 var data=load(),S=data.set;
@@ -640,6 +645,8 @@ function daysTo(isoDate){return dayDiff(today(),new Date(isoDate+'T00:00:00'))}
 function daysToMeet(){return Math.max(0,daysTo(data.meet)||0)}
 function daysTogether(){return dayDiff(new Date('2025-08-24T00:00:00'),today())+1}
 /* Besuchstag: am Tag des Wiedersehens oder in der Vorschau */
+/* Bis zwei Tage nach dem Besuch steht der Koffer wieder gepackt da, für den Heimweg */
+function homeward(){return !!data.after&&daysTo(data.after)>=-2&&daysTo(data.after)<0&&!visiting()}
 function visiting(){return !!(ui&&ui.visit)||daysTo(data.meet)<=0}
 function dayWord(n){return n===1?L('Tag','day'):L('Tage','days')}
 function fmtNum(n){return new Intl.NumberFormat(L('de-DE','en-GB')).format(n)}
@@ -1053,7 +1060,7 @@ function drawWallMap(R){R=R||(IT.karte&&IT.karte.R);if(!R||!R.c)return;drawMap(R
 var PACK=[[['Der dicke Wintermantel','The thick winter coat'],'home'],[['Die Kamera, für neue Momente','The camera, for new moments'],'camera'],[['Ahornsirup, extra für dich','Maple syrup, just for you'],'drop'],[['Zwei Paar warme Socken','Two pairs of warm socks'],'leaf'],[['Das Buch, das du lesen sollst','The book you have to read'],'book'],[['Eine Dose mit Keksen','A tin of cookies'],'gift'],[['Die Bordkarte','The boarding pass'],'plane']];
 function packed(){return Math.max(0,Math.min(PACK.length,PACK.length+1-daysToMeet()))}
 var CASE=itemOf('koffer','suitcase');delete CASE.g.userData.item;
-BUILD.koffer=function(g){var R={items:[]},c=tm('#2F6F8F',{r:.55},.35),tr=mat('#C9A24B',{m:.6,r:.35}),n=packed(),shut=visiting();R.key=n+'|'+shut;IT.koffer.g.visible=n>0||shut;g.position.set(-1.52,0,-1.98);
+BUILD.koffer=function(g){var R={items:[]},c=tm('#2F6F8F',{r:.55},.35),tr=mat('#C9A24B',{m:.6,r:.35}),n=packed(),shut=visiting()||homeward();R.key=n+'|'+shut;IT.koffer.g.visible=n>0||shut;g.position.set(-1.52,0,-1.98);
  if(shut){box(g,.5,.66,.26,c,0,.4,0);[-.13,.13].forEach(function(x){box(g,.03,.67,.27,tr,x,.4,0)});box(g,.2,.03,.03,dark,0,.84,0);[-.09,.09].forEach(function(x){box(g,.025,.12,.025,dark,x,.78,0)});[-.19,.19].forEach(function(x){sph(g,.045,dark,x,.045,0,8)});box(g,.1,.14,.012,mat('#FFF7E8'),.14,.62,.14).rotation.z=.2;return R}
  box(g,.62,.03,.42,c,0,.02,0);box(g,.62,.2,.03,c,0,.11,.2);box(g,.62,.2,.03,c,0,.11,-.2);box(g,.03,.2,.42,c,.3,.11,0);box(g,.03,.2,.42,c,-.3,.11,0);box(g,.55,.02,.35,mat('#F3E4C6'),0,.045,0);
  var lid=new THREE.Group();lid.position.set(0,.2,-.21);lid.rotation.x=-.28;g.add(lid);R.lid=lid;box(lid,.62,.42,.05,c,0,.21,0);box(lid,.54,.34,.012,mat('#F3E4C6'),0,.21,.028);[-.18,.18].forEach(function(x){box(lid,.03,.43,.055,tr,x,.21,0)});
@@ -1065,7 +1072,7 @@ BUILD.koffer=function(g){var R={items:[]},c=tm('#2F6F8F',{r:.55},.35),tr=mat('#C
   function(p){cyl(p,.08,.08,.07,mat('#B8441C',{r:.4}),.08,.18,.02,20);cyl(p,.083,.083,.015,mat('#FFF7E8'),.08,.22,.02,20)},
   function(p){var b=box(p,.2,.09,.008,mat('#FFFFFF'),.02,.36,-.17);b.rotation.x=-.28;box(p,.05,.09,.01,mat('#B8441C'),.1,.36,-.168).rotation.x=-.28}
  ].slice(0,n).forEach(function(f){var p=new THREE.Group();g.add(p);f(p);R.items.push(p)});proxy(g,.8,.7,.6,.35);return R};
-function syncCase(){var x=IT.koffer;if(x.R.key!==packed()+'|'+visiting())rebuild('koffer')}
+function syncCase(){var x=IT.koffer;if(x.R.key!==packed()+'|'+(visiting()||homeward()))rebuild('koffer')}
 // Bilderrahmen zeigen die neuesten (oder die ausgewählten) Momente
 var PHO=itemOf('rahmen','photos');
 BUILD.rahmen=function(g,it){var f=it.form,R={frames:[]},fm=f==='holz'?fin(it.color,'holz',.3):f==='messing'?fin(it.color,'metall',.2):tm(it.color,{r:.5},.3);
@@ -1669,7 +1676,7 @@ $('#stApps').onclick=function(){ui.peek=!ui.peek;haptic();layout();renderDock();
 /* Gesten: Tipp überspringt den Flug, zusammenziehen oder am Rand nach unten wischen geht zurück, zur Seite wischen wechselt */
 (function(){var e=$('#station'),P={},a=null,pin=0;function dist(){var k=Object.keys(P);return k.length>1?Math.hypot(P[k[0]][0]-P[k[1]][0],P[k[0]][1]-P[k[1]][1]):0}
  e.addEventListener('pointerdown',function(v){if(v.target.closest('.map,.cv')){a=null;return}P[v.pointerId]=[v.clientX,v.clientY];ST.fingers=Object.keys(P).length;if(ST.fly&&ST.fly.to){ST.fly.t0=-1e9;finishTweens();wake();a=null;if(!ST.shown)return}
-  pin=dist();var p=boxIn(e),k=phone.getBoundingClientRect().width/412,x=(v.clientX-phone.getBoundingClientRect().left)/k,y=(v.clientY-phone.getBoundingClientRect().top)/k;a=pin||v.target.closest('input,textarea,.leaf,.map,.stack,.nt,.cv,.pane,.lampB,.souvs,.fogC,#stBar')?null:{x:v.clientX,y:v.clientY,k:k,edge:y<150||x<20||x>392||y>830}},true);
+  pin=dist();var p=boxIn(e),k=phone.getBoundingClientRect().width/412,x=(v.clientX-phone.getBoundingClientRect().left)/k,y=(v.clientY-phone.getBoundingClientRect().top)/k;a=pin||v.target.closest('input,textarea,.leaf,.map,.stack,.nt,.cv,.pane,.lampB,.souvs,.tags,.fogC,#stBar')?null:{x:v.clientX,y:v.clientY,k:k,edge:y<150||x<20||x>392||y>830}},true);
  e.addEventListener('pointermove',function(v){if(!P[v.pointerId])return;P[v.pointerId]=[v.clientX,v.clientY];if(pin&&dist()&&dist()<pin*.72){pin=0;haptic();if(ST.up)stepBack();else close()}},true);
  function end(v){delete P[v.pointerId];ST.fingers=Object.keys(P).length;if(Object.keys(P).length<2)pin=0;var s=a;a=null;if(!s||v.type!=='pointerup'||ST.up||!ST.id)return;var dx=(v.clientX-s.x)/s.k,dy=(v.clientY-s.y)/s.k;
   if(s.edge&&dy>90&&dy>Math.abs(dx)*1.5){ST.swiped=Date.now();haptic();close();return}
@@ -2445,25 +2452,37 @@ function slides(u,s){var o=byDate(data.moments),i=Math.min(s.dia||0,o.length-1),
 /* ---------- Milas Koffer und der Besuchstag ---------- */
 def('suitcase',function(){return L(N('mila')+'s Koffer',N('mila')+'’s suitcase')});
 STATIONS.suitcase={item:'koffer',place:['Koffer','Suitcase'],at:[206,400],
- get px(){return visiting()?380:396},
+ get px(){return visiting()||homeward()?380:396},
  prep:function(){IT.koffer.g.visible=true},
- surface:function(){return visiting()?{c:new THREE.Vector3(-1.52,.4,-1.848),yaw:0,pitch:0,w:.5,h:.66}:{c:new THREE.Vector3(-1.52,.2,-2.17),yaw:0,pitch:1.25,w:.62,h:.86}},
+ surface:function(){return visiting()||homeward()?{c:new THREE.Vector3(-1.52,.4,-1.848),yaw:0,pitch:0,w:.5,h:.66}:{c:new THREE.Vector3(-1.52,.2,-2.17),yaw:0,pitch:1.25,w:.62,h:.86}},
  bg:function(){return shade(I('boden').color,-.08)},
  /* Der Deckel klappt ganz auf und trägt die Packliste; Eingepacktes hebt sich, wenn du es antippst */
  enter:function(){var R=IT.koffer.R;snd('pop');if(R.lid){rest(R.lid);glide(R.lid,{r:[-1.22,0,0]},400)}R.items.forEach(function(p,i){rest(p);if(!isCalm())tw(360,function(q){if(!p.userData.up)p.position.y=Math.sin(q*Math.PI)*.12},null,i*50)})},
- leave:function(){var R=IT.koffer.R;if(R.lid)glide(R.lid,{r:rest(R.lid).r},340);R.items.forEach(function(p){p.userData.up=false;var q=rest(p);glide(p,{p:q.p,r:q.r,s:q.s},280)});setTimeout(function(){if(ST.id!=='suitcase')IT.koffer.g.visible=packed()>0||visiting()},isCalm()?0:460)},
+ leave:function(){var R=IT.koffer.R;if(R.lid)glide(R.lid,{r:rest(R.lid).r},340);R.items.forEach(function(p){p.userData.up=false;var q=rest(p);glide(p,{p:q.p,r:q.r,s:q.s},280)});setTimeout(function(){if(ST.id!=='suitcase')IT.koffer.g.visible=packed()>0||visiting()||homeward()},isCalm()?0:460)},
  build:function(b,s){var n=packed(),d=daysToMeet(),R=IT.koffer.R;
-  if(visiting()){titleOn(b,'suitcase',30,96,352);pap(b,66,300,280,'card').innerHTML='<i class="pin2"></i><div class="big">'+L('Der Koffer steht neben der Tür.','The suitcase is by the door.')+'</div><div>'+L('Alles ausgepackt wird später. Erst mal umarmen.','Unpacking can wait. Hug first.')+'</div>'}
+  if(homeward()){titleOn(b,'suitcase',30,96,352);pap(b,66,300,280,'card').innerHTML='<i class="pin2"></i><div class="big">'+L('Gepackt für den Heimweg.','Packed for the way home.')+'</div><div>'+L('Im Koffer ist jetzt etwas mehr Platz. '+N('mila')+'s Pullover bleibt hier.','There is a little more room in it now. '+N('mila')+'’s sweater stays here.')+'</div>'}
+  else if(visiting()){titleOn(b,'suitcase',30,96,352);pap(b,66,300,280,'card').innerHTML='<i class="pin2"></i><div class="big">'+L('Der Koffer steht neben der Tür.','The suitcase is by the door.')+'</div><div>'+L('Alles ausgepackt wird später. Erst mal umarmen.','Unpacking can wait. Hug first.')+'</div>'}
   else{var p=pap(b,38,140,336,'plist');h('<h2 id="stTitle" tabindex="-1">'+PROG.suitcase.title()+'</h2>'+badge('suitcase'),'lph',p);
    h(n?L('Noch '+d+' Mal schlafen. '+n+' von '+PACK.length+' eingepackt.','See you in '+d+' '+dayWord(d)+'. '+n+' of '+PACK.length+' packed.'):L('In der letzten Woche vor eurem Wiedersehen packt '+N('mila')+' hier jeden Tag etwas ein.','In the last week before you meet, '+N('mila')+' packs something here every day.'),'mut',p);
    var g=h('','pl2',p);PACK.slice(0,n).forEach(function(x,i){h(ic(x[1],16)+'<span>'+T(x[0])+(i===n-1?' <b>'+L('heute','today')+'</b>':'')+'</span>',s.it===i?'on':'',g)});
    R.items.forEach(function(o,i){var bb=new THREE.Box3(),was=o.position.clone(),r=o.rotation.clone();o.position.set(0,0,0);o.rotation.set(0,0,0);o.updateMatrixWorld(true);bb.setFromObject(o);var q=spotOf(bb.getCenter(new THREE.Vector3()));o.position.copy(was);o.rotation.copy(r);
     var e=el('button','thing','',b,function(){var up=s.it!==i;haptic();snd('paper');s.it=up?i:null;R.items.forEach(function(x,j){var on=up&&j===i;if(!on&&!x.userData.up)return;x.userData.up=on;glide(x,on?{p:new THREE.Vector3(0,.16,.04),r:[0,.12,0],s:new THREE.Vector3(1.12,1.12,1.12)}:{p:new THREE.Vector3(),r:[0,0,0],s:new THREE.Vector3(1,1,1)},300,on?back:null)});render()});e.setAttribute('aria-pressed',s.it===i);e.setAttribute('aria-label',T(PACK[i][0]));put(e,q[0]-38,q[1]-34,76,68);if(i===6)put(e,q[0]-60,q[1]-26,120,52)})}
-  var t=el('button','ltag','<i></i><span><b>'+L('Bitte mitbringen','Please bring')+'</b>'+(data.packWish.length?data.packWish.map(esc).join(', '):L('Noch kein Wunsch','No wish yet'))+'</span>'+ic('chev',20),b,function(){pickUp('wunsch',data.packWish.length<5?'input':null)});t.dataset.up='wunsch';put(t,26,684,360,64);
-  if(!visiting())put(btn(b,ic('door',20)+L('Besuchstag ansehen','Preview the visit day'),'slip',function(){playVisit(true)}),26,762,360)},
- up:function(u){var p=upPaper(u);upTitle(p,L('Bitte mitbringen','Please bring'));if(!data.packWish.length)h(L('Noch kein Wunsch. Bis zu fünf passen in den Koffer.','No wish yet. Up to five fit in the suitcase.'),'mut',p);
-  data.packWish.forEach(function(t,i){var r=row(p,'star',esc(t),'',null,'<span></span>');el('button','icb',ic('trash',18),r,function(){data.packWish.splice(i,1);save();haptic();render()}).setAttribute('aria-label',L('Löschen: ','Delete: ')+t)});
-  if(data.packWish.length<5){var inp=el('input','field',undefined,p);inp.maxLength=60;inp.placeholder=L('Wunsch eintippen, mit Enter senden','Type a wish, press Enter');inp.setAttribute('aria-label',L('Wunsch für den Koffer','Wish for the suitcase'));inp.onkeydown=function(e){if(e.key==='Enter'&&inp.value.trim()){data.packWish.push(inp.value.trim());save();haptic('ok');render();var i2=$('#stUp input');if(i2)i2.focus()}}}}};
+  /* Wünsche hängen als Kofferanhänger am Griff; der letzte ist noch leer */
+  var W=data.packWish,tg=h('','tags',b);put(tg,14,676,384);W.forEach(function(w){h('<i></i><span>'+esc(w)+'</span>','ltag',tg)});
+  var t=el('button','ltag','<i></i><span><b>'+(W.length?L('Anhänger','Tags')+' · '+W.length:L('Bitte mitbringen','Please bring'))+'</b>'+(W.length?'':L('Wunsch an den Koffer binden','Tie a wish to the suitcase'))+'</span>'+ic(W.length?'brush':'plus',20),tg,function(){pickUp('wunsch',W.length<5?'input':null)});t.dataset.up='wunsch';if(!W.length){t.style.flex='1';t.style.maxWidth='none'}else tg.insertBefore(t,tg.firstChild);
+  var r=h('','btns',b);put(r,26,736,360);r.style.margin=0;btn(r,ic('plane',20)+L('Bordkarte','Boarding pass'),'slip',function(){pickUp('pass')}).dataset.up='pass';
+  var pk=btn(r,ic(visiting()?'mail':'lock',20)+L('Seitenfach','Side pocket'),'slip',function(){if(visiting()){pickUp('fach');return}haptic();snd('click');if(!isCalm())pk.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:180});toast(L('Das Seitenfach geht erst am Besuchstag auf.','The side pocket only opens on the day of the visit.'),null,null,'lock')});pk.dataset.up='fach';
+  if(!visiting()&&!homeward())put(btn(b,ic('door',20)+L('Besuchstag ansehen','Preview the visit day'),'slip',function(){playVisit(true)}),26,794,360)},
+ up:function(u,key,s){if(key==='pass'){boardingPass(u);return}var p=upPaper(u);
+  if(key==='fach'){upTitle(p,L('Aus dem Seitenfach','From the side pocket')).classList.add('hand');h(L('„Falls ich an der Tür kein Wort herausbekomme: Ich habe jeden einzelnen Tag gezählt. Der hier zählt doppelt.“','“In case I cannot get a word out at the door: I counted every single day. This one counts double.”'),'letter oldL',p);h('<span class="hand">'+N('mila')+'</span>','',p);btn(h('','btns',p),L('Zurückstecken','Put it back'),'ghost',function(){putBack()});return}
+  upTitle(p,L('Bitte mitbringen','Please bring'));if(!data.packWish.length)h(L('Noch kein Anhänger. Bis zu fünf passen an den Griff.','No tag yet. Up to five fit on the handle.'),'mut',p);
+  data.packWish.forEach(function(t,i){var r=h('<i></i><span class="grow">'+esc(t)+'</span>','ltag big_',p);el('button','icb',ic('trash',18),r,function(){data.packWish.splice(i,1);save();haptic();render()}).setAttribute('aria-label',L('Löschen: ','Delete: ')+t)});
+  if(data.packWish.length<5){var inp=el('input','field',undefined,p),tie=function(){if(!inp.value.trim())return;data.packWish.push(inp.value.trim());save();haptic('ok');snd('paper');render();var i2=$('#stUp input');if(i2)i2.focus()};inp.maxLength=60;inp.placeholder=L('Was soll mit?','What should come along?');inp.setAttribute('aria-label',L('Wunsch für den Koffer','Wish for the suitcase'));inp.onkeydown=function(e){if(e.key==='Enter')tie()};btn(h('','btns',p),L('Anbinden','Tie it on'),'',tie)}}};
+/* Die Bordkarte in voller Größe */
+function boardingPass(u){var p=h('','pass',u),d=new Date(data.meet+'T12:00:00'),o=new Date(d);o.setDate(o.getDate()-1);function f(x){return new Intl.DateTimeFormat(L('de-DE','en-GB'),{weekday:'short',day:'2-digit',month:'short'}).format(x)}function c(a,b){return '<div><small>'+a+'</small><b>'+b+'</b></div>'}
+ upTitle(p,L('Bordkarte','Boarding pass'));h('<b>NYC</b>'+ic('plane',34)+'<b>ERF</b>','psR',p);h('<span>New York</span><span>Erfurt</span>','psC',p);
+ h(c(L('Name','Name'),N('mila'))+c(L('Sitz','Seat'),L('Am Fenster','Window'))+c(L('Abflug','Departs'),f(o))+c(L('Ankunft','Arrives'),f(d))+c(L('Gate','Gate'),L('Unsere Tür','Our door'))+c(L('Gepäck','Baggage'),packed()+' '+L('von','of')+' '+PACK.length),'psG',p);
+ h('','psT',p);h(daysToMeet()?L('Noch '+daysToMeet()+' '+dayWord(daysToMeet())+' bis zum Einsteigen.',daysToMeet()+' '+dayWord(daysToMeet())+' to boarding.'):L('Gelandet.','Landed.'),'psN',p);var bc='';for(var i=0,x=0;x<300;i++){var w=1+(i*7+i*i*3)%4;bc+='<rect x="'+x+'" width="'+w+'" height="54"/>';x+=w+2+(i*5)%4}h('<svg viewBox="0 0 304 54" aria-hidden="true" fill="#2A2320">'+bc+'</svg>','psB',p);btn(h('','btns',p),L('Einstecken','Put away'),'ghost',function(){putBack()})}
 /* Es klingelt, die Tür geht auf, beide treffen sich in der Mitte. preview: nur ansehen, danach ist alles wie vorher */
 var VKEEP=null,VT=[];
 function vLater(fn,ms){VT.push(setTimeout(fn,ms))}
