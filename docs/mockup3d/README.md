@@ -210,9 +210,9 @@ News lives on the object, not in a number badge: an unread letter trembles, a ne
 
 **On a wide screen** (1024 px and more) a short text, six ways into the close-ups and the tour stand beside the phone.
 
-| Photo mode | On a wide screen |
-| --- | --- |
-| <img src="screenshots/photo-mode.png" width="190" alt="The room in a postcard frame with a greeting, light buttons below"> | <img src="screenshots/desktop.png" width="520" alt="Title, three sentences and six links beside the phone"> |
+| A heart left on the fridge | Photo mode | On a wide screen |
+| --- | --- | --- |
+| <img src="screenshots/trace.png" width="190" alt="Fridge up close, a small note with a heart hangs beside the drawing"> | <img src="screenshots/photo-mode.png" width="190" alt="The room in a postcard frame with a greeting, light buttons below"> | <img src="screenshots/desktop.png" width="520" alt="Title, three sentences and six links beside the phone"> |
 
 **Light** follows the **partner's** state: day (warm), dusk (coral, online or needs closeness) and night (asleep or away). The window shows one view; with *Zwei Himmel* it is split into Erfurt and New York by their real clocks.
 
