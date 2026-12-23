@@ -111,6 +111,10 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Parcels: wrapping table, shaking | `Konzept` | Paper, ribbon and content are yours to choose (`packed`); a photo stays on your wall, a pressed flower is used up. The hint word is written by the sender or follows from the content |
 | Close to Mila: hold a hug, hold hands | `Konzept` | The gesture lasts while the finger (or the space bar) stays down, a short tap plays it once; nobody sees how long. Gifts stand on a small tray on the coffee table |
 | Lock screen and widget previews | `Konzept` | The app has its own widgets (time together, milestone, reunion) |
+| Traces of your partner | `Konzept` | Only things done on purpose (`traces`), without a time; gone once you have been there, and the partner is not told |
+| Photo mode, postcard | `Konzept` | The PNG is made on the device |
+| The room in words | `Konzept` | One sentence for screen readers, spoken only when something changes |
+| Page beside the phone on wide screens | prototype only | Portfolio feature |
 | Guided tour, deep links, „Über diesen Prototyp“ | prototype only | Portfolio features, not meant for the app |
 
 **Nothing is `Geplant` yet.** The first candidate is manual presence with a simple room, once the open decisions below are answered.
@@ -124,16 +128,17 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 
 ## Guided tour and first start
 
-First-time visitors get a **guided tour** (*Rundgang*, about 30 seconds). A small card at the top explains each step while the room acts it out:
+First-time visitors get a **guided tour** (*Rundgang*, about 30 seconds). A small card explains each step (at the top, below during a close-up) while the room acts it out:
 
 1. *Euer Zimmer:* the camera shows the room. You are in Erfurt, Mila is in New York.
 2. *Status statt Standort:* Mila sets her state by hand and her figure walks to the kitchen.
 3. *Nähe ohne Worte:* a hug.
-4. *Briefe liegen wirklich da:* the letter trembles, the seal breaks, the paper unfolds.
-5. *Gemeinsam einrichten:* the room changes to the *Waldhaus* mood.
-6. *Jetzt du:* everything marked „Konzept“ is exploration, not a promise for the app.
+4. *Jedes Ding ist ein Fenster:* the camera flies to the letter, the seal breaks, the paper unfolds.
+5. *Zettel am Kühlschrank:* the camera glides on to the fridge door.
+6. *Gemeinsam einrichten:* the room changes to the *Waldhaus* mood.
+7. *Jetzt du:* everything marked „Konzept“ is exploration, not a promise for the app.
 
-Steps advance on their own after about five seconds (not with reduced motion), and *Überspringen* ends the tour at any time. Afterwards the room is exactly as before. The **Rundgang** button in the top bar replays it; the link `#tour` starts it directly.
+Steps advance on their own after about five seconds (not with reduced motion), and *Überspringen* ends the tour at any time. Afterwards the room is exactly as before. *Einstellungen*, the *Us* cabinet and the page beside the phone on a wide screen replay it; the link `#tour` starts it directly. Its button in the room makes way for the camera once you have seen it.
 
 The in-app style **introduction** (three pages with *Überspringen* and *Los geht's*) stays available from the settings. The language follows the browser (German for German browsers, English otherwise) until you pick one.
 
@@ -151,12 +156,12 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 
 | Area | Content | Tap |
 | --- | --- | --- |
-| Top bar | Both avatars, "Mila is …", her local time | Avatars open the key board (status) |
+| Top bar | Both avatars, "Mila is …", the local time there | Avatars open the key board (status), the line comes close to Mila |
 | Top bar, right | Days until the next visit, settings gear | Visit / Settings |
 | Scene, top left | Your own status | Key board |
-| Scene, top right | *Rundgang*, *Einrichten* | Tour / Decorate mode |
-| Scene | 3D room, round buttons on objects, name tags | See below |
-| Below the scene | Partner status, *Anpingen*, *Brief*, question of the day, *Programme* | Flies to the matching object |
+| Scene, top right | Camera (before the tour: *Rundgang*), *Einrichten* | Photo mode / Decorate mode |
+| Scene | 3D room, name tags; round buttons only on touch | See below |
+| Below the scene | *Anpingen*, *Brief*, question of the day, *Programme* | Flies to the matching object |
 
 **Objects are the menu**
 
@@ -187,7 +192,7 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 
 **Gestures in the room:** drag to turn, pinch or scroll to zoom, two fingers to move, double tap on the floor to reset the camera. Every gesture has a button alternative (zoom buttons, the round object buttons, the apps). Touch areas are at least 48 px, and a tap close to an object counts for it.
 
-**Icons and highlight.** The round buttons can be shown always, only on touch or never (*Symbole im Zimmer*). Buttons that would cover each other move apart, and a name looks for a free place below, above or beside its button; if there is none, only the icon stays. With fewer icons the **objects themselves** show that they can be tapped, in one of three styles:
+**Icons and highlight.** The picture belongs to the room: on arrival all names show for two seconds, then only touch brings them back. The round buttons can also stay on or be switched off (*Symbole im Zimmer*); a choice you saved earlier is kept. Buttons that would cover each other move apart, and a name looks for a free place below, above or beside its button; if there is none, only the icon stays. With fewer icons the **objects themselves** show that they can be tapped, in one of three styles:
 
 | Revealed with a long press | Three highlight styles |
 | --- | --- |
@@ -198,6 +203,16 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 - **Floor ring:** a soft ring under the object.
 
 News lives on the object, not in a number badge: an unread letter trembles, a new parcel and a thirsty plant pulse more strongly and bounce once. If there is news on start, a toast offers a short camera tour *since your last visit*. A finger on an object lifts it a little and shows its name; sliding away cancels.
+
+**Traces (*Spuren*).** What your partner left on purpose stays visible in the room until you have been there: your book sticks out of the shelf, tea steams on the coffee table, a heart hangs on the fridge. One sentence says what it is when you arrive, never when it happened. The cup and the heart then stand in a free spot of the close-up and are gone once you leave.
+
+**Photo mode.** The camera button hides every control. Turn and zoom the room inside the postcard frame, choose *Tag*, *Abend* or *Nacht*, write a greeting and save the card as a PNG (1200 px wide). It is created in the browser and sent nowhere.
+
+**On a wide screen** (1024 px and more) a short text, six ways into the close-ups and the tour stand beside the phone.
+
+| Photo mode | On a wide screen |
+| --- | --- |
+| <img src="screenshots/photo-mode.png" width="190" alt="The room in a postcard frame with a greeting, light buttons below"> | <img src="screenshots/desktop.png" width="520" alt="Title, three sentences and six links beside the phone"> |
 
 **Light** follows the **partner's** state: day (warm), dusk (coral, online or needs closeness) and night (asleep or away). The window shows one view; with *Zwei Himmel* it is split into Erfurt and New York by their real clocks.
 
@@ -513,7 +528,7 @@ Opened with the gear at the top right. Every change applies immediately and is s
 | Appearance | System / Light / Dark | System | Theme, including the room's backdrop |
 | | Accent colour: Terracotta / from the room / custom | Terracotta | Buttons and selections. *From the room* takes the sofa colour. Lightness is clamped so text on it keeps at least 4.5:1 in light and dark |
 | | Tint surfaces to the room | off | A hint of the wall colour in the background |
-| | Icons in the room: Always / On touch / Off | Always | Round buttons and name tags |
+| | Icons in the room: Always / On touch / Off | On touch | Round buttons and name tags |
 | | Highlight: Glow / Outline / Floor ring | Glow | How tappable objects show themselves |
 | | Animations: Full / Short / Off | Full | See [Opening things](#opening-things-close-ups) |
 | | Graphics: Automatic / Nice / Battery saver | Automatic | Pixel ratio and shadows; automatic lowers them on slow devices |
@@ -657,10 +672,12 @@ Without a push backend the app can only notify while its process is alive, so pi
 | --- | --- | --- |
 | Home screen | The room | It shows the partner at a glance |
 | Navigation | Tap objects; bar only when needed | More room, still one tap to switch |
-| Opening | The camera goes to the object (pilots) or the window grows out of it; always skippable | The room is a place, not a picture behind a menu |
+| Opening | The camera goes to the object, which becomes the window; always skippable | The room is a place, not a picture behind a menu |
 | After closing | Ongoing states stay, one-off actions walk back | The figure never contradicts the status |
 | Highlight | Glow by default, an outline added in daylight | Fits the warm room and keeps contrast |
 | Status | Set by hand, can expire, invisible mode | Presence must never become surveillance |
+| Icons in the room | On touch by default, all names for two seconds on arrival | Ten white circles hid the furniture they pointed at |
+| Partner's state | Top bar and name tag, no longer in the panel too | Said once is enough, and the room gets the space |
 | Status visibility | Pose, place, prop, name tag and text | Never colour alone |
 | Decorating | Tray below the room; tap to choose, drag to move | Changes stay visible |
 | Colours | Moods are starting points; every piece can be overridden; the accent is contrast-clamped | Personal rooms without unreadable buttons |
@@ -713,6 +730,7 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | Custom accent with contrast clamp, surface tint | [Design system](#design-system) |
 | Tea for two, two skies, morning note, time capsule, own photos in frames, mood cloud, sleeping pet, anniversary decor, room snapshot | [Figure states](#figure-states), [Apps](#apps) |
 | **Inside the close-ups:** open fridge, magnet words, knocking lamp, slide night, month sheet, our own book, old letters, breath on the glass, souvenirs, puzzle, agreed dates, day and night on the map, boarding pass, pressed blossom, wrapping table, holding hands | [Opening things](#opening-things-close-ups) |
+| **The room around the close-ups:** calm picture with names on arrival, state said once, traces, photo mode with postcard, the room in words, page beside the phone | [The room](#the-room) |
 | Guided tour, browser language, status labels, about page, WebGL fallback | [Guided tour](#guided-tour-and-first-start) |
 | Keyboard and screen reader access to the 3D objects | [Accessibility](#accessibility) |
 | Deep links and the screenshot/check script | [Technical notes](#technical-notes) |
@@ -721,7 +739,6 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 
 | Idea | What it adds | Effort |
 | --- | --- | --- |
-| The room around the close-ups (phase 4) | Light, sounds and small reactions that tie the places together | M |
 | Close-ups on real phones | Speed and touch were only measured on a computer | S |
 | Place from the photo | Suggests where a moment was, after asking | M |
 | While you were away | The hug or poke you missed is played again when you come back | M |
@@ -790,12 +807,14 @@ Presence features can slide from care into control. The rules of this design:
 - The timeline is off by default.
 - The lock screen hides content by default.
 - Live location is only a rough distance, as in the app's reunion feature. Exact places exist only on moments, chosen by the user ([Moments on a map](#moments-on-a-map)).
+- Traces carry no time, and nobody learns whether you have seen them. A postcard stays on the device.
 - Walking in the room is local and never changes the shared status.
 
 ## Accessibility
 
 - Buttons, switches and checkboxes are real controls with names and states; pages and toasts have roles.
 - **The 3D objects are reachable by keyboard:** the arrow keys move a focus through the objects in a fixed order, the focused object is highlighted in the room and Enter opens it. The round buttons stay in the accessibility tree when icons are hidden.
+- **The room in words:** a live sentence says what a glance shows, for example „Mila liest gerade, gemütlich im Sessel. Auf dem Tisch liegt ein Brief.“
 - Touch targets are at least 48 px; a tap within 24 px of an object counts for it. Name tags have large hit areas.
 - Every gesture has a non-gesture alternative: zoom buttons, the object buttons, and the long press actions also exist in the close-ups.
 - Status is shown with text and pose, not only colour; highlight is light *and* movement.
