@@ -722,7 +722,7 @@ These still need an answer before a feature can become `Geplant`:
 
 ## Ideas
 
-**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [Improvements](#improvements-after-the-review-of-2026-12-23) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
+**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [Improvements](#improvements-after-the-review-of-2026-12-23) · [Five places](#proposal-five-places-instead-of-17-apps) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
 
 Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large. Everything here is `Konzept` until it passes the gate in `AGENTS.md`.
 
@@ -786,6 +786,35 @@ Found by looking at the finished prototype again (all close-ups, day and night, 
 | **Quieter morning note** | The note is half empty and floats before plain surfaces. Show more of the table: the cup, the light of the morning | S |
 | **German names everywhere** | *This or That* is still English on the spine and in the game: *Dies oder das* | S |
 | **Room for more code** | `index.html` is 5 KB below its limit of 480 KB. Remove unused code or raise the limit before the next large feature | S |
+
+### Proposal: five places instead of 17 apps
+
+Status: proposed on 2026-12-23, not built. The bar holds four of only seven apps, the other ten places can be reached only on their object or through the cabinet *Wir*, and 17 places are many to remember. **No object leaves the room**; only the ways in are ordered.
+
+<img src="screenshots/ideas/bar-five-places.png" width="760" alt="Sketch: the bar with Zimmer, Post, Pläne, Erinnern, Spielen and a second row with the things of the chosen place">
+
+**The bar** has five fixed places. A tap opens the place, a second row above shows what belongs to it. Everything is two taps away, nothing has to be chosen, and the setting *Programme in der Leiste (höchstens 4)* goes. Swiping sideways stays inside the row. In a close-up the bar shows only when it is called, as today, and the surface moves up so nothing is covered.
+
+| Place | In the second row | Merged into it |
+| --- | --- | --- |
+| **Zimmer** | Status, Nähe, Fenster, Pflanze | *Anpingen* joins *Nähe*: if your partner is in the room you hold hands, if not the lamp carries it |
+| **Post** | Brief, Päckchen | The morning note is a letter that arrives when you wake |
+| **Pläne** | Treffen, Dates, Zettel | The suitcase belongs to the visit |
+| **Erinnern** | Momente, Unser Buch | The map stays a view of the moments; the cabinet *Wir* keeps souvenirs and days together and opens beside the book, its twelve drawer links go |
+| **Spielen** | Fragen, Spiele | *Tagesfrage* stands first |
+
+17 places become 13 entries: 4 + 2 + 3 + 2 + 2. Lock screen, widgets, tour and about move to the settings.
+
+**New things that connect the others**
+
+| Idea | What it connects | Effort |
+| --- | --- | --- |
+| **Unser Abend** | A date both said yes to becomes one thread: the day on the calendar, the shopping list on the fridge, dimmed light and the right game that evening, and afterwards the offer to keep it as a moment | L |
+| **Etwas dalassen** | One start for everything you give: first what (words, photo, blossom, coffee), then how it arrives (now, tomorrow morning, by airmail, as *Öffne, wenn …*) | M |
+| **Unser Buch collects** | Answers, letters, pressed blossoms, boarding passes: on each of them a quiet *Ins Buch kleben*. Nothing is collected by itself | M |
+| **Duel leads to a date** | Whoever loses the weekly duel gets three date cards to choose from | S |
+
+**Considered and rejected:** a scrolling bar with all 17 (hides what is behind the edge), a grid of all apps (looks like any phone and makes the room superfluous).
 
 ### New ideas
 
