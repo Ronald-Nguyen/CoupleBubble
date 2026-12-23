@@ -122,6 +122,7 @@ One object, saved as JSON under `cb3d.v3`. **Loading is forgiving:** start from 
 | `wishes` | 3 booleans | – | Your hearts on the wish list |
 | `packWish` | list of strings | empty | ≤ 5 wishes, ≤ 60 characters |
 | `wake` | `{noah: [up, sleep], mila: …}` | 7, 23 | up 4–12, sleep 18–26 (26 = 2:00) |
+| `cyc` | `{who, mode, len, fert, quiet, days, wish, share, rem}` | Mila keeps it | Cycle calendar. `mode` = `zyklus`, `wunsch`, `schwanger`, `pause`; `len` = cycle length until one is known (28); `share` = `{phase, next, fert, mood}`; `rem` = `{per, fer, pill, log}`; `days` = list of `{d, f, s, m, …}` or `null` for the sample: `f` bleeding 0–4, `s` symptoms, `m` mood (lists of indexes), optional `e` energy, `w` sleep, `z` discharge, `x` sex, `p` pill, `o`/`g` tests, `t` temperature 35–40, `n` note ≤ 200, `end` = 1 when the period was ended by hand |
 | `news` | `{mail, boxes, photos}` | | Something unseen lies on this object |
 | `traces` | `{quiz, games, list}` | | Left on purpose by the partner; cleared after your visit there |
 | `morning` | boolean | false | A note lies on the pillow |
@@ -193,6 +194,8 @@ A proposal that fits the free Spark plan and the existing schema (`FirestoreSche
 | `reunion/current` **exists** | + `wishes.{uid}` | both; own entry | Calendar |
 | `visits/{id}` | `date`, `place` | both | Stamps, snow globes |
 | `settings/rhythm` | `wake.{uid}` = `[up, sleep]` | own entry | *Beide wach* |
+| **not here:** `users/{uid}/cycle/{day}` | the day entries of `cyc` | **only the keeper reads and writes** | Cycle calendar |
+| `cycleShared/{uid}` | only the released values: `day`, `phase`, `next`, `fertile`, `mood`, `wish` | the keeper; both read | What the partner sees. A switch turned off deletes its field |
 | `letters/{id}` | `text`, `from`, `sentOn` (day), `visibleFrom` (day), `memoryId` or `flower` | sender, once | Letters; airmail = `visibleFrom` tomorrow |
 | `gestures/{id}` | `type`, `from`, `knock` (≤ 24 times) | sender; the receiver deletes it after playing, and the sender's screen never mentions that | Hug, poke, ping, knock, gifts |
 | `questions/{day}/answers/{uid}` | `text` ≤ 200 | that person, once | Question of the day, our book |
@@ -207,6 +210,7 @@ A proposal that fits the free Spark plan and the existing schema (`FirestoreSche
 
 - **Do not store what nobody may see.** *Invisible* writes `weg` and keeps the real state on the phone. Do not write an "opened at" for letters, parcels, slips or traces. Firestore itself keeps `updateTime` per document; never read it in the UI.
 - **Locked means locked on the server.** The partner's answer to today's question must be refused by the rules until your own document exists (`exists(…/answers/$(request.auth.uid))`); the text of a capsule belongs in a sub-document that can only be read from `opensOn` on.
+- **The cycle is health data** (GDPR Article 9): ask for separate consent, keep everything unshared until a switch is turned on, and delete it with the account. Firestore rules are combined with *or*, so the generic member rule under `spaces/{id}` would let the partner read any entry stored there. The entries therefore live under `users/{uid}`, and that path needs its own rule for the owner only. Nothing about it goes to analytics or crash reports.
 - **Merge field by field**, never replace the whole room, or two people decorating erase each other.
 - **Local first:** the change shows at once, the write follows, a failure shows a message and takes it back, as the app does today.
 - **No push backend:** never promise "jetzt gerade". A knock is played when the app is open.
@@ -435,6 +439,12 @@ All of these are pure functions. Write them first, with tests.
 | State expires | at `until`, back to `zimmer`, also after a restart |
 | Seen state | what the partner sees = `weg` if invisible, otherwise the state |
 | *Ein Jahr her* | same day in an earlier year, ± 3 days |
+| Period | days with bleeding ≥ light, gaps of at most two days inside; spotting does not start one |
+| Cycle length | average of the last six lengths between 15 and 60 days, otherwise `len`; period length likewise, otherwise 5 |
+| Next period | last start + average; if that is past, it is expected from today on. Uncertainty = half the spread, rounded up, at least 1 day; 3 days with fewer than two cycles |
+| Ovulation, fertile days | 14 days before the next start; fertile = that day and the five before |
+| Pregnancy | week = whole weeks since the last start + 1; due date = last start + 280 days |
+| Hint to see a doctor | average below 21 or above 35 days, spread above 9, or period longer than 8 days |
 | Match | both said yes; the wish place appears if the idea has one |
 | This or That | equal / 4 · 100 %, texts from 75 and from 50 |
 | Plant | level 1–6; blooms at 6 if not picked today |
@@ -582,4 +592,4 @@ node docs/mockup3d/tools/docs.mjs           # writes REFERENCE.md
 node docs/mockup3d/tools/docs.mjs --check   # fails if the documents no longer fit the prototype
 ```
 
-The check fails if REFERENCE.md is out of date; if FEATURES.md does not name an app, state, setting, object or piece; if this file does not name a stored field; if a link, an anchor or a picture is missing; if a picture has no description, is shown nowhere or cannot be retaken; or if `index.html` grows beyond 480 KB. It cannot see whether a sentence is still true. That stays your job.
+The check fails if REFERENCE.md is out of date; if FEATURES.md does not name an app, state, setting, object or piece; if this file does not name a stored field; if a link, an anchor or a picture is missing; if a picture has no description, is shown nowhere or cannot be retaken; or if `index.html` grows beyond 520 KB. It cannot see whether a sentence is still true. That stays your job.

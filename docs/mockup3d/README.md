@@ -75,7 +75,7 @@ They are **updated continuously, in the same commit as every change** ([rules](R
 - An object is used where it stands: the camera flies up to it until it fills the screen, and its own surface becomes the interface. All 17 places work this way; no panel slides in from an edge. Nothing blocks: one tap skips.
 - The room belongs to both; the look of the interface belongs to each device.
 
-**What was built.** A one-file prototype of about 470 KB: a lit, rotatable room with two walking figures, a door, nine states, 26 apps and pages with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
+**What was built.** A one-file prototype of about 500 KB: a lit, rotatable room with two walking figures, a door, nine states, 27 apps and pages with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
 
 ## Feature status
 
@@ -111,6 +111,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Lamp extras: knocking, a light for each greeting | `Konzept` | A knock is a list of up to 24 times within five seconds, played as light and vibration |
 | Picture extras: a back with one line from each of you, slide night | `Konzept` | A moment gets `lines` per person (60 characters); the slide night only reads moments |
 | Calendar extras: month page with circling, band of hours, stamps | `Konzept` | The date itself stays the `App` feature. The band uses hours each of you sets by hand (`wake`), never activity; stamps come from past visits and milestones |
+| Cycle calendar: entries, prediction, review, sharing one by one | `Konzept` | Health data: entries may only be readable by the person who keeps them, the partner gets a separate excerpt ([REBUILD.md](REBUILD.md#where-the-data-lives-in-firestore)). An estimate, not contraception. Reminders are only switches |
 | Our book and notes between its pages | `Konzept` | Every answered question of the day is kept with both answers (`book`); a note belongs to a page (`slips`) and says nothing about whether it was found |
 | Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
 | Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
@@ -330,7 +331,7 @@ The bar has **five fixed places**, and a second row shows what belongs to the ch
 
 | Zimmer | Post | Pläne | Erinnern | Spielen |
 | --- | --- | --- | --- | --- |
-| Status, Nähe, Fenster, Pflanze | Brief, Morgenzettel (when one waits), Päckchen | Treffen, Dates, Zettel | Momente, Unser Buch, Wir | Fragen, Spiele |
+| Status, Nähe, Fenster, Pflanze | Brief, Morgenzettel (when one waits), Päckchen | Treffen, Dates, Zettel, Zyklus | Momente, Unser Buch, Wir | Fragen, Spiele |
 
 The lamp belongs to *Nähe*, the map to *Momente*, the suitcase to *Treffen*. **Swiping sideways in a close-up** goes through the same row; swiping down from the top edge or pinching goes back to the room. Details: [FEATURES.md](FEATURES.md#bottom-bar).
 
@@ -511,7 +512,8 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 
 ### Next visit, us, plant, open when
 
-- **Next visit:** a tear-off calendar with a big day counter and a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a preview of the visit day, a wish list.
+- **Next visit:** a tear-off calendar with a big day counter and a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a wish list.
+- **Cycle calendar:** a paper behind the wall calendar with a ring for today, day entries, a month with predictions, a review and a view that shows what the partner gets to see. Everything in detail: [FEATURES.md](FEATURES.md#cycle-calendar).
 - **Us:** days together and a list of everything else, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
 - **Plant:** either partner waters it, six levels, it blooms at the top and **never dies**.
 - **Fridge:** *Kühlschrank öffnen* swings the door open. What you have stands on the shelf, what is missing is an outline; one button puts the missing things on your list.
@@ -527,7 +529,7 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 
 **The day itself.** The suitcase stands closed by the door, the fairy lights are on and the scene plays once by itself: the door opens, Mila comes in, both walk towards each other and hug. Then they sit down on the sofa. The top bar says *Mila ist da*, the countdown says *Heute*, and the panel steps back: *Handy weg. Das Zimmer wartet, bis ihr wieder zwei Städte braucht.*
 
-*Besuchstag ansehen* (calendar or suitcase) shows the day at any time and leaves nothing behind when it ends. With reduced motion both simply stand together. A visit date in the past moves on to a new one, so the demo always has something to look forward to.
+*Besuchstag ansehen* (suitcase) shows the day at any time and leaves nothing behind when it ends. With reduced motion both simply stand together. A visit date in the past moves on to a new one, so the demo always has something to look forward to.
 
 | Suitcase | The door opens, a hug |
 | --- | --- |
@@ -792,7 +794,7 @@ Found by looking at the finished prototype again (all close-ups, day and night, 
 | **Calmer concept marks** | Some close-ups carry two or three marks. One per close-up on the title, details in *Über den Prototyp* (needs a change of the status rule in `AGENTS.md`) | S |
 | **Quieter morning note** | The note is half empty and floats before plain surfaces. Show more of the table: the cup, the light of the morning | S |
 | **German names everywhere** | *This or That* is still English on the spine and in the game: *Dies oder das* | S |
-| **Room for more code** | `index.html` is 5 KB below its limit of 480 KB. Remove unused code or raise the limit before the next large feature | S |
+| **Room for more code** | The limit was raised from 480 to 520 KB for the cycle calendar on 2026-12-23; about 18 KB are left. Remove unused code before the next large feature | S |
 
 ### Connecting the apps
 
@@ -869,6 +871,7 @@ Presence features can slide from care into control. The rules of this design:
 - The lock screen hides content by default.
 - Live location is only a rough distance, as in the app's reunion feature. Exact places exist only on moments, chosen by the user ([Moments on a map](#moments-on-a-map)).
 - Traces carry no time, and nobody learns whether you have seen them. A postcard stays on the device.
+- The cycle calendar shares nothing but the values switched on one by one and the wish set by hand. Notes, sex, tests, pill and temperature have no switch at all. The wall calendar shows the day only if it is shared.
 - Walking in the room is local and never changes the shared status.
 
 ## Accessibility
@@ -925,7 +928,7 @@ The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Ke
 | --- | --- |
 | `#tour` | The guided tour |
 | `#lang=en`, `#lang=de` | Language |
-| `#brief`, `#quiz`, `#dates`, `#spielen`, `#treffen`, `#momente`, `#karte`, `#zeitachse`, `#koffer`, `#zettel`, `#ping`, `#pflanze`, `#paeckchen`, `#wir`, `#einstellungen`, `#ueber`, `#status`, `#naehe` | That app |
+| `#brief`, `#quiz`, `#dates`, `#spielen`, `#treffen`, `#momente`, `#karte`, `#zeitachse`, `#koffer`, `#zyklus`, `#zettel`, `#ping`, `#pflanze`, `#paeckchen`, `#wir`, `#einstellungen`, `#ueber`, `#status`, `#naehe` | That app |
 | `#einrichten`, `#einrichten/farben`, `#einrichten/zimmer`, `#einrichten/sofa` … | Decorate mode, a tab or a piece in the inspector |
 | `#status/kocht` (any state) | Sets Mila's state |
 | `#besuchstag` | Preview of the visit day |

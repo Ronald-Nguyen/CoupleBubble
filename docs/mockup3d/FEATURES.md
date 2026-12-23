@@ -26,29 +26,30 @@ The complete feature book of the prototype, one chapter per place in the room, w
 9. [Letter](#letter)
 10. [Fridge: notes, word, next meal](#fridge-notes-word-next-meal)
 11. [Calendar: next visit](#calendar-next-visit)
-12. [Good night and morning note](#good-night-and-morning-note)
-13. [Table: games](#table-games)
-14. [Shelf: questions and our book](#shelf-questions-and-our-book)
-15. [Pinboard: dates](#pinboard-dates)
-16. [Picture wall: moments](#picture-wall-moments)
-17. [Wall map](#wall-map)
-18. [Suitcase](#suitcase)
-19. [Visit day and the days after](#visit-day-and-the-days-after)
-20. [Cabinet: „Wir“](#cabinet-wir)
-21. [Plant](#plant)
-22. [Parcels and time capsules](#parcels-and-time-capsules)
-23. [Window](#window)
-24. [Pet, armchair, desk](#pet-armchair-desk)
-25. [Decorating](#decorating)
-26. [Photo mode](#photo-mode)
-27. [Bottom bar](#bottom-bar)
-28. [Settings](#settings)
-29. [About page](#about-page)
-30. [Lock screen and widgets](#lock-screen-and-widgets)
-31. [Offline, dark mode, English, large text](#offline-dark-mode-english-large-text)
-32. [Messages, undo, vibration, sound](#messages-undo-vibration-sound)
-33. [Keyboard and screen reader](#keyboard-and-screen-reader)
-34. [Wide screens and no 3D](#wide-screens-and-no-3d)
+12. [Cycle calendar](#cycle-calendar)
+13. [Good night and morning note](#good-night-and-morning-note)
+14. [Table: games](#table-games)
+15. [Shelf: questions and our book](#shelf-questions-and-our-book)
+16. [Pinboard: dates](#pinboard-dates)
+17. [Picture wall: moments](#picture-wall-moments)
+18. [Wall map](#wall-map)
+19. [Suitcase](#suitcase)
+20. [Visit day and the days after](#visit-day-and-the-days-after)
+21. [Cabinet: „Wir“](#cabinet-wir)
+22. [Plant](#plant)
+23. [Parcels and time capsules](#parcels-and-time-capsules)
+24. [Window](#window)
+25. [Pet, armchair, desk](#pet-armchair-desk)
+26. [Decorating](#decorating)
+27. [Photo mode](#photo-mode)
+28. [Bottom bar](#bottom-bar)
+29. [Settings](#settings)
+30. [About page](#about-page)
+31. [Lock screen and widgets](#lock-screen-and-widgets)
+32. [Offline, dark mode, English, large text](#offline-dark-mode-english-large-text)
+33. [Messages, undo, vibration, sound](#messages-undo-vibration-sound)
+34. [Keyboard and screen reader](#keyboard-and-screen-reader)
+35. [Wide screens and no 3D](#wide-screens-and-no-3d)
 
 ## Feature index
 
@@ -62,6 +63,7 @@ Every app and view with its id. The id opens it in the test hook (`cb.open('mail
 | `mail` | Read, answer, keep letters | Side table | Konzept | [Letter](#letter) |
 | `list` | Shared notes; letter magnets and looking inside | Fridge | mixed | [Fridge](#fridge-notes-word-next-meal) |
 | `calendar` | Next visit, month page, wishes, hours awake | Wall calendar | mixed | [Calendar](#calendar-next-visit) |
+| `cycle` | Cycle calendar: entries, prediction, review, sharing | Paper behind the wall calendar | Konzept | [Cycle calendar](#cycle-calendar) |
 | `morning` | Your partner's answer to your good night | Pillow on the sofa | Konzept | [Morning note](#good-night-and-morning-note) |
 | `games` | Weekly duel and the way to all games | Coffee table | Konzept | [Table](#table-games) |
 | `memory` | Memory, six pairs | Coffee table | Konzept | [Table](#memory) |
@@ -391,9 +393,40 @@ Nobody learns when a letter was opened. **Shortcut:** a long press on the letter
 | *Wunschzettel* | Three wishes for the visit; a heart marks what you want too |
 | *Beide wach* | Two bands of 24 hours. You set your own hours in steps of one (up 4–12, sleep 18–26); your partner's cannot be edited. The hours in which both are awake are marked. **Set by hand, never measured** |
 | *Milas Koffer* | Flies to the suitcase |
-| *Besuchstag ansehen* | Plays the visit day as a preview |
+| *Zyklus* | Opens the [cycle calendar](#cycle-calendar). The preview of the visit day is in the [suitcase](#suitcase) |
 
 If you choose today, the visit day begins. A date in the past moves on by itself. **Saved:** `meet`, `wishes`, `wake`.
+
+## Cycle calendar
+
+**Id** `cycle` · **Konzept** · A paper behind the wall calendar, opened with the slip *Zyklus*, with *Pläne → Zyklus* in the bottom bar or with `#zyklus`.
+
+One of you keeps it (*Mehr → Wer führt den Kalender*, Mila in the sample). The switch at the top shows both sides: everything the keeper sees, and what is left of it for the partner. In a real app each person only ever gets their own side.
+
+| Today | Month | Review | Day entry |
+| --- | --- | --- | --- |
+| <img src="screenshots/cycle.png" width="190" alt="Ring with the day of the cycle, phase and next period"> | <img src="screenshots/cycle-month.png" width="190" alt="Month with period, fertile days and ovulation"> | <img src="screenshots/cycle-review.png" width="190" alt="Cycle lengths, symptoms and temperature"> | <img src="screenshots/cycle-entry.png" width="190" alt="Entering bleeding, symptoms and mood for one day"> |
+
+| More | What the partner sees | Pregnant | Dark, English |
+| --- | --- | --- | --- |
+| <img src="screenshots/cycle-more.png" width="190" alt="Modes, sharing and reminders"> | <img src="screenshots/cycle-shared.png" width="190" alt="Phase, next period and a wish, nothing else"> | <img src="screenshots/cycle-pregnant.png" width="190" alt="Week of pregnancy and due date"> | <img src="screenshots/cycle-dark.png" width="190" alt="The month in dark mode and English"> |
+
+| Part | Detail |
+| --- | --- |
+| *Heute* | A ring for the whole cycle: period in the accent colour, fertile days as a thin line, ovulation as a thick one, you are the open circle. Below: the phase in one sentence, the next period with its uncertainty, and which phase the next visit falls into. If the period is late, the page says so calmly |
+| *Periode hat begonnen* / *Periode ist vorbei* | One tap enters today; the prediction is recalculated at once |
+| Day entry | Any day up to today. Bleeding in five steps, symptoms, mood; *Mehr eintragen* adds energy, sleep, discharge, sex, pill, ovulation test, pregnancy test, temperature in steps of 0.05 ° and a note. Every tap is saved; a second tap takes it back |
+| *Monat* | Entered period filled, expected period dashed, fertile days underlined, ovulation ringed, a dot for an entry. Two years back, six months ahead. Shapes differ, not only colours, and every day has a spoken label |
+| *Rückblick* | Average cycle and period, shortest and longest, the last six cycles as bars, frequent symptoms and when they occur, the temperature curve, and a neutral sentence if values lie outside the usual range. Needs two full cycles |
+| *Für die Arztpraxis speichern* | A table (`kalender.csv`) made on the device |
+| *Wofür* | Follow the cycle · trying for a baby (names the fertile days) · pregnant (week and due date) · no predictions |
+| *Geteilt mit …* | Four separate switches: day and phase, next period, fertile days, today's mood and symptoms. The sample shares the first two. Notes, sex, tests, pill and temperature can **never** be shared |
+| *Was gerade guttut* | One wish set by hand, always visible to the partner until it is *Nichts Bestimmtes*. The partner gets a fitting action: leave a coffee, wrap a parcel, write a letter, send a ping |
+| *Erinnern* | Before the period, before the fertile days, the pill, the evening entry. Only the switches exist; the prototype sends nothing. The planned lock screen text gives nothing away |
+| *Am Kalender unauffällig bleiben* | The slip on the wall calendar says only *Zyklus*, without the day. It also stays empty when the day is not shared |
+| *Alle Einträge löschen* | Removes everything, with undo in the message |
+
+**It is an estimate from dates.** It is not contraception, and the month and the fertile phase say so. An ovulation test or the temperature is kept and shown but does not move the prediction. **Left out on purpose:** weight, streaks, scores, tips that explain a mood by the cycle. **Saved:** `cyc`.
 
 ## Good night and morning note
 
@@ -749,7 +782,7 @@ Five fixed places. A second row above them shows what belongs to the chosen plac
 | --- | --- |
 | **Zimmer** | Status · Nähe · Fenster · Pflanze |
 | **Post** | Brief · Morgenzettel (only while one is waiting) · Päckchen |
-| **Pläne** | Treffen · Dates · Zettel |
+| **Pläne** | Treffen · Dates · Zettel · Zyklus |
 | **Erinnern** | Momente · Unser Buch · Wir |
 | **Spielen** | Fragen · Spiele |
 

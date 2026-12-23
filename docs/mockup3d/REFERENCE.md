@@ -218,7 +218,7 @@ In the order the arrow keys visit them. `yaw` and `pitch` are where the camera l
 | What | Values |
 | --- | --- |
 | Vibration in ms (on, off, on …) | `tick` 12; `ok` 18; `hug` 70, 40, 140; `lean` 40, 60, 90; `poke` 18, 70, 18; `ping` 30, 90, 30, 240, 30, 90, 30; `seal` 10, 30, 40; `water` 8, 40, 8, 40, 8 |
-| Bottom bar: places and their second row | Zimmer / Room: `status` Status, `near` Nähe / Close, `window` Fenster / Window, `plant` Pflanze / Plant; Post: `mail` Brief / Letter, `morning` Morgenzettel / Morning note, `boxes` Päckchen / Parcels; Pläne / Plans: `calendar` Treffen / Visit, `dates` Dates, `list` Zettel / Notes; Erinnern / Memories: `photos` Momente / Moments, `buch` Unser Buch / Our book, `us` Wir / Us; Spielen / Play: `quiz` Fragen / Questions, `games` Spiele / Games |
+| Bottom bar: places and their second row | Zimmer / Room: `status` Status, `near` Nähe / Close, `window` Fenster / Window, `plant` Pflanze / Plant; Post: `mail` Brief / Letter, `morning` Morgenzettel / Morning note, `boxes` Päckchen / Parcels; Pläne / Plans: `calendar` Treffen / Visit, `dates` Dates, `list` Zettel / Notes, `cycle` Zyklus / Cycle; Erinnern / Memories: `photos` Momente / Moments, `buch` Unser Buch / Our book, `us` Wir / Us; Spielen / Play: `quiz` Fragen / Questions, `games` Spiele / Games |
 | Bottom bar: belongs to another entry | `ping` → `near`, `map` → `photos`, `suitcase` → `calendar` |
 | Greetings and their light | Herz / Heart `#FF5A4D` (warmes Rot / warm red); Gute Nacht / Good night `#3D95E8` (Mondblau / moon blue); Vermisse dich / Miss you `#FF9A3D` (Bernstein / amber); Guten Morgen / Good morning `#FFE36E` (Sonnengelb / sun yellow) |
 | Sample knock in ms | 0, 320, 640, 1300, 1620 |
@@ -303,6 +303,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | `photos` | `#momente` |
 | `map` | `#karte` |
 | `suitcase` | `#koffer` |
+| `cycle` | `#zyklus` |
 | `list` | `#zettel` |
 | `ping` | `#ping` |
 | `plant` | `#pflanze` |
@@ -321,11 +322,11 @@ Combine with `&`, for example `#lang=en&brief`.
 | Lock screen, widgets | `#sperrbildschirm`, `#widgets` |
 | Guided tour | `#tour`, `#rundgang` |
 | Language | `#lang=de`, `#lang=en` |
-| Any app by its id | `#status`, `#near`, `#ping`, `#mail`, `#list`, `#calendar`, `#morning`, `#games`, `#quiz`, `#buch`, `#daily`, `#tot`, `#know`, `#who`, `#memory`, `#doodle`, `#dates`, `#photos`, `#map`, `#suitcase`, `#us`, `#plant`, `#boxes`, `#window`, `#settings`, `#about` |
+| Any app by its id | `#status`, `#near`, `#ping`, `#mail`, `#list`, `#calendar`, `#cycle`, `#morning`, `#games`, `#quiz`, `#buch`, `#daily`, `#tot`, `#know`, `#who`, `#memory`, `#doodle`, `#dates`, `#photos`, `#map`, `#suitcase`, `#us`, `#plant`, `#boxes`, `#window`, `#settings`, `#about` |
 
 ## All texts
 
-1140 pairs, grouped by the place they appear, ready for `values/strings.xml` and `values-en/strings.xml`. `{partner}`, `{me}`, `{days}`, `{date}`, `{title}` and other names in braces are filled in while the page runs; `{n}` is a number, and a choice such as `{Moment|Momente}` becomes a plural or two strings. A text made of several parts appears as its parts.
+1296 pairs, grouped by the place they appear, ready for `values/strings.xml` and `values-en/strings.xml`. `{partner}`, `{me}`, `{days}`, `{date}`, `{title}` and other names in braces are filled in while the page runs; `{n}` is a number, and a choice such as `{Moment|Momente}` becomes a plural or two strings. A text made of several parts appears as its parts.
 
 ### Sample data
 
@@ -685,6 +686,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Morgenzettel | Morning note |
 | Fragen | Questions |
 | Spiele | Games |
+| Zyklus | Cycle |
 
 ### Names of the objects
 
@@ -1021,10 +1023,165 @@ Combine with `&`, for example `#lang=en&brief`.
 | {partner}s Koffer | {partner}’s suitcase |
 | {n} von {n} eingepackt | {n} of {n} packed |
 | Wird bald gepackt | Gets packed soon |
-| Besuchstag ansehen | Preview the visit day |
+| Zyklus | Cycle |
 | Beide wach | Both awake |
 | Wunschzettel für den Besuch | Wish list for the visit |
 | Wunsch von | Wished by |
+| Keine | None |
+| Schmier | Spotting |
+| Leicht | Light |
+| Mittel | Medium |
+| Stark | Heavy |
+| Beschwerden | Symptoms |
+| Krämpfe | Cramps |
+| Kopfschmerzen | Headache |
+| Rückenschmerzen | Back pain |
+| Brustspannen | Tender breasts |
+| Blähbauch | Bloating |
+| Übelkeit | Nausea |
+| Müdigkeit | Tiredness |
+| Hautunreinheiten | Skin blemishes |
+| Heißhunger | Cravings |
+| Stimmung | Mood |
+| Gut | Good |
+| Ruhig | Calm |
+| Verliebt | In love |
+| Gereizt | Irritable |
+| Traurig | Sad |
+| Ängstlich | Anxious |
+| Energie | Energy |
+| Wenig | Low |
+| Normal | Normal |
+| Viel | High |
+| Schlaf | Sleep |
+| Schlecht | Poor |
+| Mittel | Fair |
+| Ausfluss | Discharge |
+| Trocken | Dry |
+| Klebrig | Sticky |
+| Cremig | Creamy |
+| Klar und dehnbar | Clear and stretchy |
+| Sex | Sex |
+| Geschützt | Protected |
+| Ungeschützt | Unprotected |
+| Pille | Pill |
+| Genommen | Taken |
+| Vergessen | Missed |
+| Ovulationstest | Ovulation test |
+| Negativ | Negative |
+| Positiv | Positive |
+| Schwangerschaftstest | Pregnancy test |
+| Periode | Period |
+| Krämpfe und Müdigkeit sind jetzt häufig. Wärme hilft vielen. | Cramps and tiredness are common now. Warmth helps many people. |
+| Erste Zyklushälfte | First half of the cycle |
+| Ein neues Ei reift heran. Viele fühlen sich jetzt wacher. | A new egg is maturing. Many people feel more awake now. |
+| Fruchtbare Tage | Fertile days |
+| Eine Schwangerschaft ist jetzt am wahrscheinlichsten. Nur geschätzt, nicht zur Verhütung geeignet. | Pregnancy is most likely now. Only an estimate, not suitable as contraception. |
+| Eisprung, geschätzt | Ovulation, estimated |
+| Der Tag ist gerechnet, nicht gemessen. Er kann sich verschieben. | This day is calculated, not measured. It can shift. |
+| Zweite Zyklushälfte | Second half of the cycle |
+| Viele spüren jetzt Spannen in der Brust oder werden schneller müde. | Many people notice tender breasts now or tire more quickly. |
+| Zyklus beobachten | Follow the cycle |
+| Kinderwunsch | Trying for a baby |
+| Schwanger | Pregnant |
+| Ohne Vorhersage | No predictions |
+| Nichts Bestimmtes | Nothing in particular |
+| Etwas Warmes | Something warm |
+| Kaffee dalassen | Leave a coffee |
+| Etwas Süßes | Something sweet |
+| Päckchen packen | Wrap a parcel |
+| Ein paar liebe Worte | A few kind words |
+| Brief schreiben | Write a letter |
+| Dass du dich meldest | To hear from you |
+| Anpingen | Send a ping |
+| Etwas Ruhe | Some quiet |
+| heute | today |
+| morgen | tomorrow |
+| in {n} Tagen | in {n} days |
+| Tag | Day |
+| von etwa | of about |
+| Mein Zyklus | My cycle |
+| {partner}s Zyklus | {partner}’s cycle |
+| Deine Ansicht | Your view |
+| {partner}s Ansicht | {partner}’s view |
+| Monat | Month |
+| Rückblick | Review |
+| Mehr | More |
+| Noch nichts eingetragen. Tippe auf „Periode hat begonnen“ oder trage im Monat den ersten Tag deiner letzten Periode ein. | Nothing entered yet. Tap “Period started” or enter the first day of your last period in the month. |
+| Woche | Week |
+| {n}{ Woche\| Wochen} und {n}{ Tag\| Tage} seit der letzten Periode | {n}{ week\| weeks} and {n}{ day\| days} since the last period |
+| Errechneter Termin: | Due date: |
+| Der Termin ist nur gerechnet. Genauer wird er beim Ultraschall. | The date is only calculated. An ultrasound makes it more exact. |
+| seit Beginn der letzten Periode. Es wird nichts vorhergesagt, eintragen geht wie immer. | since the last period began. Nothing is predicted, entries work as always. |
+| Die Periode war um den | The period was expected around |
+| erwartet. Ein paar Tage Unterschied sind normal. | . A few days’ difference is normal. |
+| Nächste Periode um den | Next period around |
+| (plus/minus {n}{ Tage)\| Tag)} | (plus or minus {n}{ days)\| day)} |
+| Fruchtbare Tage: | Fertile days: |
+| bis | to |
+| Beim Wiedersehen am | At your next visit on |
+| Periode ist vorbei | Period is over |
+| Periode hat begonnen | Period started |
+| Eingetragen: Periode vorbei. | Entered: period over. |
+| Eingetragen. Die Vorhersage ist neu gerechnet. | Entered. The prediction has been updated. |
+| Heutigen Eintrag ändern | Change today’s entry |
+| Heute eintragen | Add an entry for today |
+| , erwartet | , expected |
+| , Eintrag | , entry |
+| erwartet | expected |
+| fruchtbar | fertile |
+| Eisprung | ovulation |
+| Alles gerechnet. Zur Verhütung ist das nicht geeignet. | All of this is calculated. It is not suitable as contraception. |
+| Tag davor | Day before |
+| Tag danach | Day after |
+| Blutung | Bleeding |
+| Temperatur nach dem Aufwachen | Temperature on waking |
+| Kälter | Colder |
+| Wärmer | Warmer |
+| Notiz, nur für dich | A note, only for you |
+| Mehr eintragen | Add more |
+| Ab zwei ganzen Zyklen steht hier, was sich wiederholt. | After two full cycles this shows what repeats. |
+| Tage Zyklus | day cycle |
+| Tage Periode | day period |
+| kürzester, längster | shortest, longest |
+| Letzte Zyklen | Recent cycles |
+| Kommt öfter vor | Comes up often |
+| Tage | { day\| days} |
+| , meist in der Periode | , mostly during the period |
+| , meist kurz davor | , mostly just before |
+| Temperatur | Temperature |
+| Verlauf von | Range from |
+| Deine Werte liegen außerhalb dessen, was üblich ist. Das kann harmlos sein. Sprich es in einer Arztpraxis an. | Your values are outside the usual range. That can be harmless. Mention it to a doctor. |
+| Länge und Schwankung liegen im üblichen Bereich von 21 bis 35 Tagen. | Length and variation are within the usual range of 21 to 35 days. |
+| Für die Arztpraxis speichern | Save for the doctor |
+| Notiz | Note |
+| Gespeichert, nur auf diesem Gerät. | Saved, only on this device. |
+| dich | you |
+| Wofür | What for |
+| Geteilt mit {n} | Shared with {n} |
+| Zyklustag und Phase | Day and phase |
+| Nächste Periode | Next period |
+| Stimmung und Beschwerden von heute | Today’s mood and symptoms |
+| Was gerade guttut | What feels good right now |
+| Erinnern | Remind me |
+| Zwei Tage vor der Periode | Two days before the period |
+| Vor den fruchtbaren Tagen | Before the fertile days |
+| Jeden Tag an die Pille | Every day for the pill |
+| Abends ans Eintragen | In the evening to add an entry |
+| Auf dem Sperrbildschirm steht nur „Blick in den Kalender“. | The lock screen only says “A look at the calendar”. |
+| Anzeigen | Show |
+| Fruchtbare Tage ausrechnen | Work out fertile days |
+| Am Kalender unauffällig bleiben | Stay discreet on the calendar |
+| Wer führt den Kalender | Who keeps the calendar |
+| Beispiel wieder laden | Load the sample again |
+| Alle Einträge löschen | Delete all entries |
+| Alles gelöscht. | Everything deleted. |
+| Rückgängig | Undo |
+| Schwanger, Woche | Pregnant, week |
+| Um den | Around |
+| {n} wünscht sich gerade | {n} would like |
+| {n} entscheidet einzeln, was hier steht, und kann es jederzeit zurücknehmen. | {n} decides on each item here and can take it back at any time. |
+| {n} teilt gerade nichts. Das ist in Ordnung. | {n} is not sharing anything right now. That is fine. |
 
 ### Morning note (`morning`)
 

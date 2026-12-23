@@ -101,6 +101,6 @@ for(const d of docs){const t=get(d),here=path.dirname(file(d));for(const m of st
   for(const m of t.matchAll(/<img (?![^>]*alt="[^"]+")[^>]*>/g))fail.push(d+': picture without a description: '+m[0].slice(0,80))}
 for(const sub of ['','ideas'])for(const f of fs.readdirSync(file('screenshots/'+sub)))if(/\.png$/.test(f)&&!used.has(file(path.join('screenshots',sub,f))))fail.push('screenshots/'+(sub?sub+'/':'')+f+' is not shown in any document');
 const shots=fs.readFileSync(file('tools/shots.mjs'),'utf8');for(const f of fs.readdirSync(file('screenshots')))if(/\.png$/.test(f)&&!/^(strip|state)-/.test(f)&&!shots.includes("S('"+f.slice(0,-4)+"'")&&!shots.includes("'"+f.slice(0,-4)+"':[["))fail.push('screenshots/'+f+' cannot be retaken: no entry in shots.mjs');
-if(Buffer.byteLength(src)>480000)fail.push('index.html is larger than 480 KB');
+if(Buffer.byteLength(src)>520000)fail.push('index.html is larger than 520 KB');
 if(fail.length){console.log('✗ '+fail.join('\n✗ '));process.exit(1)}
 console.log('✓ documents match the prototype: '+stations.length+' close-ups, '+progs.length+' apps, '+Object.keys(V.DEF.set).length+' settings, '+used.size+' pictures');
