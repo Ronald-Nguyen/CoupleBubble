@@ -37,6 +37,15 @@ The app's user interface is German; code, comments and documentation are English
 
 **3D room prototype:** a design prototype and portfolio piece in which the shared room is a rotatable 3D scene: walking figures with hand-set states and a door, every object used in a close-up on the object itself (books on the shelf, a map that rolls down, a suitcase with the packing list in its lid), a furniture inspector with forms, materials and any colour, gestures, games, moments on a drawn map, a visit day, notes, a photo mode with postcards, a guided tour, German and English, light and dark. It runs at [ronald-nguyen.de/demos/couplebubble3d](https://ronald-nguyen.de/demos/couplebubble3d/). Each feature is marked `App`, `Geplant` or `Konzept`, so the prototype never promises what the app does not do; screenshots, design tokens, the road to the app and the idea backlog are in [`docs/mockup3d/README.md`](docs/mockup3d/README.md). Sample data only, no network requests.
 
+| 3D room | Read it for |
+| --- | --- |
+| [Overview](docs/mockup3d/README.md) | Status of each feature, design system, decisions, ideas, privacy |
+| [Features](docs/mockup3d/FEATURES.md) | Every function in detail, with a picture of each state |
+| [Rebuild](docs/mockup3d/REBUILD.md) | How to build it: order of work, data model, formulas, checklist |
+| [Reference](docs/mockup3d/REFERENCE.md) | Every text, colour, form and default value, generated from the source |
+
+The documents are updated in the same commit as the code, all the way through development ([rule](AGENTS.md#documentation-synchronization)).
+
 ## At a glance
 
 - **Time together:** days, weeks, months or years since you got together, with the next milestone (anniversaries, round days, your own dates).

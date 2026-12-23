@@ -7,6 +7,17 @@ A high-fidelity, clickable prototype of a shared **3D room** for two people who 
 
 Because it plays both roles, every feature carries a **status** ([Feature status](#feature-status)). Only `App` features exist in Android today; `Konzept` features are exploration, not a promise.
 
+**The documents**
+
+| Document | For |
+| --- | --- |
+| **README.md** (this file) | Overview, status of every feature, design system, decisions, ideas, privacy |
+| [**FEATURES.md**](FEATURES.md) | The feature book: every function down to limits and timings, with a picture of each state |
+| [**REBUILD.md**](REBUILD.md) | The building manual: architecture, build order, data model, formulas, close-up engine, Firestore, checklist |
+| [**REFERENCE.md**](REFERENCE.md) | Every text in German and English, colour, form, default value and deep link, generated from the source |
+
+They are **updated continuously, in the same commit as every change** ([rules](REBUILD.md#keeping-the-documents-up-to-date)); `node docs/mockup3d/tools/docs.mjs --check` finds what was forgotten.
+
 **Live:** [ronald-nguyen.de/demos/couplebubble3d](https://ronald-nguyen.de/demos/couplebubble3d/) (shows the last commit pushed to `main`)
 **Local:** open [`index.html`](index.html) in a browser. No build, no server.
 
@@ -64,7 +75,7 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 - An object is used where it stands: the camera flies up to it until it fills the screen, and its own surface becomes the interface. All 17 places work this way; no panel slides in from an edge. Nothing blocks: one tap skips.
 - The room belongs to both; the look of the interface belongs to each device.
 
-**What was built.** A one-file prototype of about 470 KB: a lit, rotatable room with two walking figures, a door, nine states, 24 apps with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
+**What was built.** A one-file prototype of about 470 KB: a lit, rotatable room with two walking figures, a door, nine states, 26 apps and pages with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
 
 ## Feature status
 
@@ -425,7 +436,7 @@ Tap your partner's figure or the status line.
 
 ## Apps
 
-Every app is used on its object (see [Opening things](#opening-things-close-ups)). Drafts (letter, moment title, list entry) are kept.
+Every app is used on its object (see [Opening things](#opening-things-close-ups)). Every step, limit and picture is in [FEATURES.md](FEATURES.md). Drafts (letter, moment title, list entry) are kept.
 
 ### Play
 
@@ -611,29 +622,29 @@ One screen (the room) with layers on top. No navigation stack is needed.
 ```
 Room
 ├── Bottom bar (on demand)
-├── Close-up (every object) ── one thing picked up at most
+├── Close-up (every object) ── one thing picked up at most (a letter, a book, a picture)
+├── Photo mode ── the room as a postcard
 ├── Page (settings, about) ── fades in, back button at the top
-│     └── full-screen viewer (moments, window)
 ├── Decorate tray ── inspector for the selected piece
 ├── Tour card
 └── Previews: lock screen, widgets
 ```
 
-**Back order** (Escape in the prototype, system back in the app): end the tour, skip a running sequence, close an overlay, put back the thing in your hand, leave the close-up (it plays in reverse) or the page, close the bar, leave decorate mode, then leave the app. With predictive back in Android the reverse zoom can follow the system gesture.
+**Back order** (Escape in the prototype, system back in the app): end the tour, skip a running sequence, close an overlay, put back the thing in your hand, leave the close-up (it plays in reverse) or the page, close the bar, leave decorate mode, then leave the app. With predictive back in Android the reverse zoom follows the system gesture. The complete order with every gesture is in [REBUILD.md](REBUILD.md#navigation-and-back).
 
 ## Building it in Android
 
-This section is a proposal, not something the app already does. Start with the [Road to the app](#road-to-the-app).
+This section is a proposal, not something the app already does. Start with the [Road to the app](#road-to-the-app). **The full manual is [REBUILD.md](REBUILD.md)**: build order in eleven steps, data model, room plan, poses, camera and close-up maths, formulas and an acceptance checklist.
 
 **Screens and state**
 
 | Prototype | Compose |
 | --- | --- |
 | Room screen | `RoomScreen(state, onEvent)` with a `RoomViewModel` |
-| Close-up of an object | A camera pose per object; the content is a composable placed on the projected corners with a `graphicsLayer` matrix. Without 3D: a drawn full-screen object with a shared element transition |
+| Close-up of an object | A camera pose per object; the content is a composable placed on the projected corners with a `graphicsLayer` matrix. Without 3D: a **container transform** that grows from the object's bounds in the room to the full surface. **Predictive back** drives the same progress backwards, so the reverse zoom follows the thumb |
 | Thing you pick up (list, book, picture) | Shared element transition from its place on the object |
 | Bottom bar | `NavigationBar` inside `AnimatedVisibility` |
-| Settings | Extend the existing `SettingsScreen` |
+| Settings | Extend the existing `SettingsScreen`; a plain screen, no container transform |
 | Toast with undo | `SnackbarHost`, like the existing delete flows |
 | Texts | `strings.xml`, `values-en` for English |
 
@@ -649,18 +660,25 @@ Adding a library needs explicit approval (see `AGENTS.md`). The spike in [Road t
 
 **Data sketch (Firestore, fits the free Spark plan)**
 
-| Path | Fields | Written by |
+Every feature has a place. The full table with fields and limits is in [REBUILD.md](REBUILD.md#where-the-data-lives-in-firestore).
+
+| Feature | Path under `spaces/{id}` | Written by |
 | --- | --- | --- |
-| `spaces/{id}/presence/{uid}` | `state`, `until`, `updatedAt` | only that user |
-| `spaces/{id}/room/current` | `items.{itemId}` = `{form, color, material, …details, pos, rot}`, `view`, `twoSkies`, `pet`, `lights`, `season`, `frames` | both, merged per item field |
-| `spaces/{id}/room/current.looks.{uid}` | `cut`, `hair`, `skin`, `outfit`, `top`, `pants`, `glasses`, `hat`, `scarf`, `earrings` | both |
-| `spaces/{id}/room/presets/{presetId}` | `name`, `items` | both |
-| `spaces/{id}/gestures/{gestureId}` | `type`, `from`, `createdAt` | sender |
-| `spaces/{id}/memories/{id}` (exists) | plus optional `place` = `{name, lat, lng}` | both |
-| `spaces/{id}/wishPlaces/{placeId}` | `name`, `lat`, `lng`, `from` | both |
-| `spaces/{id}/suitcase/current` | `packed`, `wishes` | the traveller packs, the other adds wishes |
-| `spaces/{id}/plant/current` | `level`, `wateredAt` | both |
-| `spaces/{id}/parcels/{parcelId}` | `label`, `text`, `from`, `opensAt`, `openedAt` | sender; receiver sets `openedAt` |
+| States | `presence/{uid}` (`state`, `until`, **no time of the change**) | only that user |
+| Decorating, figures, window, frames | `room/current`, merged field by field; `presets/{presetId}` | both |
+| Moments, map, backs of the pictures | `memories/{id}` (exists) plus `place`, `lines.{uid}`, `hearts` | both, a line only by its author |
+| Notes on the fridge | `notes/{id}` (exists) plus its place on the door; `settings/fridge` for the word and the next meal | both |
+| Visit, wishes, hours awake | `reunion/current` (exists), `visits/{id}`, `settings/rhythm` | both; hours only your own |
+| Letters with enclosures and airmail | `letters/{id}`, `visibleFrom` is tomorrow for airmail | sender |
+| Gestures, ping, knock, gifts, traces | `gestures/{id}` | sender; the receiver deletes it once it was played |
+| Question of the day, our book, slips | `questions/{day}/answers/{uid}` and `slips/{uid}`; the rules keep the partner's answer locked until yours exists | only that user |
+| Dates, matches, stubs, wish places | `dates/{ideaId}` | own vote; both |
+| Suitcase, tags | `suitcase/current` | the traveller packs, the other adds wishes |
+| Plant and pressed blossoms | `plant/current` | both, in a transaction |
+| Parcels, time capsules | `parcels/{id}`; the text of a capsule is readable only from its day on | sender |
+| Breath on the glass | `breath/{uid}` with its day | only that user |
+
+Computed on the device and never stored: moon, night on the map, days, milestones, what lies in the suitcase, stamps and souvenirs.
 
 Notes, moments, reunion and names already exist in the app. Device-only settings (theme, accent, surface tint, bar, icons, highlight, animations, graphics, haptics, sounds, left-handed) belong in DataStore. **Invisible** should be done on the sender's device by writing `weg`, so the server never holds the real state. New collections need matching rules in `firebase/firestore.rules`.
 
@@ -743,7 +761,6 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | Place from the photo | Suggests where a moment was, after asking | M |
 | While you were away | The hug or poke you missed is played again when you come back | M |
 | Both tap | Both touch the same object at the same time, something special happens | M |
-| Souvenir shelf | Every visit and milestone leaves an object; the natural next step after the visit day | M |
 | Voice note on the side table | Hear the voice, not only read | M |
 | Fridge drawings | Sketch directly on a note | M |
 | Draw your own poster | A personal picture for the empty wall | M |
@@ -766,9 +783,18 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | High-contrast room | Strong outlines, no glow, flat colours for low vision | S |
 | Breathe together | Both hold the lamp at the same time: a shared one-minute breathing animation | M |
 | Seasons from both places | Opt-out decor for both locales (Advent in Erfurt, Thanksgiving in New York) | S |
-| The way home | After a visit the suitcase stands by the door again and Mila leaves something on the sofa | S |
 | Postcards | A pin on the map can be sent as a postcard and lands with the letters | M |
 | Gentle weekly check-in | *Wie geht's uns?* on the sofa, private until both have answered | M |
+| Advent calendar for each other | 24 doors by the window, each of you fills twelve; a door opens only on its day | M |
+| **Weiße Fahne** | After an argument, a small peace sign on the table. No words needed, and no count of who put it there first | S |
+| Secret drawer | A drawer in the cabinet that opens when both type the same word | S |
+| Recipe box | Your dishes as cards by the stove; the next cooking date takes its ingredients from there | M |
+| Knocking before a call | „Hast du kurz Zeit?“ as a knock on the door, answered with *jetzt*, *später* or nothing at all | S |
+| One shared candle | Light it together: for an hour both rooms dim | S |
+| Shelf of firsts | First trip, first snow, first burnt cake: small things that tell a story | M |
+| *Stadt, Land, Wir* | The old pen-and-paper game with categories that only you two know | M |
+| Globe of dreams | Turn it and mark places you dream about, without a plan | M |
+| **Umzug** | When you move in together the countdown ends, you pack the room into boxes, and it stays as a memory | L |
 
 ### A map in the app
 
@@ -795,7 +821,7 @@ The prototype shows how it should feel ([Moments on a map](#moments-on-a-map)). 
 | 2 | Manual presence with a simple room in Android | Highest value, smallest slice |
 | 3 | Moments on a map in the app | The prototype and the privacy rules are ready; works without the room |
 | 4 | Live co-decorating | Needed once the room is shared for real |
-| 5 | Souvenir shelf, then other rituals | One at a time |
+| 5 | One small ritual (*Weiße Fahne* or the shared candle), then others | One at a time; both are small and need no new data |
 
 ## Privacy
 
@@ -830,7 +856,7 @@ Not done yet: a test with a real screen reader (TalkBack, VoiceOver). In the app
 
 - The partner is simulated; answers and scores are fixed sample values.
 - No accounts, no sync, no notifications.
-- Gifts on the table and the letter left in the room are gone after a reload; states, room, saved rooms, lists, moments, places, wishes, drafts and settings are kept.
+- Gifts on the table and the envelope lying in the room are gone after a reload; sent letters stay in the bundle, and states, room, saved rooms, lists, moments, places, wishes, drafts and settings are kept.
 - Moment pictures are drawn scenes, not photo uploads.
 - The map is a simplified outline without streets or search; *Meinen Standort nehmen* is simulated.
 - Mila's packing list is fixed; dates of the sample moments are counted back from today.
@@ -845,8 +871,11 @@ Not done yet: a test with a real screen reader (TalkBack, VoiceOver). In the app
 | --- | --- |
 | `index.html` | The whole prototype: styles, data and texts, 3D scene, UI, apps, settings |
 | `lib/three.min.js` | Local copy of three.js |
-| `screenshots/` | Images used in this README (540 px wide) |
+| `screenshots/` | Images used in the documents (540 px wide; film strips and form sheets are wider) |
+| `FEATURES.md`, `REBUILD.md` | Feature book and building manual, written by hand |
+| `REFERENCE.md` | Values and texts, generated from `index.html` |
 | `tools/shots.mjs` | Screenshot and smoke check script (not served) |
+| `tools/docs.mjs` | Writes `REFERENCE.md` and checks all documents (not served, needs only Node) |
 
 The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Keep the prototype in those two files, or update the Dockerfile together with a split.
 
@@ -867,7 +896,7 @@ The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Ke
 | `#besuchstag` | Preview of the visit day |
 | `#fenster`, `#sperrbildschirm`, `#widgets` | Window view, lock screen, widgets |
 
-- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `state()`, `station()` (state of the open close-up, for the checks).
+- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `photo()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `sun(time)`, `moon(time)`, `state()`, `tab()`, `station()` (state of the open close-up, for the checks).
 - **Checks and screenshots** (Playwright; a global install is used if the repository has none):
 
 ```
@@ -880,6 +909,9 @@ node docs/mockup3d/tools/shots.mjs --check map  # only the checks with "map" in 
 node docs/mockup3d/tools/shots.mjs              # retakes all screenshots (540 px wide)
 node docs/mockup3d/tools/shots.mjs room letter  # retakes only these
 node docs/mockup3d/tools/shots.mjs --strip      # films the close-ups with a hand-stepped clock
+node docs/mockup3d/tools/shots.mjs --forms      # two sheets with every form of every piece
+node docs/mockup3d/tools/docs.mjs               # writes REFERENCE.md from index.html
+node docs/mockup3d/tools/docs.mjs --check       # do the documents still fit the prototype?
 ```
 
-Run `--check` before every push to `main` that touches `docs/mockup3d/` (it redeploys the live demo), and retake the screenshots of screens that changed visibly.
+Run both checks before every push to `main` that touches `docs/mockup3d/` (it redeploys the live demo). **Documents and screenshots change in the same commit as the prototype**; which document is for what stands in [REBUILD.md](REBUILD.md#keeping-the-documents-up-to-date).
