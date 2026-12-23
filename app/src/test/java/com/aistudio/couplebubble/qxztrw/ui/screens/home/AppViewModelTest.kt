@@ -127,7 +127,9 @@ class AppViewModelTest {
             CoupleSpace(id = "space_1", partner1Id = "uid_mia", partner2Id = "uid_leo", userUids = listOf("uid_mia", "uid_leo"), isActive = true),
             UserProfile(uid = "uid_mia")
         )
-        val app = CoupleTestApp(this, repository)
+        // Fixed day before the reunion: once it is over, the dashboard deletes it by itself
+        val today = Clock.fixed(Instant.parse("2026-10-14T10:00:00Z"), ZoneOffset.UTC)
+        val app = CoupleTestApp(this, repository, clock = today)
         runCurrent()
 
         app.reunions.saveReunionDates("space_1", LocalDate.of(2026, 11, 6), LocalDate.of(2026, 11, 8), LocalDate.of(2026, 10, 14))
