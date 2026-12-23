@@ -64,7 +64,7 @@ Because it plays both roles, every feature carries a **status** ([Feature status
 - An object is used where it stands: the camera flies up to it until it fills the screen, and its own surface becomes the interface. All 17 places work this way; no panel slides in from an edge. Nothing blocks: one tap skips.
 - The room belongs to both; the look of the interface belongs to each device.
 
-**What was built.** A one-file prototype of about 370 KB: a lit, rotatable room with two walking figures, a door, nine states, 24 apps with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
+**What was built.** A one-file prototype of about 470 KB: a lit, rotatable room with two walking figures, a door, nine states, 24 apps with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
 
 ## Feature status
 
@@ -103,7 +103,6 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Our book and notes between its pages | `Konzept` | Every answered question of the day is kept with both answers (`book`); a note belongs to a page (`slips`) and says nothing about whether it was found |
 | Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
 | Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
-| Souvenir shelf | `Konzept` | The day count stays `App`. Past visits (`visits`) become snow globes, milestones a heart, blocks and cakes; both come from dates, nothing is collected or lost |
 | Puzzle from a moment | `Konzept` | Twelve pieces, each of you holds six; the partner’s moves are simulated |
 | Pinboard extras: thread on a match, time filter, your own card, ticket stubs | `Konzept` | Own cards (`own`), agreed dates (`plan`) and stubs (`stubs`) are kept; a stub opens the form for a new moment |
 | Day and night on the map, thread through your story | `Konzept` | The sun’s position is calculated from the clock (checked against solstices and equinox); nothing about the two of you is derived from it |
@@ -263,6 +262,28 @@ More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots
 | --- | --- | --- | --- |
 | <img src="screenshots/quiz.png" width="190" alt="Four question books and our own book on the shelf"> | <img src="screenshots/games.png" width="190" alt="Slate, console, memory deck and drawing pad on the table"> | <img src="screenshots/parcel.png" width="190" alt="An opened parcel with its note"> | <img src="screenshots/morning.png" width="190" alt="A note leaning on the sofa pillow"> |
 
+**Inside the close-ups:**
+
+| Fridge, opened | Magnet letters | Bundle of letters | Enclose something |
+|---|---|---|---|
+| <img src="screenshots/fridge-inside.png" width="190" alt="The open fridge with the shelf for the next meal"> | <img src="screenshots/fridge-word.png" width="190" alt="A word made of magnet letters on the door"> | <img src="screenshots/letter-bundle.png" width="190" alt="Old letters in a bundle"> | <img src="screenshots/letter-enclose.png" width="190" alt="Photos and a pressed flower to enclose"> |
+
+| Month sheet | Awake at the same time | Back of a photo | Slide night |
+|---|---|---|---|
+| <img src="screenshots/calendar-month.png" width="190" alt="A month sheet with the visit circled"> | <img src="screenshots/calendar-awake.png" width="190" alt="Two bars showing when both are awake"> | <img src="screenshots/moment-back.png" width="190" alt="The back of a photo with a line from each"> | <img src="screenshots/slide-night.png" width="190" alt="A photo projected in the dark room"> |
+
+| Our book | Puzzle | Agreed dates | Thread and night side |
+|---|---|---|---|
+| <img src="screenshots/our-book.png" width="190" alt="An open book with both answers"> | <img src="screenshots/puzzle.png" width="190" alt="A puzzle of a shared moment"> | <img src="screenshots/dates-agreed.png" width="190" alt="Agreed dates with a ticket stub from the last one"> | <img src="screenshots/map-thread.png" width="190" alt="A red thread between the pins, the night side shaded"> |
+
+| Boarding pass | Souvenir | The same moon | Breath on the glass |
+|---|---|---|---|
+| <img src="screenshots/boarding-pass.png" width="190" alt="A boarding pass for the visit"> | <img src="screenshots/souvenir.png" width="190" alt="A souvenir from the cabinet with its story"> | <img src="screenshots/window-moon.png" width="190" alt="Tonight's moon above the city"> | <img src="screenshots/window-breath.png" width="190" alt="A heart drawn on the fogged glass"> |
+
+| Pressing the blossom | Wrapping table | Holding hands | Knocking on the lamp |
+|---|---|---|---|
+| <img src="screenshots/plant-pressed.png" width="190" alt="The picked blossom between two pages"> | <img src="screenshots/wrapping-table.png" width="190" alt="Paper, ribbon and content for a parcel"> | <img src="screenshots/gesture-hands.png" width="190" alt="Both figures hand in hand on the rug"> | <img src="screenshots/ping-knock.png" width="190" alt="The lamp repeats a knocking rhythm"> |
+
 **Walking.** When a state changes or you tap the floor, your figure finds a path around the furniture (a 25 cm grid), swings arms and legs and turns into the direction of travel. A tap on the armchair or the desk lets it sit down there; the cat or dog runs to you. Walking to a spot on the floor is local and never changes the shared status.
 
 Sounds for paper, pages and magnets are synthesised and off by default (*Töne*).
@@ -329,8 +350,9 @@ Coming back, the figure walks in through the door. **Gute Nacht sagen** also pla
 
 Tap your partner's figure or the status line.
 
-- **Umarmen** (hug), **Anlehnen** (lean in), **Stupsen** (poke): both figures act it out for four seconds, hearts rise and the room buttons step aside. Each gesture has its own vibration pattern, so it can be felt without looking.
-- **Etwas dalassen** (leave something): coffee, a flower or a cookie appears on the coffee table, up to three at once. It is a trace your partner finds later.
+- **Umarmen** (hug), **Hand halten** (hold hands), **Anlehnen** (lean in): keep pressing and the gesture lasts until you let go; the camera stays near and hearts rise. A short tap plays it for four seconds. With the keyboard, hold the space bar. How long it was is not shown to anyone.
+- **Stupsen** (poke): a short nudge. Each gesture has its own vibration pattern, so it can be felt without looking.
+- **Etwas dalassen** (leave something): coffee, a flower or a cookie stands on a small tray on the coffee table, up to three at once. It is a trace your partner finds later.
 - If the partner is asleep or away, the message says the gesture waits in the room.
 
 | Gestures and gifts | A hug |
@@ -690,6 +712,7 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | Deep customisation: 19 items with forms, materials, details and any colour, saved rooms, more figure options and skin tones | [Decorating](#decorating-the-room) |
 | Custom accent with contrast clamp, surface tint | [Design system](#design-system) |
 | Tea for two, two skies, morning note, time capsule, own photos in frames, mood cloud, sleeping pet, anniversary decor, room snapshot | [Figure states](#figure-states), [Apps](#apps) |
+| **Inside the close-ups:** open fridge, magnet words, knocking lamp, slide night, month sheet, our own book, old letters, breath on the glass, souvenirs, puzzle, agreed dates, day and night on the map, boarding pass, pressed blossom, wrapping table, holding hands | [Opening things](#opening-things-close-ups) |
 | Guided tour, browser language, status labels, about page, WebGL fallback | [Guided tour](#guided-tour-and-first-start) |
 | Keyboard and screen reader access to the 3D objects | [Accessibility](#accessibility) |
 | Deep links and the screenshot/check script | [Technical notes](#technical-notes) |
@@ -698,7 +721,6 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 
 | Idea | What it adds | Effort |
 | --- | --- | --- |
-| Extras inside the close-ups (phase 3) | What each object could do beyond today's functions, e.g. several lists on the fridge or a box of old letters | L |
 | The room around the close-ups (phase 4) | Light, sounds and small reactions that tie the places together | M |
 | Close-ups on real phones | Speed and touch were only measured on a computer | S |
 | Place from the photo | Suggests where a moment was, after asking | M |
