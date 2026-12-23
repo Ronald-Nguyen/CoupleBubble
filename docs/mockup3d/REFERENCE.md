@@ -187,7 +187,6 @@ In the order the arrow keys visit them. `yaw` and `pitch` are where the camera l
 | `bigText` | `false` |
 | `calm` | `false` |
 | `dock` | `"auto"` |
-| `dockItems` | `["games","dates","photos","us"]` |
 | `icons` | `"tap"` |
 | `hl` | `"glow"` |
 | `anim` | `"full"` |
@@ -219,7 +218,8 @@ In the order the arrow keys visit them. `yaw` and `pitch` are where the camera l
 | What | Values |
 | --- | --- |
 | Vibration in ms (on, off, on …) | `tick` 12; `ok` 18; `hug` 70, 40, 140; `lean` 40, 60, 90; `poke` 18, 70, 18; `ping` 30, 90, 30, 240, 30, 90, 30; `seal` 10, 30, 40; `water` 8, 40, 8, 40, 8 |
-| Bottom bar apps | `games` Spielen / Play, `dates` Dates, `photos` Momente / Moments, `list` Zettel / Notes, `mail` Brief / Letter, `calendar` Treffen / Visit, `us` Wir / Us |
+| Bottom bar: places and their second row | Zimmer / Room: `status` Status, `near` Nähe / Close, `window` Fenster / Window, `plant` Pflanze / Plant; Post: `mail` Brief / Letter, `morning` Morgenzettel / Morning note, `boxes` Päckchen / Parcels; Pläne / Plans: `calendar` Treffen / Visit, `dates` Dates, `list` Zettel / Notes; Erinnern / Memories: `photos` Momente / Moments, `buch` Unser Buch / Our book, `us` Wir / Us; Spielen / Play: `quiz` Fragen / Questions, `games` Spiele / Games |
+| Bottom bar: belongs to another entry | `ping` → `near`, `map` → `photos`, `suitcase` → `calendar` |
 | Greetings and their light | Herz / Heart `#FF5A4D` (warmes Rot / warm red); Gute Nacht / Good night `#3D95E8` (Mondblau / moon blue); Vermisse dich / Miss you `#FF9A3D` (Bernstein / amber); Guten Morgen / Good morning `#FFE36E` (Sonnengelb / sun yellow) |
 | Sample knock in ms | 0, 320, 640, 1300, 1620 |
 | Wrapping paper | Packpapier / Kraft paper `#C49A6C`, Terracotta `#B8441C`, Navy `#1F3A5F`, Tannengrün / Fir green `#2F7F73`, Honiggelb / Honey yellow `#F0C75E` |
@@ -325,7 +325,7 @@ Combine with `&`, for example `#lang=en&brief`.
 
 ## All texts
 
-1145 pairs, grouped by the place they appear, ready for `values/strings.xml` and `values-en/strings.xml`. `{partner}`, `{me}`, `{days}`, `{date}`, `{title}` and other names in braces are filled in while the page runs; `{n}` is a number, and a choice such as `{Moment|Momente}` becomes a plural or two strings. A text made of several parts appears as its parts.
+1140 pairs, grouped by the place they appear, ready for `values/strings.xml` and `values-en/strings.xml`. `{partner}`, `{me}`, `{days}`, `{date}`, `{title}` and other names in braces are filled in while the page runs; `{n}` is a number, and a choice such as `{Moment|Momente}` becomes a plural or two strings. A text made of several parts appears as its parts.
 
 ### Sample data
 
@@ -675,13 +675,16 @@ Combine with `&`, for example `#lang=en&brief`.
 | Tagesfrage | Question of the day |
 | Was würdest du heute gern mit mir essen? | What would you like to eat with me today? |
 | Programme | Apps |
-| Spielen | Play |
-| Dates | Dates |
-| Momente | Moments |
-| Zettel | Notes |
-| Treffen | Visit |
-| Wir | Us |
 | Zimmer | Room |
+| Post | Post |
+| Pläne | Plans |
+| Erinnern | Memories |
+| Spielen | Play |
+| Nähe | Close |
+| Unser Buch | Our book |
+| Morgenzettel | Morning note |
+| Fragen | Questions |
+| Spiele | Games |
 
 ### Names of the objects
 
@@ -1359,13 +1362,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Wir | Us |
 | Tage zusammen | days together |
 | und | and |
-| Nah bei {partner} | Close to {partner} |
 | Zimmer einrichten | Decorate the room |
-| Öffne, wenn … | Open when … |
-| Unsere Pflanze | Our plant |
-| Wiedersehen | Next visit |
-| Unsere Karte | Our map |
-| Zettel | Notes |
 | Sperrbildschirm | Lock screen |
 | Einstellungen | Settings |
 | Rundgang | Tour |
@@ -1487,10 +1484,8 @@ Combine with `&`, for example `#lang=en&brief`.
 | Untere Leiste | Bottom bar |
 | Bei Bedarf | When needed |
 | Immer sichtbar | Always shown |
-| Die Leiste ist im Zimmer ausgeblendet. Sie erscheint, sobald du etwas öffnest oder auf „Programme“ tippst. | The bar stays hidden in the room. It appears once you open something or tap “Apps”. |
+| Die Leiste ist im Zimmer ausgeblendet. Sie erscheint, wenn du auf „Programme“ tippst. | The bar stays hidden in the room. It appears when you tap “Apps”. |
 | Die Leiste bleibt auch im Zimmer sichtbar. | The bar also stays visible in the room. |
-| Programme in der Leiste (höchstens 4) | Apps in the bar (up to 4) |
-| Mehr als 4 passen nicht. Wähle zuerst eins ab. | Only 4 fit. Remove one first. |
 | Darstellung | Appearance |
 | Hell | Light |
 | Dunkel | Dark |

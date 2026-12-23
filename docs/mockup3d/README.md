@@ -190,7 +190,7 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 | Heart lamp | Ping | Send a heart |
 | Window | The view up close, swipe to change it | |
 | Key board by the door | Status | |
-| Cabinet above the door | „Wir“: days together and a drawer for everything | |
+| Cabinet above the door | „Wir“: days together, souvenirs and six drawers | |
 | Note on the pillow (the morning after a good night) | Mila's answer | |
 | Plant | Shared plant | Water it |
 | Parcels | „Öffne, wenn …“ and time capsules | |
@@ -270,7 +270,7 @@ sequenceDiagram
 | **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
 | **Wall map** | It rolls down like a school map | Pan, zoom, play the story (a red thread runs from pin to pin), open a pin, set a place, read the legend. The shaded part is where it is night right now | It rolls up |
 | **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, tie wishes on as luggage tags, open the boarding pass at full size. The side pocket opens only on the visit day; afterwards the case stands packed for the way home | The lid closes |
-| **„Wir“ cabinet** | A brass plate with your days, a shelf of souvenirs and twelve drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; each drawer leads to a place, the previews or the settings | |
+| **„Wir“ cabinet** | A brass plate with your days, a shelf of souvenirs and six drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; the drawers lead to decorating, the previews, the settings, the tour and the about page | |
 | **Plant** | The real plant, one step taller per level | Tilt the can over the pot (or tap the button), the new leaves unroll one by one; from level 6 it blooms, you pick the blossom, press it and enclose it in a letter. It never dies | |
 | **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; shake a sealed one (by hand or with the button) and it rattles and gives one word away; wrap a parcel of your own at the wrapping table; pack a time capsule | |
 | **Window** | The pane fills the screen | Swipe through the views or split it into two skies. **Breathe on the glass** and draw with a finger, it stays until tomorrow. **Derselbe Mond** shows tonight's true moon phase | |
@@ -321,16 +321,22 @@ The bar is **hidden in the room by default**, so the room gets the space.
 | Situation | "When needed" (default) | "Always shown" |
 | --- | --- | --- |
 | Looking at the room | hidden, a *Programme* button is shown | visible |
-| Tapped *Programme* | slides up; tapping the room hides it | visible |
+| Tapped *Programme* | slides up with its second row; tapping the room hides it | visible; the second row comes with a tap on a place |
 | Settings or *Über diesen Prototyp* are open | visible | visible |
 | A close-up is open | hidden; the round button at the top right shows it | visible |
 | Decorating | hidden | hidden |
 
-The bar always starts with **Zimmer**, followed by up to four apps of your choice out of *Spielen, Dates, Momente, Zettel, Brief, Treffen, Wir* (default: Spielen, Dates, Momente, Wir). **Swiping sideways in a close-up** flies to the next one in the same order; swiping down from the top edge or pinching goes back to the room.
+The bar has **five fixed places**, and a second row shows what belongs to the chosen one. Everything is two taps away:
 
-| Hidden (default) | Shown on demand | Always shown, English |
-| --- | --- | --- |
-| <img src="screenshots/room.png" width="250" alt="Room without bottom bar"> | <img src="screenshots/room-bar.png" width="250" alt="Bottom bar opened with the Programme button"> | <img src="screenshots/room-en-bar-always.png" width="250" alt="English room with permanent bottom bar"> |
+| Zimmer | Post | Pläne | Erinnern | Spielen |
+| --- | --- | --- | --- | --- |
+| Status, Nähe, Fenster, Pflanze | Brief, Morgenzettel (when one waits), Päckchen | Treffen, Dates, Zettel | Momente, Unser Buch, Wir | Fragen, Spiele |
+
+The lamp belongs to *Nähe*, the map to *Momente*, the suitcase to *Treffen*. **Swiping sideways in a close-up** goes through the same row; swiping down from the top edge or pinching goes back to the room. Details: [FEATURES.md](FEATURES.md#bottom-bar).
+
+| Hidden (default) | Shown on demand | In a close-up | Always shown, English |
+| --- | --- | --- | --- |
+| <img src="screenshots/room.png" width="250" alt="Room without bottom bar"> | <img src="screenshots/room-bar.png" width="250" alt="Bottom bar opened with the Programme button"> | <img src="screenshots/bar-plans.png" width="250" alt="The second row of Pläne in the calendar"> | <img src="screenshots/room-en-bar-always.png" width="250" alt="English room with permanent bottom bar"> |
 
 ## Figure states
 
@@ -722,7 +728,7 @@ These still need an answer before a feature can become `Geplant`:
 
 ## Ideas
 
-**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [Improvements](#improvements-after-the-review-of-2026-12-23) · [Five places](#proposal-five-places-instead-of-17-apps) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
+**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [Improvements](#improvements-after-the-review-of-2026-12-23) · [Connecting the apps](#connecting-the-apps) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
 
 Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large. Everything here is `Konzept` until it passes the gate in `AGENTS.md`.
 
@@ -735,6 +741,7 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | Walking figures with paths around furniture, arrival poses, partner reactions, tap the floor to walk | [Opening things](#opening-things-close-ups) |
 | An opening effect for every object, skippable; *Animationen: Voll / Kurz / Aus* | [Opening things](#opening-things-close-ups) |
 | Pinch, two-finger pan, double tap to reset, swipe down and sideways, 48 px targets | [The room](#the-room), [Bottom bar](#bottom-bar) |
+| Bottom bar with five places and a second row, nothing to pick | [Bottom bar](#bottom-bar) |
 | Furniture collision, snapping and undo | [Decorating](#decorating-the-room) |
 | Long press quick actions, one-time gesture hints | [The room](#the-room) |
 | Icons always / on touch / off; glow, outline, floor ring; a long press on the floor shows everything | [The room](#the-room) |
@@ -787,25 +794,9 @@ Found by looking at the finished prototype again (all close-ups, day and night, 
 | **German names everywhere** | *This or That* is still English on the spine and in the game: *Dies oder das* | S |
 | **Room for more code** | `index.html` is 5 KB below its limit of 480 KB. Remove unused code or raise the limit before the next large feature | S |
 
-### Proposal: five places instead of 17 apps
+### Connecting the apps
 
-Status: proposed on 2026-12-23, not built. The bar holds four of only seven apps, the other ten places can be reached only on their object or through the cabinet *Wir*, and 17 places are many to remember. **No object leaves the room**; only the ways in are ordered.
-
-<img src="screenshots/ideas/bar-five-places.png" width="760" alt="Sketch: the bar with Zimmer, Post, Pläne, Erinnern, Spielen and a second row with the things of the chosen place">
-
-**The bar** has five fixed places. A tap opens the place, a second row above shows what belongs to it. Everything is two taps away, nothing has to be chosen, and the setting *Programme in der Leiste (höchstens 4)* goes. Swiping sideways stays inside the row. In a close-up the bar shows only when it is called, as today, and the surface moves up so nothing is covered.
-
-| Place | In the second row | Merged into it |
-| --- | --- | --- |
-| **Zimmer** | Status, Nähe, Fenster, Pflanze | *Anpingen* joins *Nähe*: if your partner is in the room you hold hands, if not the lamp carries it |
-| **Post** | Brief, Päckchen | The morning note is a letter that arrives when you wake |
-| **Pläne** | Treffen, Dates, Zettel | The suitcase belongs to the visit |
-| **Erinnern** | Momente, Unser Buch | The map stays a view of the moments; the cabinet *Wir* keeps souvenirs and days together and opens beside the book, its twelve drawer links go |
-| **Spielen** | Fragen, Spiele | *Tagesfrage* stands first |
-
-17 places become 13 entries: 4 + 2 + 3 + 2 + 2. Lock screen, widgets, tour and about move to the settings.
-
-**New things that connect the others**
+The 17 close-ups are ordered into five places since 2026-12-23 ([Bottom bar](#bottom-bar)). No object left the room. Next come things that lead from one place to another.
 
 | Idea | What it connects | Effort |
 | --- | --- | --- |
@@ -814,7 +805,7 @@ Status: proposed on 2026-12-23, not built. The bar holds four of only seven apps
 | **Unser Buch collects** | Answers, letters, pressed blossoms, boarding passes: on each of them a quiet *Ins Buch kleben*. Nothing is collected by itself | M |
 | **Duel leads to a date** | Whoever loses the weekly duel gets three date cards to choose from | S |
 
-**Considered and rejected:** a scrolling bar with all 17 (hides what is behind the edge), a grid of all apps (looks like any phone and makes the room superfluous).
+**Considered and rejected for the bar:** a scrolling bar with all 17 (hides what is behind the edge), a grid of all apps (looks like any phone and makes the room superfluous).
 
 ### New ideas
 

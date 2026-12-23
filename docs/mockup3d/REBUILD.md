@@ -315,7 +315,7 @@ stateDiagram-v2
     Flying --> Flying: other target, or back
     Open --> InHand: take one thing (320 ms)
     InHand --> Open: put back (220 ms)
-    Open --> Flying: swipe sideways to the next object
+    Open --> Flying: swipe sideways to the next object of the place
     Open --> Returning: back
     Returning --> Room: camera at the angle you had
 ```
@@ -395,7 +395,7 @@ Widths and screen centres are in the [reference](REFERENCE.md#close-ups). Number
 | Long press | 520 ms without moving |
 | Double tap | Within 320 ms: reset the camera |
 | Pinch in a close-up | Below .72 of the start: one step back |
-| Swipe in a close-up | From the edge (top 150, sides 20, bottom 85 px) down more than 90 px: back. Sideways more than 90 px and twice as far as down: next object |
+| Swipe in a close-up | From the edge (top 150, sides 20, bottom 85 px) down more than 90 px: back. Sideways more than 90 px and twice as far as down: next object of the same place in the bottom bar |
 | Drag a note | From 8 px |
 | Tear a page | 70 px |
 | Swipe a date card, a picture | 60 px |
@@ -411,8 +411,8 @@ One screen, no navigation graph. Back always does the first of these that applie
 2. leave photo mode
 3. close an overlay (lock screen, widgets, introduction)
 4. put back what is in your hand
-5. leave the close-up or the page
-6. close the bottom bar
+5. close the bottom bar or its second row
+6. leave the close-up or the page
 7. leave decorating
 8. leave the app
 

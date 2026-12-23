@@ -77,7 +77,7 @@ Every app and view with its id. The id opens it in the test hook (`cb.open('mail
 | `photos` | Moments as grid, map, timeline; slide night | Picture frames | mixed | [Moments](#picture-wall-moments) |
 | `map` | Moments and wish places on a map | Wall map | Konzept | [Map](#wall-map) |
 | `suitcase` | What the partner packs, tags, boarding pass | By the door | Konzept | [Suitcase](#suitcase) |
-| `us` | Days together, souvenirs, twelve drawers | Cabinet above the door | mixed | [Cabinet](#cabinet-wir) |
+| `us` | Days together, souvenirs, six drawers | Cabinet above the door | mixed | [Cabinet](#cabinet-wir) |
 | `plant` | Water together, pick and press the blossom | Plant | Konzept | [Plant](#plant) |
 | `boxes` | „Öffne, wenn …“, own parcels, time capsules | Parcels on the floor | Konzept | [Parcels](#parcels-and-time-capsules) |
 | `window` | Views, two skies, moon, breath on the glass | Window | Konzept | [Window](#window) |
@@ -250,7 +250,7 @@ What your partner left **on purpose** stays in the room until you were there: on
 | Buttons at the top | Left: *Zimmer*, or the object's name while you hold something. Right: a round button that brings the bottom bar |
 | Skip | A tap during the flight finishes it at once. Tapping another target changes course in mid-air |
 | Back | Button, Escape or system back, pinch in, or a swipe of more than 90 px from the edge of the screen |
-| Sideways | A swipe of more than 90 px flies on to the next object of the bottom bar |
+| Sideways | A swipe of more than 90 px flies on to the next object of the same place in the [bottom bar](#bottom-bar) |
 | Typing | Fields rise above the on-screen keyboard; drafts survive closing and reloading |
 | Your furniture | Works with every form, colour, rotation and position; whatever stands in the way fades out for as long as you are there |
 | *Animationen* | *Voll* 540 ms · *Kurz* 250 ms · *Aus* or reduced motion: a 150 ms fade without flight |
@@ -608,7 +608,7 @@ It plays **once by itself** when you open the room on the day, and any time as a
 
 - **Brass plate:** both avatars, your days together as a large number, both names.
 - **Souvenirs:** a snow globe for each visit with its place inside; a heart (day 1), a wooden cube with the number (day 100, 500, 1000) or a cake (each year) for the milestones. Take one in your hand: date, day number, and a moment from around that day (±3 days) to jump to.
-- **Twelve drawers:** close to Mila, decorate, parcels, plant, next visit, map, notes, lock screen, widgets, settings, tour, about.
+- **Six drawers** for what has no place in the bottom bar: decorate, lock screen, widgets, settings, tour, about.
 
 **Saved:** `visits`; milestones follow from the first day.
 
@@ -739,13 +739,28 @@ All controls disappear, a postcard frame lies over the room. Turn and zoom until
 
 **Status:** Konzept.
 
-| Opened with „Programme“ | Always shown |
+| Opened with „Programme“ | In a close-up | *Memories* open, dark | Always shown |
+| --- | --- | --- | --- |
+| <img src="screenshots/room-bar.png" width="200" alt="Bar with the second row of Zimmer"> | <img src="screenshots/bar-plans.png" width="200" alt="Calendar with the second row of Pläne"> | <img src="screenshots/bar-memories.png" width="200" alt="Second row Moments, Our book, Us"> | <img src="screenshots/room-en-bar-always.png" width="200" alt="Always shown"> |
+
+Five fixed places. A second row above them shows what belongs to the chosen place, so everything is two taps away and nothing has to be picked in the settings.
+
+| Place | Second row |
 | --- | --- |
-| <img src="screenshots/room-bar.png" width="250" alt="Opened with „Programme“"> | <img src="screenshots/room-en-bar-always.png" width="250" alt="Always shown"> |
+| **Zimmer** | Status · Nähe · Fenster · Pflanze |
+| **Post** | Brief · Morgenzettel (only while one is waiting) · Päckchen |
+| **Pläne** | Treffen · Dates · Zettel |
+| **Erinnern** | Momente · Unser Buch · Wir |
+| **Spielen** | Fragen · Spiele |
 
-Hidden in the room by default (*Bei Bedarf*); *Programme* slides it up, a tap on the room hides it. *Immer sichtbar* keeps it. First comes *Zimmer*, then up to **four of seven** apps: Spielen, Dates, Momente, Zettel, Brief, Treffen, Wir. The same order is used for swiping sideways between close-ups. In a close-up the round button at the top right shows it.
+- **Shown:** hidden by default (*Bei Bedarf*). *Programme* in the room or the round button in a close-up slides it up, with the second row of where you are. *Immer sichtbar* keeps the five places; the second row comes with a tap on one.
+- **Choosing:** a tap on a place only changes the second row, a tap in the second row flies there and the bar makes way. *Zimmer* in a close-up goes back to the room and shows its row.
+- **Nähe** goes to the sofa. If Mila is *Weg* or *Unterwegs*, it goes to the lamp, because a ping is what is possible then. *Anpingen* also stays as the large button under the room.
+- **Belongs to another entry:** the lamp to *Nähe*, the map to *Momente*, the suitcase to *Treffen*. That entry is marked while you are there.
+- **Swiping sideways** in a close-up goes through the same second row and starts again at its end.
+- **Closing:** tap beside it or press Escape; an open close-up stays open.
 
-**Saved:** `set.dock`, `set.dockItems`.
+**Saved:** `set.dock`. Older data may still hold `set.dockItems`; it is ignored.
 
 ## Settings
 
@@ -759,7 +774,6 @@ Hidden in the room by default (*Bei Bedarf*); *Programme* slides it up, a tap on
 | --- | --- | --- | --- |
 | Language | Sprache | `lang` | Deutsch, English; **browser** (`langSet` notes that you chose) |
 | Bottom bar | Anzeige | `dock` | **Bei Bedarf**, Immer |
-| | Programme in der Leiste | `dockItems` | up to 4 of 7; **Spielen, Dates, Momente, Wir** |
 | Appearance | Design | `theme` | **System**, Hell, Dunkel |
 | | Akzentfarbe | `accent`, `accentHex` | **Terracotta**, from the room (sofa colour), own colour. Lightness is corrected until text keeps 4.5 : 1 |
 | | Flächen zum Zimmer tönen | `tint` | **off** |
