@@ -722,7 +722,7 @@ These still need an answer before a feature can become `Geplant`:
 
 ## Ideas
 
-**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
+**In this section:** [Built in the prototype](#built-in-the-prototype) · [Still open](#still-open) · [Improvements](#improvements-after-the-review-of-2026-12-23) · [New ideas](#new-ideas) · [A map in the app](#a-map-in-the-app) · [Suggested order](#suggested-order)
 
 Effort is for this prototype and the Android app together: **S** small, **M** medium, **L** large. Everything here is `Konzept` until it passes the gate in `AGENTS.md`.
 
@@ -771,6 +771,21 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 | Watch tile | Partner state and a ping on the wrist | L |
 
 **Considered and rejected:** music player (removed), automatic presence from phone sensors or location, "last seen" times and read receipts, paid pet food, streaks that break.
+
+### Improvements after the review of 2026-12-23
+
+Found by looking at the finished prototype again (all close-ups, day and night, light and dark), most valuable first:
+
+| Improvement | What was seen, what it adds | Effort |
+| --- | --- | --- |
+| **Two phones, one room** | Only Noah's side can be seen today. From 1024 px, Noah's phone stands left and Mila's right: a ping on one lights the lamp on the other. On a phone, a button changes sides. Shows the idea without a word of explanation | L |
+| **The room follows the clock** | At 22:30 the room is as bright as at noon, also in the dark theme. Light and lamps follow your own time, the window follows the partner's; day, evening and night stay as a choice by hand | S |
+| **A closer first look** | The room fills under half of its area and the figures are tiny. Start closer to the sofa, pull back once, let the empty space above and below go | S |
+| **Real handwriting** | Letters use the device's serif font and look different on every phone. A small stroke alphabet drawn on the canvas, one hand for each of you | M |
+| **Calmer concept marks** | Some close-ups carry two or three marks. One per close-up on the title, details in *Über den Prototyp* (needs a change of the status rule in `AGENTS.md`) | S |
+| **Quieter morning note** | The note is half empty and floats before plain surfaces. Show more of the table: the cup, the light of the morning | S |
+| **German names everywhere** | *This or That* is still English on the spine and in the game: *Dies oder das* | S |
+| **Room for more code** | `index.html` is 5 KB below its limit of 480 KB. Remove unused code or raise the limit before the next large feature | S |
 
 ### New ideas
 
