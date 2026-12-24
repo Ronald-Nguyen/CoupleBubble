@@ -20,7 +20,7 @@ The complete feature book of the prototype, one chapter per place in the room, w
 3. [The room](#the-room): screen, camera, objects, news, traces, light
 4. [Figures and states](#figures-and-states)
 5. [How every close-up behaves](#how-every-close-up-behaves)
-6. [Key board: status](#key-board-status)
+6. [Status: what are you up to](#status-what-are-you-up-to)
 7. [Close to your partner](#close-to-your-partner)
 8. [Lamp: ping and knock](#lamp-ping-and-knock)
 9. [Letter](#letter)
@@ -28,21 +28,21 @@ The complete feature book of the prototype, one chapter per place in the room, w
 11. [Calendar: next visit](#calendar-next-visit)
 12. [Cycle calendar](#cycle-calendar)
 13. [Good night and morning note](#good-night-and-morning-note)
-14. [Table: games](#table-games)
+14. [Games box](#games-box)
 15. [Shelf: questions and our book](#shelf-questions-and-our-book)
-16. [Pinboard: dates](#pinboard-dates)
+16. [Dates](#dates)
 17. [Picture wall: moments](#picture-wall-moments)
-18. [Wall map](#wall-map)
+18. [Map](#map)
 19. [Suitcase](#suitcase)
 20. [Visit day and the days after](#visit-day-and-the-days-after)
-21. [Cabinet: „Wir“](#cabinet-wir)
+21. [„Wir“: days and souvenirs](#wir-days-and-souvenirs)
 22. [Plant](#plant)
 23. [Parcels and time capsules](#parcels-and-time-capsules)
 24. [Window](#window)
 25. [Pet, armchair, desk](#pet-armchair-desk)
 26. [Decorating](#decorating)
 27. [Photo mode](#photo-mode)
-28. [Bottom bar](#bottom-bar)
+28. [Bottom row](#bottom-row)
 29. [Settings](#settings)
 30. [About page](#about-page)
 31. [Lock screen and widgets](#lock-screen-and-widgets)
@@ -53,38 +53,50 @@ The complete feature book of the prototype, one chapter per place in the room, w
 
 ## Feature index
 
+Seven places in the room hold everything:
+
+| Place | Name in the room | Holds |
+| --- | --- | --- |
+| **Fridge** | *Planen* | Notes, next visit, dates, suitcase, cycle, magnet letters, the next meal |
+| **Picture wall** | *Momente* | Moments as grid, map and timeline, slide night, „Wir“ with souvenirs, our book |
+| **Shelf** | *Fragen & Spiele* | Question of the day, three quizzes, games box |
+| **Side table** | *Post* | Letters, parcels, time capsules, morning note |
+| **Lamp** | *Anpingen* | Ping, knock |
+| **Window** | *Fenster* | Views, moon, breath on the glass; the plant stands below |
+| **The two figures** | their names | You: status. Your partner: closeness and gifts |
+
 Every app and view with its id. The id opens it in the test hook (`cb.open('mail')`) and as a deep link (`#mail`, German aliases are in the [reference](REFERENCE.md#deep-links)).
 
 | Id | Feature | Where in the room | Status | Chapter |
 | --- | --- | --- | --- | --- |
-| `status` | Set your state, duration, invisible, good night | Key board by the door | Konzept | [Key board](#key-board-status) |
-| `near` | Hug, hold hands, lean in, poke, gifts | The two figures | Konzept | [Close](#close-to-your-partner) |
+| `status` | Set your state, duration, invisible, good night | Your own figure | Konzept | [Status](#status-what-are-you-up-to) |
+| `near` | Hug, hold hands, lean in, poke, gifts | Your partner’s figure | Konzept | [Close](#close-to-your-partner) |
 | `ping` | Send a greeting as light, knock a rhythm | Lamp | Konzept | [Lamp](#lamp-ping-and-knock) |
 | `mail` | Read, answer, keep letters | Side table | Konzept | [Letter](#letter) |
 | `list` | Shared notes; letter magnets and looking inside | Fridge | mixed | [Fridge](#fridge-notes-word-next-meal) |
-| `calendar` | Next visit, month page, wishes, hours awake | Wall calendar | mixed | [Calendar](#calendar-next-visit) |
-| `cycle` | Cycle calendar: entries, prediction, review, sharing | Paper behind the wall calendar | Konzept | [Cycle calendar](#cycle-calendar) |
+| `calendar` | Next visit, month page, wishes, hours awake | Small calendar on the fridge | mixed | [Calendar](#calendar-next-visit) |
+| `cycle` | Cycle calendar: entries, prediction, review, sharing | Note on the fridge | Konzept | [Cycle calendar](#cycle-calendar) |
 | `morning` | Your partner's answer to your good night | Pillow on the sofa | Konzept | [Morning note](#good-night-and-morning-note) |
-| `games` | Weekly duel and the way to all games | Coffee table | Konzept | [Table](#table-games) |
-| `memory` | Memory, six pairs | Coffee table | Konzept | [Table](#memory) |
-| `doodle` | Draw a word, the partner guesses | Coffee table | Konzept | [Table](#doodle) |
-| `games` (puzzle) | Puzzle from one of your moments | Coffee table | Konzept | [Table](#puzzle) |
-| `quiz` | Five books | Bookshelf | Konzept | [Shelf](#shelf-questions-and-our-book) |
-| `daily` | Question of the day | Book, and the row below the room | Konzept | [Shelf](#question-of-the-day) |
-| `tot` | This or That | Book | Konzept | [Shelf](#this-or-that) |
+| `games` | Weekly duel and all games | Games box on the shelf, or the coffee table | Konzept | [Games](#games-box) |
+| `memory` | Memory, six pairs | Games box | Konzept | [Games](#memory) |
+| `doodle` | Draw a word, the partner guesses | Games box | Konzept | [Games](#doodle) |
+| `games` (puzzle) | Puzzle from one of your moments | Games box | Konzept | [Games](#puzzle) |
+| `quiz` | Four question books and the games box | Bookshelf | Konzept | [Shelf](#shelf-questions-and-our-book) |
+| `daily` | Question of the day | Book, and *Tagesfrage* in the bottom row | Konzept | [Shelf](#question-of-the-day) |
+| `tot` | Dies oder das | Book | Konzept | [Shelf](#dies-oder-das) |
 | `know` | How well do you know your partner? | Book | Konzept | [Shelf](#how-well-do-you-know-mila) |
 | `who` | Who is more likely …? | Book | Konzept | [Shelf](#who-is-more-likely) |
-| `buch` | Our book with every answered question | Book | Konzept | [Shelf](#our-book) |
-| `dates` | Date ideas, matches, agreed dates, stubs | Pinboard | Konzept | [Pinboard](#pinboard-dates) |
+| `buch` | Our book with every answered question | Picture wall, on „Wir“ | Konzept | [Shelf](#our-book) |
+| `dates` | Date ideas, matches, agreed dates, stubs | Small pinboard on the fridge | Konzept | [Dates](#dates) |
 | `photos` | Moments as grid, map, timeline; slide night | Picture frames | mixed | [Moments](#picture-wall-moments) |
-| `map` | Moments and wish places on a map | Wall map | Konzept | [Map](#wall-map) |
-| `suitcase` | What the partner packs, tags, boarding pass | By the door | Konzept | [Suitcase](#suitcase) |
-| `us` | Days together, souvenirs, six drawers | Cabinet above the door | mixed | [Cabinet](#cabinet-wir) |
-| `plant` | Water together, pick and press the blossom | Plant | Konzept | [Plant](#plant) |
-| `boxes` | „Öffne, wenn …“, own parcels, time capsules | Parcels on the floor | Konzept | [Parcels](#parcels-and-time-capsules) |
+| `map` | Moments and wish places on a map | Picture wall | Konzept | [Map](#map) |
+| `suitcase` | What the partner packs, tags, boarding pass | Note on the fridge; by the door in the last week | Konzept | [Suitcase](#suitcase) |
+| `us` | Days together, souvenirs, six drawers | Small cabinet on the picture wall | mixed | [„Wir“](#wir-days-and-souvenirs) |
+| `plant` | Water together, pick and press the blossom | Plant below the window | Konzept | [Plant](#plant) |
+| `boxes` | „Öffne, wenn …“, own parcels, time capsules | Parcels beside the side table | Konzept | [Parcels](#parcels-and-time-capsules) |
 | `window` | Views, two skies, moon, breath on the glass | Window | Konzept | [Window](#window) |
 | `settings` | All settings | Gear at the top | mixed | [Settings](#settings) |
-| `about` | About this prototype, feature status | Settings, cabinet | prototype | [About](#about-page) |
+| `about` | About this prototype, feature status | Settings, „Wir“ | prototype | [About](#about-page) |
 
 Three more objects react without opening anything: `pet`, `armchair` and `desk` ([chapter](#pet-armchair-desk)).
 
@@ -94,7 +106,7 @@ Three more objects react without opening anything: `pet`, `armchair` and `desk` 
 
 - **Language** follows the browser: German for German browsers, English for all others, until you choose one in the settings.
 - **Guided tour.** On the very first visit a card explains the room in seven steps of 4.8 s each, while the room acts them out: the room, a state change (Mila walks to the kitchen), a hug, the letter, the fridge, a new room mood, and what „Konzept“ means. The card stands at the top, during a close-up at the bottom. *Weiter* goes on, *Überspringen* ends it, Escape too. With reduced motion the steps wait for a tap. Afterwards **every value is put back** (states, room, letter, notes).
-- **Again:** settings → *Rundgang starten*, a drawer in the cabinet, the page beside the phone, or `#tour`. Before you have seen it, its button stands where the camera button will be.
+- **Again:** settings → *Rundgang starten*, a drawer in „Wir“, the page beside the phone, or `#tour`. A tap beside the card does not end the tour, only its buttons do.
 - **Introduction.** Three quiet pages with *Überspringen* and *Los geht's* (settings → *Einführung erneut zeigen*).
 - **Coming back.** If something new lies in the room, a message offers a camera round *seit deinem letzten Besuch*: the camera looks at each object with news in turn and returns.
 
@@ -110,28 +122,29 @@ Three more objects react without opening anything: `pet`, `armchair` and `desk` 
 
 ### The screen
 
-| The room by day, your partner is in | Dark theme | English, bar always shown |
-| --- | --- | --- |
-| <img src="screenshots/room.png" width="250" alt="The room by day, your partner is in"> | <img src="screenshots/room-dark.png" width="250" alt="Dark theme"> | <img src="screenshots/room-en-bar-always.png" width="250" alt="English, bar always shown"> |
+The room is **rectangular like the phone**: 6.6 m wide, 10.5 m deep, seen straight on through its open front. It fills the display from edge to edge, on every phone; header and bottom row lie over it.
 
-| Area | Size | Content and tap |
+| The room by day, your partner is in | Dark theme | English |
 | --- | --- | --- |
-| Status line | top 34 px | Decoration of the phone frame |
-| Top bar | up to 96 px | Both avatars (open the key board) · „{Partner} ist im Zimmer“ with the city and local time (come close) · days to the visit (opens the calendar) · gear |
-| Scene | 600 px high, 558 with the bar always shown, 540 or 468 while decorating | The 3D room |
-| On the scene | top left: your own state · top right: camera, *Einrichten* | Key board · photo mode · decorate mode |
-| Hint line | bottom of the scene | „Lange auf den Boden drücken zeigt alles“, until you did it once |
-| Panel | below | *Anpingen* and *Brief* as large buttons · question of the day as one row · *Programme* |
+| <img src="screenshots/room.png" width="250" alt="The room by day, your partner is in"> | <img src="screenshots/room-dark.png" width="250" alt="Dark theme"> | <img src="screenshots/room-en.png" width="250" alt="The room in English"> |
 
-On the visit day the panel steps back: „Mila ist bei dir. Handy weg. …“ with *Moment festhalten* and *Nochmal ansehen*.
+| Area | Content and tap |
+| --- | --- |
+| Header | Both avatars, a dot in the colour of each state (open your status) · „{Partner} ist im Zimmer“ with the city and local time (come close) · days to the visit (opens the calendar) · gear |
+| Scene | The 3D room on the whole display. Whatever a phone is taller or wider than 412 × 915 is wall and floor |
+| Bottom row | Everything there is, sliding sideways ([chapter](#bottom-row)) |
+
+Everything is said once: your partner's state in the header, your own as the dot on your avatar and as the pose of your figure.
+
+On the visit day a small card stands above the row: „Mila ist bei dir. Handy weg.“ with *Moment festhalten* and *Nochmal* (in the preview *Beenden*).
 
 ### Looking around
 
 | Gesture | Effect | Limits | Button instead |
 | --- | --- | --- | --- |
-| Drag with one finger | Turns the room | sideways .05 to 1.5 rad, height .2 to 1.05 rad, so walls never cover the room | – |
-| Pinch, mouse wheel | Zoom | .55 to 1.25 of the normal distance | *Zoom-Knöpfe* |
-| Drag with two fingers | Moves the view | ±2.2 m | – |
+| Drag with one finger | Turns the room | sideways ±.35 rad (20°), height .45 to 1.05 rad, so you never look past the walls | – |
+| Pinch, mouse wheel | Zoom | .55 to 1.15 of the normal distance | *Zoom-Knöpfe* |
+| Drag with two fingers | Moves the view | sideways −2.4 to 2.2 m, in depth −2.2 to 4.6 m | – |
 | Double tap on the floor (within 320 ms) | Resets the camera | | *Zurücksetzen* |
 
 The camera always follows a critically damped spring (about 350 ms), so it never jumps and never overshoots.
@@ -143,13 +156,13 @@ The camera always follows a critically damped spring (about 350 ms), so it never
 | Tap on an object | The camera flies to it ([close-ups](#how-every-close-up-behaves)). A tap up to 24 px beside a small object still counts |
 | Finger resting on an object | It lifts a little and its name appears; slide away to cancel |
 | Tap on the empty floor | Your figure walks there. Only in the states *Im Zimmer*, *Online* and *Braucht Nähe*, only on your screen, and it never changes your state |
-| Tap on a figure or its name tag | Your own: key board. Your partner's: close-up |
+| Tap on a figure or its name tag | Your own: status. Your partner's: close-up |
 
 **Long press (520 ms) is a shortcut:**
 
 | Object | Shortcut |
 | --- | --- |
-| Floor | All objects light up and show their names for 2.2 s |
+| Floor | All places light up and show their names for 2.2 s. A hint says so once, on your first visit |
 | Lamp | Sends a heart at once |
 | Letter | Opens a blank reply |
 | Plant | Waters it |
@@ -160,7 +173,11 @@ The camera always follows a critically damped spring (about 350 ms), so it never
 | --- | --- |
 | <img src="screenshots/icons-off.png" width="250" alt="All names after a long press on the floor"> | <img src="screenshots/ideas/highlight-styles.png" width="360" alt="Glow, outline, floor ring"> |
 
-**Names and round buttons.** On arrival all names show for two seconds, afterwards the picture belongs to the room. *Symbole im Zimmer* offers *Immer*, *Bei Berührung* (default) and *Aus*. Buttons that would cover each other move apart; a name looks for space below, above or beside its button and is left out if there is none. Small objects (cabinet, key board, window, parcels, armchair, plant, pet, desk) show their button only on touch.
+| The seven places by name |
+| --- |
+| <img src="screenshots/room-names.png" width="250" alt="The seven places by name"> |
+
+**Names.** Only the seven places have a name, two of them are the figures. On arrival all names show for two seconds, afterwards the picture belongs to the room. *Symbole im Zimmer* offers *Immer*, *Bei Berührung* (default) and *Aus*. Names never cover each other: each looks for space below, above or beside its button and is left out if there is none. What stands beside a place (`plant`, `boxes`, `games` on the coffee table, `suitcase`, `armchair`, `desk`, `pet`) can be tapped too, but stays quiet.
 
 **Highlight.** Objects you can tap show it themselves: *Leuchten* (warm glow from within, plus a thin outline by day), *Umriss* (Terracotta line, a slightly larger copy of the shape) or *Bodenring*.
 
@@ -177,13 +194,13 @@ There are no number badges. The object itself says it:
 
 ### Traces
 
-What your partner left **on purpose** stays in the room until you were there: one of the books sticks out of the shelf, tea steams on the coffee table, a heart hangs on the fridge. In the close-up one sentence says what it is, **never when it happened**, and your partner is not told that you saw it. Leaving the close-up clears it.
+What your partner left **on purpose** stays in the room until you were there: your book lies askew on the picture wall, tea steams on the coffee table, a heart hangs on the fridge. In the close-up one sentence says what it is, **never when it happened**, and your partner is not told that you saw it. Leaving the close-up clears it.
 
 | A heart left on the fridge |
 | --- |
 | <img src="screenshots/trace.png" width="250" alt="A heart left on the fridge"> |
 
-**Saved:** `traces.quiz`, `traces.games`, `traces.list`.
+**Saved:** `traces.photos`, `traces.games`, `traces.list`.
 
 ### Light, season, celebration
 
@@ -227,9 +244,9 @@ What your partner left **on purpose** stays in the room until you were there: on
 | <img src="screenshots/state-unterwegs.png" width="250" alt="Unterwegs"> | <img src="screenshots/state-schlaeft.png" width="250" alt="Schläft"> | <img src="screenshots/state-weg.png" width="250" alt="Weg"> |
 
 - **Walking.** The figure finds its way around the furniture, swings arms and legs and turns in walking direction. Coming back from *Weg* it enters through the door.
-- **Name tags** show name, state and a coloured dot. They never overlap.
+- **Name tags** show name, state and a coloured dot, on arrival and when you touch the figure. They never overlap.
 - **Set by hand, always.** Nothing is read from sensors, app use or location. There is no „zuletzt online“.
-- **Sentence and second line** of every state (for the top bar and the lock screen) are in the [reference](REFERENCE.md#states).
+- **Sentence and second line** of every state (for the header and the lock screen) are in the [reference](REFERENCE.md#states).
 
 | Mila leaves through the door | Good night, the lights go out one by one |
 | --- | --- |
@@ -239,7 +256,7 @@ What your partner left **on purpose** stays in the room until you were there: on
 
 ## How every close-up behaves
 
-**Status:** Konzept. All 17 places open the same way: **no panel slides in, the camera flies to the object and its surface becomes the screen.**
+**Status:** Konzept. All 17 close-ups open the same way: **no panel slides in, the camera flies to the object and its surface becomes the screen.**
 
 ![The camera flies to the letter, the seal breaks, the paper unfolds; below, the way back](screenshots/strip-letter.png)
 
@@ -247,42 +264,45 @@ What your partner left **on purpose** stays in the room until you were there: on
 | --- | --- |
 | Way in | 540 ms flight that slows down gently; the object reacts at once; the real controls fade in on the surface during the last 110 ms |
 | Way back | The object's action plays in reverse and the camera returns to **the angle you had before** |
-| Titles | Written on the object: a strip of tape, a header, an envelope |
+| Titles | Written on the object: a strip of tape, a header, an envelope. Beside it **one label** says „Konzept“ or „In der App“; what is only a concept inside an app feature is listed on the [about page](#about-page) |
 | Pick one thing up | A note, a book, a picture, a parcel grows out of its place (320 ms) and is put back there (220 ms). Never more than one thing at a time |
-| Buttons at the top | Left: *Zimmer*, or the object's name while you hold something. Right: a round button that brings the bottom bar |
+| Buttons at the top | Left: where the way back leads, *Zimmer* or the place you came from (*Kühlschrank*), or the object while you hold something. Right: a round button that brings the [bottom row](#bottom-row) |
 | Skip | A tap during the flight finishes it at once. Tapping another target changes course in mid-air |
-| Back | Button, Escape or system back, pinch in, or a swipe of more than 90 px from the edge of the screen |
-| Sideways | A swipe of more than 90 px flies on to the next object of the same place in the [bottom bar](#bottom-bar) |
-| Typing | Fields rise above the on-screen keyboard; drafts survive closing and reloading |
+| Back | **One step at a time, always.** The thing in your hand, then the close-up, then the place it belongs to if you came from there, then the room. By button, **a tap beside it**, a swipe down (more than 90 px, anywhere that does not scroll), pinching in, Escape, or the phone's back button |
+| Tap beside it | Beside the paper puts it down, beside the object closes the close-up. A drag, a swipe, the tap that skips a flight and a near miss (14 px around a button) do not count. While the keyboard is open the first tap only closes the keyboard. What fills the whole screen (map, window, open fridge, slide night) has no beside and keeps its button |
+| Sideways | A swipe of more than 90 px flies on to the next thing of the same place: notes, calendar, dates, suitcase on the fridge; moments, map, „Wir“ on the wall |
+| Typing | Fields rise above the on-screen keyboard. **Nothing typed is lost:** letter, new note, list entry, own date card, moment, parcel and time capsule keep their draft when you close them and after a reload |
 | Your furniture | Works with every form, colour, rotation and position; whatever stands in the way fades out for as long as you are there |
 | *Animationen* | *Voll* 540 ms · *Kurz* 250 ms · *Aus* or reduced motion: a 150 ms fade without flight |
 | Quiet | While you read, nothing is redrawn and nothing blinks |
 
-## Key board: status
+## Status: what are you up to
 
-**Id** `status` · **Konzept** · In the room: the small board by the door with two house-shaped tags.
+**Id** `status` · **Konzept** · In the room: tap your own figure or its name tag. Also the avatars in the header and *Status* in the bottom row.
 
-| The board, your own tag selected | Demo switch for Mila | With the shared day |
+| Your figure, nine signs below | Demo switch for Mila | With the shared day |
 | --- | --- | --- |
-| <img src="screenshots/status.png" width="250" alt="The board, your own tag selected"> | <img src="screenshots/status-demo.png" width="250" alt="Demo switch for Mila"> | <img src="screenshots/status-day.png" width="250" alt="With the shared day"> |
+| <img src="screenshots/status.png" width="250" alt="Your figure up close, nine signs on a tray below"> | <img src="screenshots/status-demo.png" width="250" alt="Demo switch for Mila"> | <img src="screenshots/status-day.png" width="250" alt="With the shared day"> |
+
+The camera steps in front of your figure wherever it is, so you see the state you are about to change.
 
 | Element | Behaviour |
 | --- | --- |
-| Tags *Ich* and *Mila* | Show icon and state; the edge has the colour of each figure's top |
+| *Ich* and *Mila* | Whose state you look at |
 | Nine signs, 3 × 3 | A tap flips the sign (240 ms), saves, leaves the close-up, and your figure walks to its new place |
 | *Bis ich ändere · 1 Std. · 4 Std.* | How long the state lasts. Afterwards it falls back to *Im Zimmer* by itself |
 | *Unsichtbar* | You appear as *Weg*. Your partner sees no difference to a real *Weg* and gets no hint. Choosing a state yourself ends it |
 | *Gute Nacht sagen* | See [Good night](#good-night-and-morning-note) |
 | *Milas Tag* | Only if the shared day is switched on in the settings (off by default): a coloured band from 6:00 until now |
-| Tag *Mila* | **Demo only.** Lets you try all states of the partner; an app must not have this |
+| *Mila* | **Demo only.** Lets you try all states of the partner; an app must not have this |
 
 **Saved:** `status`, `until`, `set.invisible`, `set.timeline`.
 
-![Film strip of the key board](screenshots/strip-status.png)
+![Film strip: your status](screenshots/strip-status.png)
 
 ## Close to your partner
 
-**Id** `near` · **Konzept** · In the room: tap your partner's figure, the name tag or the line at the top.
+**Id** `near` · **Konzept** · In the room: tap your partner's figure, the name tag, the line in the header or *Nähe* in the bottom row.
 
 | Eye level with the tray | Umarmen | Hand halten |
 | --- | --- | --- |
@@ -306,7 +326,7 @@ Each gesture has its own vibration pattern ([table](REFERENCE.md#other-small-tab
 
 ## Lamp: ping and knock
 
-**Id** `ping` · **Konzept** · In the room: the floor lamp. Also the large button *Anpingen*.
+**Id** `ping` · **Konzept** · In the room: the floor lamp. Also *Anpingen*, the first item in the bottom row.
 
 | The lamp in the darkened room | Klopfzeichen |
 | --- | --- |
@@ -322,7 +342,7 @@ Each gesture has its own vibration pattern ([table](REFERENCE.md#other-small-tab
 
 ## Letter
 
-**Id** `mail` · **Konzept** · In the room: the envelope on the side table. Also the button *Brief*.
+**Id** `mail` · **Konzept** · In the room: the envelope on the side table. Also *Brief* in the bottom row.
 
 | Sealed | Opened and unfolded | Answer on the same paper |
 | --- | --- | --- |
@@ -346,7 +366,18 @@ Nobody learns when a letter was opened. **Shortcut:** a long press on the letter
 
 ## Fridge: notes, word, next meal
 
-**Id** `list` · the shared list is **App**, everything else on the fridge is **Konzept**.
+**Id** `list` · the shared list is **App**, everything else on the fridge is **Konzept**. · In the room: *Planen*.
+
+The fridge is the place for **everything you plan together**. Your list hangs open at the top, and four small notes below lead on, each with the one line that matters:
+
+| Note | Says | Opens |
+| --- | --- | --- |
+| *Wiedersehen* | „3 Tage“, on the day „Heute“ | [Calendar](#calendar-next-visit), it hangs small on the door |
+| *Dates* | „1 abgemacht“, otherwise „Ideen für euch“ | [Dates](#dates), the small pinboard on the door |
+| *Milas Koffer* | „5 von 7“ | [Suitcase](#suitcase) |
+| *Zyklus* | „Tag 10“, or nothing if it is kept discreet or not shared | [Cycle calendar](#cycle-calendar) |
+
+From each of them the way back leads to the fridge first, then to the room. Opened from the bottom row it leads straight to the room.
 
 | Notes under magnets | One note in your hand | Hang up a new note |
 | --- | --- | --- |
@@ -358,7 +389,7 @@ Nobody learns when a letter was opened. **Shortcut:** a long press on the letter
 
 **Notes**
 
-- Up to **four notes**: the main list and three more. The more there are, the fewer lines each shows on the door (5 · 3, 2 · 2, 1, 1 · 1, 0, 0, 0); the rest is counted as „noch 2“.
+- Up to **four notes**: the main list and three more. The first shows its open entries (5, 3, 2 or 1 of them, the more notes the fewer), the others hang as a title with the number of what is left; „noch 2“ counts the rest.
 - **Tick** on the door or in your hand: a pen stroke runs through the text in 420 ms. The remaining number updates.
 - **Take a note in your hand** by tapping its title: *Dazuschreiben* adds with Enter (up to 60 characters), the bin crumples an entry (320 ms) and offers *Rückgängig*.
 - **Move a note** by dragging it (it starts after 8 px), or with *Umhängen* through four spots.
@@ -368,13 +399,13 @@ Nobody learns when a letter was opened. **Shortcut:** a long press on the letter
 
 **Behind the door.** *Kühlschrank öffnen* swings the door to 104° in 420 ms. Inside are the six ingredients of the next cooking date (*Kürbisrisotto*). A tap says whether you have one; missing ones are dashed outlines, and one button writes them on the shared list.
 
-**Saved:** `list`, `lists`, `noteAt`, `word`, `cook`, `drafts.list`.
+**Saved:** `list`, `lists`, `noteAt`, `word`, `cook`, `drafts.list`, `drafts.neu`.
 
 ![Film strip: the fridge](screenshots/strip-fridge.png)
 
 ## Calendar: next visit
 
-**Id** `calendar` · the countdown and its date are **App**, the rest is **Konzept**.
+**Id** `calendar` · the countdown and its date are **App**, the rest is **Konzept**. · In the room: a small calendar on the fridge door. The days in the header open it too.
 
 | Days until you meet | One page torn off | Month page |
 | --- | --- | --- |
@@ -392,14 +423,14 @@ Nobody learns when a letter was opened. **Shortcut:** a long press on the letter
 | Stamps | Milestones and past visits are stamped on their days |
 | *Wunschzettel* | Three wishes for the visit; a heart marks what you want too |
 | *Beide wach* | Two bands of 24 hours. You set your own hours in steps of one (up 4–12, sleep 18–26); your partner's cannot be edited. The hours in which both are awake are marked. **Set by hand, never measured** |
-| *Milas Koffer* | Flies to the suitcase |
-| *Zyklus* | Opens the [cycle calendar](#cycle-calendar). The preview of the visit day is in the [suitcase](#suitcase) |
+
+The page has only three buttons, *Datum*, *Wunschzettel* and *Beide wach*; suitcase and cycle hang beside it on the fridge. The preview of the visit day is in the [suitcase](#suitcase).
 
 If you choose today, the visit day begins. A date in the past moves on by itself. **Saved:** `meet`, `wishes`, `wake`.
 
 ## Cycle calendar
 
-**Id** `cycle` · **Konzept** · A paper behind the wall calendar, opened with the slip *Zyklus*, with *Pläne → Zyklus* in the bottom bar or with `#zyklus`.
+**Id** `cycle` · **Konzept** · A note on the fridge, also *Zyklus* in the bottom row and `#zyklus`.
 
 One of you keeps it (*Mehr → Wer führt den Kalender*, Mila in the sample). The switch at the top shows both sides: everything the keeper sees, and what is left of it for the partner. In a real app each person only ever gets their own side.
 
@@ -423,7 +454,7 @@ One of you keeps it (*Mehr → Wer führt den Kalender*, Mila in the sample). Th
 | *Geteilt mit …* | Four separate switches: day and phase, next period, fertile days, today's mood and symptoms. The sample shares the first two. Notes, sex, tests, pill and temperature can **never** be shared |
 | *Was gerade guttut* | One wish set by hand, always visible to the partner until it is *Nichts Bestimmtes*. The partner gets a fitting action: leave a coffee, wrap a parcel, write a letter, send a ping |
 | *Erinnern* | Before the period, before the fertile days, the pill, the evening entry. Only the switches exist; the prototype sends nothing. The planned lock screen text gives nothing away |
-| *Am Kalender unauffällig bleiben* | The slip on the wall calendar says only *Zyklus*, without the day. It also stays empty when the day is not shared |
+| *Am Kalender unauffällig bleiben* | The note on the fridge says only *Zyklus*, without the day. It also stays empty when the day is not shared |
 | *Alle Einträge löschen* | Removes everything, with undo in the message |
 
 **It is an estimate from dates.** It is not contraception, and the month and the fertile phase say so. An ovulation test or the temperature is kept and shown but does not move the prediction. **Left out on purpose:** weight, streaks, scores, tips that explain a mood by the cycle. **Saved:** `cyc`.
@@ -432,7 +463,7 @@ One of you keeps it (*Mehr → Wer führt den Kalender*, Mila in the sample). Th
 
 **Id** `morning` · **Konzept**
 
-1. *Gute Nacht sagen* on the key board. Your figure lies down, then *lights out*: the fairy lights go off four at a time, the window, the lamp last (7 s, with reduced motion 4 s).
+1. *Gute Nacht sagen* below your status. Your figure lies down, then *lights out*: the fairy lights go off four at a time, the window, the lamp last (7 s, with reduced motion 4 s).
 2. The next morning a card leans on the pillow. The camera flies to it, you read your partner's answer.
 3. *Zettel weglegen* removes it until the next good night.
 
@@ -444,9 +475,9 @@ One of you keeps it (*Mehr → Wer führt den Kalender*, Mila in the sample). Th
 
 ![Film strip: the note](screenshots/strip-morning.png)
 
-## Table: games
+## Games box
 
-**Id** `games` · **Konzept** · In the room: the coffee table, seen from above.
+**Id** `games` · **Konzept** · In the room: the games box on the [shelf](#shelf-questions-and-our-book). It opens on the coffee table, seen from above, which can be tapped too. Also *Spiele* in the bottom row.
 
 | Slate, console, cards, pad, puzzle box | Memory | Doodle | Puzzle |
 | --- | --- | --- | --- |
@@ -471,21 +502,21 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 
 ## Shelf: questions and our book
 
-**Id** `quiz` · **Konzept** · In the room: the bookshelf at eye level. Five books; a tap pulls one out and opens it. The question stands on the upper page, the answers on the lower one, and the **page turns** (420 ms) with each step.
+**Id** `quiz` · **Konzept** · In the room: the bookshelf at the back wall. Four question books, and the **Spielekiste** below with all games. A tap pulls a book out and opens it. The question stands on the upper page, the answers on the lower one, and the **page turns** (420 ms) with each step.
 
-| Five books | Question of the day | Both answers | Our book |
+| Books and games box | Question of the day | Both answers | Our book |
 | --- | --- | --- | --- |
-| <img src="screenshots/quiz.png" width="190" alt="Five books"> | <img src="screenshots/daily.png" width="190" alt="Question of the day"> | <img src="screenshots/daily-answer.png" width="190" alt="Both answers"> | <img src="screenshots/our-book.png" width="190" alt="Our book"> |
+| <img src="screenshots/quiz.png" width="190" alt="Four question books and the games box on the shelf"> | <img src="screenshots/daily.png" width="190" alt="Question of the day"> | <img src="screenshots/daily-answer.png" width="190" alt="Both answers"> | <img src="screenshots/our-book.png" width="190" alt="Our book"> |
 
-| This or That | Result | How well do you know Mila? | Result |
+| Dies oder das | Result | How well do you know Mila? | Result |
 | --- | --- | --- | --- |
-| <img src="screenshots/this-or-that.png" width="190" alt="This or That"> | <img src="screenshots/this-or-that-result.png" width="190" alt="Result"> | <img src="screenshots/quiz-partner.png" width="190" alt="How well do you know Mila?"> | <img src="screenshots/quiz-result.png" width="190" alt="Result"> |
+| <img src="screenshots/this-or-that.png" width="190" alt="Dies oder das"> | <img src="screenshots/this-or-that-result.png" width="190" alt="Result"> | <img src="screenshots/quiz-partner.png" width="190" alt="How well do you know Mila?"> | <img src="screenshots/quiz-result.png" width="190" alt="Result"> |
 
 ### Question of the day
 
-**Id** `daily`. One question a day, your answer up to 200 characters. **Your partner's answer stays locked until you answered.** Both then move into *Unser Buch*. The same question is the row below the room.
+**Id** `daily`. One question a day, your answer up to 200 characters. **Your partner's answer stays locked until you answered.** Both then move into *Unser Buch*. *Tagesfrage* in the bottom row opens it directly and has a dot until you answered.
 
-### This or That
+### Dies oder das
 
 **Id** `tot`. Four pairs. You choose, your partner's choice is marked, after 1.4 s the page turns. At the end a percentage: from 75 % „Ihr tickt fast gleich.“, from 50 % „Halb und halb. Passt doch.“, below „Gegensätze ziehen sich an.“, with all four answers side by side.
 
@@ -503,7 +534,7 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 
 ### Our book
 
-**Id** `buch`. Every answered question of the day is a double page: date, question, both answers. Leaf with the arrows. The book in the shelf grows thicker with each page.
+**Id** `buch` · In the room: it lies on „Wir“ on the [picture wall](#picture-wall-moments). Also *Unser Buch* in the moments and in the bottom row. Every answered question of the day is a double page: date, question, both answers. Leaf with the arrows. The book on the wall grows thicker with each page.
 
 - **Slip a note in:** up to 140 characters, one per page and person. *Herausnehmen* takes it out again, with undo.
 - **Find a note:** „Hier liegt ein Zettel“ opens your partner's note. Nobody learns whether it was found.
@@ -512,9 +543,9 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 
 ![Film strip: the shelf](screenshots/strip-quiz.png)
 
-## Pinboard: dates
+## Dates
 
-**Id** `dates` · **Konzept** · In the room: cork, felt or wire board.
+**Id** `dates` · **Konzept** · In the room: a small pinboard (cork, felt or wire) on the fridge door. Also *Dates* in the bottom row.
 
 | The pinned card | A red thread ties both pins | Your own card | Agreed and past dates |
 | --- | --- | --- | --- |
@@ -525,11 +556,11 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 | Swipe | Right (more than 60 px) or the heart: yes. Left or the cross: no. Seven sample ideas, your own cards come first |
 | Time filter | *Halbe Stunde*, *Ein Abend*, *Wochenende* |
 | Match | Both said yes: a red thread ties both pins, with a suggested time in both zones (Fri 20:00 Erfurt = 14:00 New York). *Termin eintragen* keeps it under *Abgemacht*, *Weiter swipen* goes on. The matched card stays pinned in the room |
-| Places | An idea with a place (Tromsø, Vienna) becomes a wish pin on the [map](#wall-map) |
-| Own card | Up to 60 characters and how long it takes |
+| Places | An idea with a place (Tromsø, Vienna) becomes a wish pin on the [map](#map) |
+| Own card | Up to 60 characters and how long it takes; a started card is kept |
 | *Abgemacht* | Tap a date when it is over: it becomes a **ticket stub** (the last six stay). A stub opens the form for a new moment, title and date filled in |
 
-**Saved:** `own`, `plan`, `stubs`, `wishPlaces`, `room.boardMatch`.
+**Saved:** `own`, `plan`, `stubs`, `wishPlaces`, `room.boardMatch`, `drafts.card`.
 
 ![Film strip: the pinboard](screenshots/strip-dates.png)
 
@@ -547,7 +578,7 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 
 | Part | Detail |
 | --- | --- |
-| Three views | *Raster* (the frames, in the form and colour you chose), *Karte* ([map](#wall-map)), *Zeitachse* (by year) |
+| Three views | *Raster* (the frames, in the form and colour you chose), *Karte* ([map](#map)), *Zeitachse* (by year) |
 | *Ein Jahr her* | A moment whose day comes round within three days is offered first |
 | New moment | Title (up to 80 characters), picture, date (not in the future), and **only if you want** a place. In the prototype the pictures are drawn scenes |
 | Camera button | Saves the room as it looks now as a moment (240 × 300 px) |
@@ -561,9 +592,9 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 
 ![Film strip: the picture wall](screenshots/strip-photos.png)
 
-## Wall map
+## Map
 
-**Id** `map` · **Konzept** · In the room: above the pinboard, a pin for every moment. It rolls down like a school map (420 ms).
+**Id** `map` · **Konzept** · In the room: above the pictures, a pin for every moment. Also the tab *Karte* in the moments and *Karte* in the bottom row. It rolls down like a school map (420 ms).
 
 | Your moments | One year | Legend | Set a place |
 | --- | --- | --- | --- |
@@ -589,7 +620,7 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 
 ## Suitcase
 
-**Id** `suitcase` · **Konzept** · In the room: by the door, from seven days before a visit until two days after.
+**Id** `suitcase` · **Konzept** · In the room: by the door, from seven days before a visit until two days after. The note *Milas Koffer* on the fridge opens it at any time.
 
 | The last week | Bitte mitbringen | Boarding pass |
 | --- | --- | --- |
@@ -627,13 +658,13 @@ Lies in its box on the table (no id of its own). Twelve pieces (3 × 4) cut from
 | 3.9 s | The door closes |
 | 6.9 s | Both sit down on the sofa |
 
-It plays **once by itself** when you open the room on the day, and any time as a preview; a preview leaves nothing behind, not even if you close the page in the middle. A tap skips it. With reduced motion both simply stand together. Afterwards the visit becomes a stamp in the calendar and a **snow globe in the cabinet**, and the calendar moves on to the next date.
+It plays **once by itself** when you open the room on the day, and any time as a preview; a preview leaves nothing behind, not even if you close the page in the middle. A tap skips it. With reduced motion both simply stand together. Afterwards the visit becomes a stamp in the calendar and a **snow globe in „Wir“**, and the calendar moves on to the next date.
 
 **Saved:** `visitSeen`, `visits`, `after`.
 
-## Cabinet: „Wir“
+## „Wir“: days and souvenirs
 
-**Id** `us` · days together and milestones are **App**, souvenirs are **Konzept**.
+**Id** `us` · days together and milestones are **App**, souvenirs are **Konzept**. · In the room: a small cabinet on the picture wall, with [our book](#our-book) on top. Also *Wir* in the moments and in the bottom row.
 
 | Brass plate, souvenirs, drawers | A souvenir in your hand | Dark theme |
 | --- | --- | --- |
@@ -641,11 +672,11 @@ It plays **once by itself** when you open the room on the day, and any time as a
 
 - **Brass plate:** both avatars, your days together as a large number, both names.
 - **Souvenirs:** a snow globe for each visit with its place inside; a heart (day 1), a wooden cube with the number (day 100, 500, 1000) or a cake (each year) for the milestones. Take one in your hand: date, day number, and a moment from around that day (±3 days) to jump to.
-- **Six drawers** for what has no place in the bottom bar: decorate, lock screen, widgets, settings, tour, about.
+- **Six drawers** for what is no feature of your own: decorate, lock screen, widgets, settings, tour, about.
 
 **Saved:** `visits`; milestones follow from the first day.
 
-![Film strip: the cabinet](screenshots/strip-us.png)
+![Film strip: „Wir“](screenshots/strip-us.png)
 
 ## Plant
 
@@ -666,7 +697,7 @@ It plays **once by itself** when you open the room on the day, and any time as a
 
 ## Parcels and time capsules
 
-**Id** `boxes` · **Konzept** · In the room: the stack beside the armchair.
+**Id** `boxes` · **Konzept** · In the room: the stack beside the side table. Also *Päckchen* in the bottom row.
 
 | The stack and the capsules | In your hand, sealed | Opened |
 | --- | --- | --- |
@@ -682,7 +713,7 @@ It plays **once by itself** when you open the room on the day, and any time as a
 - **Wrapping table:** 5 papers, 4 ribbons, a tag of up to 40 characters, and one content: a note (up to 200 characters), a photo or a pressed blossom. Your parcel then lies in the room; *Auspacken* takes it back, with undo.
 - **Time capsules** open on a date. Title 60, text 400, hint word 16 characters; the earliest day is tomorrow, preset is 30 days. Before the day only title, date and hint show.
 
-**Saved:** `packed`, `capsules`, `room.opened`, `news.boxes`.
+**Saved:** `packed`, `capsules`, `room.opened`, `news.boxes`, `drafts.wrap`, `drafts.cap`.
 
 ![Film strip: the parcels](screenshots/strip-boxes.png)
 
@@ -717,7 +748,7 @@ Both seats offer *Rückgängig*. If a figure needs closeness, the pet lies down 
 
 ## Decorating
 
-**Status:** Konzept · *Einrichten*, top right. The room stays visible above the tray, so every change shows at once.
+**Status:** Konzept · *Einrichten* at the end of the bottom row, or a drawer in „Wir“. The room stays visible above the tray, so every change shows at once.
 
 | Stimmung | Zimmer | A piece in the inspector | Any colour |
 | --- | --- | --- | --- |
@@ -756,11 +787,13 @@ Both seats offer *Rückgängig*. If a figure needs closeness, the pet lies down 
 
 `kalender` and `paeckchen` have one form and a free colour. Materials, details and defaults of all 19 pieces are in the [catalogue](REFERENCE.md#furniture-catalogue).
 
+Calendar, pinboard and map are small now, on the fridge and on the picture wall. Their forms and colours can still be chosen; they move with their place, not alone.
+
 **Saved:** `room.items`, `room.pos`, `room.rot`, `room.look`, `room.pet`, `room.wall`, `presets`.
 
 ## Photo mode
 
-**Status:** Konzept · The camera button, top right.
+**Status:** Konzept · *Foto* at the end of the bottom row.
 
 | The room as a postcard |
 | --- |
@@ -768,45 +801,38 @@ Both seats offer *Rückgängig*. If a figure needs closeness, the pet lies down 
 
 All controls disappear, a postcard frame lies over the room. Turn and zoom until you like it, choose *Tag*, *Abend* or *Nacht*, write a greeting of up to 32 characters, save a PNG 1200 px wide. It is made on the device and sent nowhere. Leaving brings back your angle and the real light.
 
-## Bottom bar
+## Bottom row
 
 **Status:** Konzept.
 
-| Opened with „Programme“ | In a close-up | *Memories* open, dark | Always shown |
+| At the bottom of the room | Slid to the side | Called in a close-up | Dark, English |
 | --- | --- | --- | --- |
-| <img src="screenshots/room-bar.png" width="200" alt="Bar with the second row of Zimmer"> | <img src="screenshots/bar-plans.png" width="200" alt="Calendar with the second row of Pläne"> | <img src="screenshots/bar-memories.png" width="200" alt="Second row Moments, Our book, Us"> | <img src="screenshots/room-en-bar-always.png" width="200" alt="Always shown"> |
+| <img src="screenshots/room.png" width="200" alt="The room with the row at the bottom"> | <img src="screenshots/room-row.png" width="200" alt="The row slid to its end: Us, Window, Plant, Decorate, Photo"> | <img src="screenshots/bar-plans.png" width="200" alt="Calendar with the row called by the round button"> | <img src="screenshots/bar-memories.png" width="200" alt="Moments in the dark theme with the row"> |
 
-Five fixed places. A second row above them shows what belongs to the chosen place, so everything is two taps away and nothing has to be picked in the settings.
+**One row, sliding sideways, nothing stacked.** Every feature is in it, so nothing has to be searched for in the room and nothing has to be picked in the settings. The last visible item is always cut off, on every screen width, which shows that the row goes on.
 
-| Place | Second row |
-| --- | --- |
-| **Zimmer** | Status · Nähe · Fenster · Pflanze |
-| **Post** | Brief · Morgenzettel (only while one is waiting) · Päckchen |
-| **Pläne** | Treffen · Dates · Zettel · Zyklus |
-| **Erinnern** | Momente · Unser Buch · Wir |
-| **Spielen** | Fragen · Spiele |
+*Anpingen · Brief · Morgen* (only while a note waits) *· Tagesfrage · Zettel · Treffen · Dates · Koffer · Zyklus · Momente · Karte · Spiele · Fragen · Nähe · Status · Päckchen · Unser Buch · Wir · Fenster · Pflanze · Einrichten · Foto*
 
-- **Shown:** hidden by default (*Bei Bedarf*). *Programme* in the room or the round button in a close-up slides it up, with the second row of where you are. *Immer sichtbar* keeps the five places; the second row comes with a tap on one.
-- **Choosing:** a tap on a place only changes the second row, a tap in the second row flies there and the bar makes way. *Zimmer* in a close-up goes back to the room and shows its row.
-- **Nähe** goes to the sofa. If Mila is *Weg* or *Unterwegs*, it goes to the lamp, because a ping is what is possible then. *Anpingen* also stays as the large button under the room.
-- **Belongs to another entry:** the lamp to *Nähe*, the map to *Momente*, the suitcase to *Treffen*. That entry is marked while you are there.
-- **Swiping sideways** in a close-up goes through the same second row and starts again at its end.
-- **Closing:** tap beside it or press Escape; an open close-up stays open.
+- **In the room** it is always there. *Anpingen* has the accent colour.
+- **A dot** marks news: an unread letter, a new moment, an unopened parcel, the question you have not answered.
+- **In a close-up** it is hidden, so the object has the whole screen. The round button at the top right brings it back with the current item in the middle; a tap beside it, Escape or the same button puts it away.
+- **Sliding:** finger, mouse wheel, dragging with the mouse, arrow keys, Home and End. It stays where you left it.
+- **Nähe** goes to the figures. If Mila is *Weg* or *Unterwegs*, it goes to the lamp, because a ping is what is possible then.
+- **The way back** from something opened here leads to the room.
 
-**Saved:** `set.dock`. Older data may still hold `set.dockItems`; it is ignored.
+**Not saved.** Older data may still hold `set.dock` and `set.dockItems`; they are ignored.
 
 ## Settings
 
 **Id** `settings` · **mixed** · A plain page that fades in, because it is no object. Every change works at once.
 
-| Language, bar | Appearance | Privacy, notifications | Names, room, prototype |
+| Language, appearance | Room, motion | Privacy, notifications | Names, room, prototype |
 | --- | --- | --- | --- |
-| <img src="screenshots/settings.png" width="190" alt="Language, bar"> | <img src="screenshots/settings-more.png" width="190" alt="Appearance"> | <img src="screenshots/settings-privacy.png" width="190" alt="Privacy, notifications"> | <img src="screenshots/settings-end.png" width="190" alt="Names, room, prototype"> |
+| <img src="screenshots/settings.png" width="190" alt="Language, appearance"> | <img src="screenshots/settings-more.png" width="190" alt="Room, motion"> | <img src="screenshots/settings-privacy.png" width="190" alt="Privacy, notifications"> | <img src="screenshots/settings-end.png" width="190" alt="Names, room, prototype"> |
 
 | Group | Setting | Key | Choices, **default** |
 | --- | --- | --- | --- |
 | Language | Sprache | `lang` | Deutsch, English; **browser** (`langSet` notes that you chose) |
-| Bottom bar | Anzeige | `dock` | **Bei Bedarf**, Immer |
 | Appearance | Design | `theme` | **System**, Hell, Dunkel |
 | | Akzentfarbe | `accent`, `accentHex` | **Terracotta**, from the room (sofa colour), own colour. Lightness is corrected until text keeps 4.5 : 1 |
 | | Flächen zum Zimmer tönen | `tint` | **off** |
@@ -838,7 +864,7 @@ Not on the page, but kept with the settings: `revealed` (you know the long press
 
 ## About page
 
-**Id** `about` · prototype only. What this prototype is, what already exists in the app, what is only a concept, what it is built with. The same words as the [Feature status](README.md#feature-status), without a table.
+**Id** `about` · prototype only. What this prototype is, what already exists in the app, what is only a concept, also **inside** features that carry „In der App“, and what it is built with. A tap on the label of any close-up opens it. The same words as the [Feature status](README.md#feature-status), without a table.
 
 | About this prototype |
 | --- |
@@ -867,11 +893,11 @@ Not on the page, but kept with the settings: `revealed` (you know the long press
 
 - **Offline:** a quiet banner, and a paper plane waits on the windowsill. It takes off when you are online again. Everything can still be used.
 - **Dark theme** colours surfaces, map and backdrop. Paper stays paper: letters, notes and book pages keep dark ink on light paper, only dimmed.
-- **English** covers every text (1145 pairs in the [reference](REFERENCE.md#all-texts)).
+- **English** covers every text (about 1300 pairs in the [reference](REFERENCE.md#all-texts)).
 
 ## Messages, undo, vibration, sound
 
-- **Message** (toast) at the top for 2.8 s, 5 s if it has an action. It tells you what your partner will see, never „erfolgreich gespeichert“.
+- **Message** (toast) **above the bottom row**, in a close-up at its lower edge, so it never covers a title. While you decorate or take a photo it stands at the top. 2.8 s, **7 s if it has an action**, whose button is 48 px high. Taps go through the message to what lies below. It tells you what your partner will see, never „erfolgreich gespeichert“.
 - **Undo instead of asking:** deleting and resetting happen at once and offer *Rückgängig*. Only resetting the whole demo asks.
 - **Hints** appear once each, for 4.2 s.
 - **Vibration** has a pattern per meaning ([table](REFERENCE.md#other-small-tables)); nothing vibrates before the first touch.
@@ -879,11 +905,11 @@ Not on the page, but kept with the settings: `revealed` (you know the long press
 
 ## Keyboard and screen reader
 
-- **Room:** arrow keys go through the objects, Enter opens, long-press shortcuts are also buttons in the close-ups.
+- **Room:** arrow keys go through the seven places, Enter opens. In the bottom row arrow keys, Home and End go from item to item and slide it along. Long-press shortcuts are also buttons in the close-ups.
 - **Close-up:** Tab stays inside. The focus moves to the title and later back to where you came from.
 - **The room in words:** one sentence for screen readers, spoken only when something changes: „Mila liest gerade, gemütlich im Sessel. Auf dem Tisch liegt ein Brief.“
-- **Every gesture has a button.** Targets are at least 48 px, text keeps at least 4.5 : 1, even on very light or dark furniture.
-- **Escape** goes back one step at a time ([order](REBUILD.md#navigation-and-back)).
+- **Every gesture has a button.** Targets are at least 48 px, no text is smaller than 12 px, text keeps at least 4.5 : 1, even on very light or dark furniture.
+- **Escape** and the browser's or phone's **back button** go back one step at a time ([order](REBUILD.md#navigation-and-back)).
 - Not tested yet with a real screen reader.
 
 ## Wide screens and no 3D

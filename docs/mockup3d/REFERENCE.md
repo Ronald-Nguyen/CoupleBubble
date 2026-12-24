@@ -134,7 +134,7 @@ Width and centre of the surface on the virtual screen (412 × 915).
 
 | `STATIONS` | Object | Width in px | Centre x, y | Name on the way back |
 | --- | --- | --- | --- | --- |
-| `status` | `brett` | 388 | 206,440 | Schlüsselbrett / Key board |
+| `status` | `figures` | 300 | 206,226 | Status |
 | `near` | `figures` | 400 | 206,300 | Nähe / Close |
 | `ping` | `lampe` | depends on the form | 206,322 | Lampe / Lamp |
 | `mail` | `post` | 385 | 206,430 | Brief / Letter |
@@ -142,7 +142,7 @@ Width and centre of the surface on the virtual screen (412 × 915).
 | `calendar` | `kalender` | 380 | 206,358 | Kalender / Calendar |
 | `morning` | `sofa` | 340 | 206,400 | Kissen / Pillow |
 | `games` | `tisch` | 380 | 206,430 | Tisch / Table |
-| `quiz` | `regal` | 412 | 206,424 | Regal / Shelf |
+| `quiz` | `regal` | 412 | 206,330 | Regal / Shelf |
 | `dates` | `pinnwand` | 380 | 206,440 | Pinnwand / Pinboard |
 | `photos` | `rahmen` | 380 | 206,440 | Bilderwand / Picture wall |
 | `map` | `karte` | 412 | 206,470 | Karte / Map |
@@ -154,28 +154,18 @@ Width and centre of the surface on the virtual screen (412 × 915).
 
 ## Objects in the room
 
-In the order the arrow keys visit them. `yaw` and `pitch` are where the camera looks from when an object is only shown (since your last visit). Small ones show their button only on touch, even with *Symbole im Zimmer: Immer*.
+The six objects with a name, in the order the arrow keys visit them; the two figures come on top. `ay` is the height of the touch point within the object, from 0 (bottom) to 1.
 
-| Object | Name | Icon | yaw | pitch | Small |
-| --- | --- | --- | --- | --- | --- |
-| `map` | Karte / Map | `map` | 1.05 | 0.22 |  |
-| `quiz` | Quiz | `quest` | 0.85 | 0.35 |  |
-| `dates` | Dates | `pin` | 0.9 | 0.3 |  |
-| `us` | Wir / Us | `users` | 0.5 | 0.25 | yes |
-| `calendar` | Treffen / Visit | `calendar` | 0.55 | 0.3 |  |
-| `status` | Schlüsselbrett: Status / Key board: status | `door` | 0.5 | 0.3 | yes |
-| `suitcase` | Koffer / Suitcase | `suitcase` | 0.55 | 0.5 |  |
-| `window` | Fenster / Window | `sun` | 0.5 | 0.3 | yes |
-| `photos` | Momente / Moments | `photo` | 0.6 | 0.3 |  |
-| `list` | Zettel / Notes | `note` | 0.55 | 0.45 |  |
-| `ping` | Anpingen / Ping | `heart` | 0.8 | 0.4 |  |
-| `boxes` | Päckchen / Parcels | `gift` | 0.85 | 0.5 | yes |
-| `armchair` | Sessel: Lesen / Armchair: read | `book` | 0.8 | 0.5 | yes |
-| `games` | Spielen / Play | `game` | 0.75 | 0.65 |  |
-| `plant` | Pflanze / Plant | `leaf` | 0.7 | 0.5 | yes |
-| `pet` | Haustier / Pet | `heart` | 0.7 | 0.5 | yes |
-| `desk` | Schreibtisch: Arbeiten / Desk: work | `laptop` | 0.7 | 0.5 | yes |
-| `mail` | Brief / Letter | `mail` | 0.8 | 0.5 |  |
+| Object | Name | For screen readers | Icon | ay |
+| --- | --- | --- | --- | --- |
+| `window` | Fenster / Window | Fenster / Window | `sun` | 0.8 |
+| `photos` | Momente / Moments | Bilderwand: Momente, Karte, Zeitachse, Wir, euer Buch / Picture wall: moments, map, timeline, us, your book | `photo` | 0.55 |
+| `list` | Planen / Plan | Kühlschrank: Zettel, Wiedersehen, Dates, Koffer, Zyklus / Fridge: notes, next visit, dates, suitcase, cycle | `note` | 0.5 |
+| `quiz` | Fragen & Spiele / Quizzes & games | Regal: Tagesfrage, Quiz, Spiele / Shelf: question of the day, quizzes, games | `quest` | 0.55 |
+| `ping` | Anpingen / Ping | Lampe: Anpingen und Klopfen / Lamp: ping and knock | `heart` | 0.75 |
+| `mail` | Post | Beistelltisch: Briefe und Päckchen / Side table: letters and parcels | `mail` | 0.8 |
+
+Can be tapped too, but show no name: `plant`, `boxes`, `games`, `suitcase`, `armchair`, `desk`, `pet`.
 
 ## Settings and their defaults
 
@@ -186,7 +176,6 @@ In the order the arrow keys visit them. `yaw` and `pitch` are where the camera l
 | `theme` | `"system"` |
 | `bigText` | `false` |
 | `calm` | `false` |
-| `dock` | `"auto"` |
 | `icons` | `"tap"` |
 | `hl` | `"glow"` |
 | `anim` | `"full"` |
@@ -218,14 +207,14 @@ In the order the arrow keys visit them. `yaw` and `pitch` are where the camera l
 | What | Values |
 | --- | --- |
 | Vibration in ms (on, off, on …) | `tick` 12; `ok` 18; `hug` 70, 40, 140; `lean` 40, 60, 90; `poke` 18, 70, 18; `ping` 30, 90, 30, 240, 30, 90, 30; `seal` 10, 30, 40; `water` 8, 40, 8, 40, 8 |
-| Bottom bar: places and their second row | Zimmer / Room: `status` Status, `near` Nähe / Close, `window` Fenster / Window, `plant` Pflanze / Plant; Post: `mail` Brief / Letter, `morning` Morgenzettel / Morning note, `boxes` Päckchen / Parcels; Pläne / Plans: `calendar` Treffen / Visit, `dates` Dates, `list` Zettel / Notes, `cycle` Zyklus / Cycle; Erinnern / Memories: `photos` Momente / Moments, `buch` Unser Buch / Our book, `us` Wir / Us; Spielen / Play: `quiz` Fragen / Questions, `games` Spiele / Games |
-| Bottom bar: belongs to another entry | `ping` → `near`, `map` → `photos`, `suitcase` → `calendar` |
+| Bottom row, from left to right (`morning` only while a note waits) | `ping` Anpingen / Ping, `mail` Brief / Letter, `morning` Morgen / Morning, `daily` Tagesfrage / Question, `list` Zettel / Notes, `calendar` Treffen / Visit, `dates` Dates, `suitcase` Koffer / Suitcase, `cycle` Zyklus / Cycle, `photos` Momente / Moments, `map` Karte / Map, `games` Spiele / Games, `quiz` Fragen / Quizzes, `near` Nähe / Close, `status` Status, `boxes` Päckchen / Parcels, `buch` Unser Buch / Our book, `us` Wir / Us, `window` Fenster / Window, `plant` Pflanze / Plant, `edit` Einrichten / Decorate, `photo` Foto / Photo |
+| Belongs together: swiping sideways goes through these, back leads to the first | `list`, `calendar`, `dates`, `suitcase`; `photos`, `map`, `us`; `quiz`, `games`; `mail`, `morning`, `boxes`; `near`, `status`; `window`, `plant` |
 | Greetings and their light | Herz / Heart `#FF5A4D` (warmes Rot / warm red); Gute Nacht / Good night `#3D95E8` (Mondblau / moon blue); Vermisse dich / Miss you `#FF9A3D` (Bernstein / amber); Guten Morgen / Good morning `#FFE36E` (Sonnengelb / sun yellow) |
 | Sample knock in ms | 0, 320, 640, 1300, 1620 |
 | Wrapping paper | Packpapier / Kraft paper `#C49A6C`, Terracotta `#B8441C`, Navy `#1F3A5F`, Tannengrün / Fir green `#2F7F73`, Honiggelb / Honey yellow `#F0C75E` |
 | Ribbon | Weiß / White `#FFFDF6`, Terracotta `#D9603B`, Navy `#12243B`, Gold `#E0B04A` |
-| Places of 1 to 4 notes on the fridge (x, y) | 1: 92, 150; 2: 92, 150 · 112, 462; 3: 92, 150 · 112, 408 · 84, 548; 4: 92, 150 · 112, 350 · 84, 440 · 120, 530 |
-| Lines shown per note | 1: 5; 2: 3, 2; 3: 2, 1, 1; 4: 1, 0, 0, 0 |
+| Places of 1 to 4 notes on the fridge (x, y) | 1: 92, 150; 2: 92, 150 · 112, 452; 3: 92, 150 · 112, 398 · 84, 470; 4: 92, 150 · 112, 340 · 84, 410 · 120, 480 |
+| Lines shown per note | 1: 5; 2: 3, 0; 3: 2, 0, 0; 4: 1, 0, 0, 0 |
 | Cities offered as a place name (57) | Berlin, Hamburg, München / Munich, Köln / Cologne, Frankfurt, Leipzig, Dresden, Weimar, Erfurt, Jena, Rostock, Freiburg, Stuttgart, Wien / Vienna, Salzburg, Zürich / Zurich, Paris, Nizza / Nice, Amsterdam, Brüssel / Brussels, London, Edinburgh, Dublin, Lissabon / Lisbon, Porto, Madrid, Barcelona, Rom / Rome, Venedig / Venice, Mailand / Milan, Kopenhagen / Copenhagen, Oslo, Stockholm, Tromsø, Reykjavík / Reykjavik, Prag / Prague, Krakau / Krakow, Budapest, Athen / Athens, Istanbul, New York, Boston, Philadelphia, Washington, Chicago, Miami, Toronto, Montréal / Montreal, San Francisco, Los Angeles, Marrakesch / Marrakesh, Kapstadt / Cape Town, Tokio / Tokyo, Bangkok, Bali, Sydney, Rio de Janeiro |
 
 ## Sample content
@@ -326,7 +315,7 @@ Combine with `&`, for example `#lang=en&brief`.
 
 ## All texts
 
-1296 pairs, grouped by the place they appear, ready for `values/strings.xml` and `values-en/strings.xml`. `{partner}`, `{me}`, `{days}`, `{date}`, `{title}` and other names in braces are filled in while the page runs; `{n}` is a number, and a choice such as `{Moment|Momente}` becomes a plural or two strings. A text made of several parts appears as its parts.
+1291 pairs, grouped by the place they appear, ready for `values/strings.xml` and `values-en/strings.xml`. `{partner}`, `{me}`, `{days}`, `{date}`, `{title}` and other names in braces are filled in while the page runs; `{n}` is a number, and a choice such as `{Moment|Momente}` becomes a plural or two strings. A text made of several parts appears as its parts.
 
 ### Sample data
 
@@ -622,8 +611,8 @@ Combine with `&`, for example `#lang=en&brief`.
 | Honiggelb | Honey yellow |
 | Weiß | White |
 | Gold | Gold |
-| Aus dem Regal schaut euer Buch heraus. | Your book sticks out of the shelf. |
-| {partner} hat euer Buch herausgezogen. | {partner} pulled out your book. |
+| Auf dem Wandschrank liegt euer Buch schief. | Your book lies askew on the wall cabinet. |
+| {partner} hat in eurem Buch gelesen. | {partner} has been reading your book. |
 | Auf dem Couchtisch dampft eine Tasse Tee. | A cup of tea is steaming on the coffee table. |
 | {partner} hat dir einen Tee hingestellt. | {partner} made you a cup of tea. |
 | Am Kühlschrank hängt ein neuer Zettel. | A new note hangs on the fridge. |
@@ -641,25 +630,19 @@ Combine with `&`, for example `#lang=en&brief`.
 | Zurück ins Zimmer | Back to the room |
 | Programme | Apps |
 
-### Top bar and panel
+### Header, row at the bottom
 
 | German | English |
 | --- | --- |
-| Status ansehen und ändern | View and change status |
+| Du: | You: |
+| Unsichtbar | Invisible |
+| Status ändern | Change status |
 | ist da | is here |
 | Erfurt · zusammen | Erfurt · together |
 | Heute | Today |
 | Heute seht ihr euch | You meet today |
 | {n} {day\|days} bis zum Wiedersehen | {n} {day\|days} until you meet |
 | Einstellungen | Settings |
-| Du: | You: |
-| Unsichtbar | Invisible |
-| Einrichten | Decorate |
-| Zimmer fotografieren | Photograph the room |
-| Rundgang starten | Start the tour |
-| Antippen wählt aus, Ziehen versetzt | Tap to choose, drag to move |
-| Ziehen zum Drehen · Tippe auf Dinge und Figuren | Drag to turn · Tap things and figures |
-| Lange auf den Boden drücken zeigt alles | Press and hold the floor to see everything |
 | Du | You |
 | Offline – wird synchronisiert, sobald du online bist | Offline – syncs as soon as you are back |
 | Näher | Zoom in |
@@ -667,58 +650,58 @@ Combine with `&`, for example `#lang=en&brief`.
 | Ansicht zurücksetzen | Reset view |
 | {partner} ist bei dir. | {partner} is with you. |
 | Auf dem Tisch liegt ein Brief. | A letter lies on the table. |
-| Handy weg. Das Zimmer wartet, bis ihr wieder zwei Städte braucht. | Put the phone away. The room will wait until you need two cities again. |
+| {partner} ist bei dir. Handy weg. | {partner} is with you. Phone away. |
 | Moment festhalten | Capture a moment |
 | Beenden | End preview |
+| Nochmal | Again |
 | Nochmal ansehen | Watch again |
 | Anpingen | Ping |
 | Brief | Letter |
-| Tagesfrage | Question of the day |
-| Was würdest du heute gern mit mir essen? | What would you like to eat with me today? |
-| Programme | Apps |
-| Zimmer | Room |
-| Post | Post |
-| Pläne | Plans |
-| Erinnern | Memories |
-| Spielen | Play |
-| Nähe | Close |
-| Unser Buch | Our book |
-| Morgenzettel | Morning note |
-| Fragen | Questions |
-| Spiele | Games |
+| Morgen | Morning |
+| Tagesfrage | Question |
+| Zettel | Notes |
+| Treffen | Visit |
+| Dates | Dates |
+| Koffer | Suitcase |
 | Zyklus | Cycle |
+| Momente | Moments |
+| Karte | Map |
+| Spiele | Games |
+| Fragen | Quizzes |
+| Nähe | Close |
+| Status | Status |
+| Päckchen | Parcels |
+| Unser Buch | Our book |
+| Wir | Us |
+| Fenster | Window |
+| Pflanze | Plant |
+| Einrichten | Decorate |
+| Foto | Photo |
+| Alles im Zimmer | Everything in the room |
+| , neu | , new |
 
 ### Names of the objects
 
 | German | English |
 | --- | --- |
-| Quiz | Quiz |
-| Dates | Dates |
-| Spielen | Play |
-| Treffen | Visit |
-| Momente | Moments |
-| Zettel | Notes |
-| Brief | Letter |
-| Anpingen | Ping |
 | Fenster | Window |
-| Pflanze | Plant |
-| Päckchen | Parcels |
-| Sessel | Armchair |
-| Sessel: Lesen | Armchair: read |
-| Schreibtisch | Desk |
-| Schreibtisch: Arbeiten | Desk: work |
-| Haustier | Pet |
-| Karte | Map |
-| Koffer | Suitcase |
-| Status | Status |
-| Schlüsselbrett: Status | Key board: status |
-| Wir | Us |
+| Momente | Moments |
+| Bilderwand: Momente, Karte, Zeitachse, Wir, euer Buch | Picture wall: moments, map, timeline, us, your book |
+| Planen | Plan |
+| Kühlschrank: Zettel, Wiedersehen, Dates, Koffer, Zyklus | Fridge: notes, next visit, dates, suitcase, cycle |
+| Fragen & Spiele | Quizzes & games |
+| Regal: Tagesfrage, Quiz, Spiele | Shelf: question of the day, quizzes, games |
+| Anpingen | Ping |
+| Lampe: Anpingen und Klopfen | Lamp: ping and knock |
+| Post | Post |
+| Beistelltisch: Briefe und Päckchen | Side table: letters and parcels |
 
 ### Room gestures
 
 | German | English |
 | --- | --- |
 | , neu | , new |
+| Lange auf den Boden drücken zeigt, was du antippen kannst. | Press and hold the floor to see what you can tap. |
 | Rückgängig gemacht. | Undone. |
 | Mit zwei Fingern zoomen und verschieben, doppelt tippen setzt die Ansicht zurück. | Pinch with two fingers to zoom and pan, double-tap to reset the view. |
 | Da stand schon etwas. Ein Stück daneben passt es. | Something was already there. It fits just next to it. |
@@ -817,22 +800,23 @@ Combine with `&`, for example `#lang=en&brief`.
 | Im Zimmer ziehen versetzt das Stück. Es rastet im 25-cm-Raster ein und weicht anderen Möbeln aus. | Drag it in the room to move it. It snaps to a 25 cm grid and avoids other furniture. |
 | Zimmer ist wieder wie am Anfang. | The room is back to the start. |
 
-### Key board (`status`)
+### Status (`status`)
 
 | German | English |
 | --- | --- |
-| Schlüsselbrett | Key board |
-| Ich | Me |
-| Unsichtbar | Invisible |
-| Nur in dieser Demo: Probiere aus, wie {partner} bei dir im Zimmer erscheint. In echt stellt das nur {partner} selbst ein. | Only in this demo: try how {partner} shows up in your room. In reality only {partner} can set it. |
+| Status | Status |
+| Was macht {partner}? | What is {partner} up to? |
 | Bis ich ändere | Until I change |
 | 1 Std. | 1 h |
 | 4 Std. | 4 h |
+| Unsichtbar | Invisible |
 | {partner} sieht nur „Weg“, ohne Hinweis | {partner} only sees “Away”, without notice |
 | Gute Nacht sagen | Say good night |
 | Schlaf gut. {partner} findet morgen deinen Gutenachtzettel. | Sleep well. {partner} will find your good-night note. |
+| Nur in dieser Demo: Probiere aus, wie {partner} bei dir im Zimmer erscheint. In echt stellt das nur {partner} selbst ein. | Only in this demo: try how {partner} shows up in your room. In reality only {partner} can set it. |
 | {partner}s Tag | {partner}’s day |
 | jetzt | now |
+| Ich | Me |
 | Es wartet im Zimmer. | It waits in the room. |
 | steht für {partner} auf dem Tisch. | is on the table for {partner}. |
 
@@ -940,6 +924,15 @@ Combine with `&`, for example `#lang=en&brief`.
 | Unsere Zettel | Our notes |
 | noch {n} | {n} left |
 | Dazuschreiben | Add something |
+| Wiedersehen | Next visit |
+| Heute | Today |
+| Dates | Dates |
+| abgemacht | agreed |
+| Ideen für euch | Ideas for you |
+| {partner}s Koffer | {partner}’s suitcase |
+| von | of |
+| Noch leer | Still empty |
+| Zyklus | Cycle |
 | Buchstabenmagnete: | Letter magnets: |
 | noch kein Wort | no word yet |
 | Zettel | Note |
@@ -969,15 +962,14 @@ Combine with `&`, for example `#lang=en&brief`.
 | Tür zu | Close the door |
 | {Steht auf eurer Liste.\|{n} Dinge stehen auf eurer Liste.} | {Added to your list.\|{n} things added to your list.} |
 | Steht schon alles auf eurer Liste. | It is all on your list already. |
+| Weihnachtsmarkt am Dom | Christmas market at the cathedral |
+| Pancakes zum Frühstück | Pancakes for breakfast |
+| Schlittschuh laufen | Ice skating |
 
 ### Calendar (`calendar`)
 
 | German | English |
 | --- | --- |
-| Konzept | Concept |
-| Weihnachtsmarkt am Dom | Christmas market at the cathedral |
-| Pancakes zum Frühstück | Pancakes for breakfast |
-| Schlittschuh laufen | Ice skating |
 | Heute | Today |
 | {day\|days} bis ihr euch seht | {day\|days} until you meet |
 | An diesem Tag seht ihr euch | This is the day you meet |
@@ -1020,10 +1012,6 @@ Combine with `&`, for example `#lang=en&brief`.
 | Datum | Date |
 | Wunschzettel | Wish list |
 | {n} von {n} mit Herz | {n} of {n} with a heart |
-| {partner}s Koffer | {partner}’s suitcase |
-| {n} von {n} eingepackt | {n} of {n} packed |
-| Wird bald gepackt | Gets packed soon |
-| Zyklus | Cycle |
 | Beide wach | Both awake |
 | Wunschzettel für den Besuch | Wish list for the visit |
 | Wunsch von | Wished by |
@@ -1192,7 +1180,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | „Guten Morgen. Ich habe deinen Gutenachtgruß gesehen und bin mit einem Lächeln eingeschlafen.“ | “Good morning. I saw your good-night note and fell asleep smiling.” |
 | Zettel weglegen | Put the note away |
 
-### Table (`games`), puzzle
+### Games (`games`), puzzle
 
 | German | English |
 | --- | --- |
@@ -1215,6 +1203,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | German | English |
 | --- | --- |
 | Regal | Shelf |
+| Spielekiste | Games box |
 | Noch leer. Beantwortet die Tagesfrage, dann steht hier eure erste Seite. | Still empty. Answer the question of the day and your first page appears here. |
 | Ein Zettel für {partner} | A note for {partner} |
 | Irgendwann findet {partner} ihn hier. | {partner} will find it here one day. |
@@ -1243,7 +1232,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Du | You |
 | In unserem Buch ansehen | See it in our book |
 
-### This or That (`tot`)
+### Dies oder das (`tot`)
 
 | German | English |
 | --- | --- |
@@ -1255,6 +1244,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Serie | Series |
 | Nachteule | Night owl |
 | Frühaufsteher | Early bird |
+| Dies oder das | This or That |
 | Ihr tickt fast gleich. | You think alike. |
 | Halb und halb. Passt doch. | Half and half. Not bad. |
 | Gegensätze ziehen sich an. | Opposites attract. |
@@ -1327,7 +1317,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Fertig, {partner} rät | Done, {partner} guesses |
 | {partner}: „Eiffelturm!“ in 18 Sekunden. | {partner}: “Eiffel Tower!” in 18 seconds. |
 
-### Pinboard (`dates`)
+### Dates (`dates`)
 
 | German | English |
 | --- | --- |
@@ -1428,10 +1418,9 @@ Combine with `&`, for example `#lang=en&brief`.
 | Bilderwand | Picture wall |
 | Noch kein Moment. Haltet den ersten fest. | No moments yet. Capture your first one. |
 | Von | By |
-| Tag | Day |
-| Moment | moment |
-| Momente | moments |
-| Diaabend | Slide night |
+| Wir | Us |
+| Unser Buch | Our book |
+| Diaabend | Slides |
 | Moment festhalten | Capture a moment |
 | Zimmer als Moment | Room as a moment |
 | Neuer Moment | New moment |
@@ -1638,11 +1627,6 @@ Combine with `&`, for example `#lang=en&brief`.
 | German | English |
 | --- | --- |
 | Sprache | Language |
-| Untere Leiste | Bottom bar |
-| Bei Bedarf | When needed |
-| Immer sichtbar | Always shown |
-| Die Leiste ist im Zimmer ausgeblendet. Sie erscheint, wenn du auf „Programme“ tippst. | The bar stays hidden in the room. It appears when you tap “Apps”. |
-| Die Leiste bleibt auch im Zimmer sichtbar. | The bar also stays visible in the room. |
 | Darstellung | Appearance |
 | Hell | Light |
 | Dunkel | Dark |
@@ -1732,7 +1716,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Tage zusammen und Meilensteine | Days together and milestones |
 | Spitznamen, Farben, dunkles Design | Nicknames, colours, dark theme |
 | Konzept | Concept |
-| Alles mit dem Etikett „Konzept“ ist Erkundung: das Zimmer selbst, Status und Gesten, Briefe, Spiele, die Karte, der Besuchstag, Einrichten, Laufen und Effekte. Es ist kein Versprechen für die App. | Everything labelled “Concept” is exploration: the room itself, status and gestures, letters, games, the map, the visit day, decorating, walking and effects. It is not a promise for the app. |
+| Alles mit dem Etikett „Konzept“ ist Erkundung: das Zimmer selbst, Status und Gesten, Briefe, Spiele, die Karte, der Besuchstag, Einrichten, Laufen und Effekte. Auch wo „In der App“ steht, ist manches nur hier zu sehen: mehrere Zettel mit Buchstabenmagneten und dem Inneren des Kühlschranks, am Kalender das Abreißen, der Wunschzettel, das Einkreisen und „Beide wach“, im Schrank die Andenken, hinter den Fotos die Rückseiten und der Diaabend. Nichts davon ist ein Versprechen für die App. | Everything labelled “Concept” is exploration: the room itself, status and gestures, letters, games, the map, the visit day, decorating, walking and effects. Even where it says “In the app”, some things exist only here: several notes with letter magnets and the inside of the fridge, tearing off calendar pages, the wish list, circling a day and “Both awake”, the souvenirs in the cabinet, the backs of the photos and the slide night. None of it is a promise for the app. |
 | Gebaut mit | Built with |
 | Eine HTML-Datei und Three.js. Keine Schriften, Bilder oder Töne von außen: Texturen und Klänge entstehen im Browser. Deine Änderungen bleiben in deinem Browser. | One HTML file and Three.js. No fonts, images or sounds from outside: textures and sounds are made in the browser. Your changes stay in your browser. |
 | Rundgang | Tour |
@@ -1777,7 +1761,7 @@ Combine with `&`, for example `#lang=en&brief`.
 | Euer Zimmer | Your room |
 | Hier seht ihr, was ihr beide gerade macht. Dreh das Zimmer mit dem Finger. | See what you are both up to. Turn the room with your finger. |
 | Tippt auf alles | Tap everything |
-| Figuren, Möbel und Zettel holt ihr ganz nah heran. Die Leiste erscheint nur, wenn du sie brauchst. | Figures, furniture and notes: each one comes right up close. The bar only shows when you need it. |
+| Figuren, Möbel und Zettel holt ihr ganz nah heran. Unten liegt alles in einer Reihe, wisch sie zur Seite. | Figures, furniture and notes: each one comes right up close. Everything is also in one row at the bottom, slide it sideways. |
 | Richtet es zusammen ein | Make it yours |
 | Formen, Farben, Aussicht und Figuren: Es ist euer gemeinsamer Ort. | Shapes, colours, view and figures: it is your shared place. |
 | Überspringen | Skip |

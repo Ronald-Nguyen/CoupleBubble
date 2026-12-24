@@ -30,13 +30,13 @@ Everything you need to build the room again, in Android or anywhere else, withou
 
 ## The idea in ten sentences
 
-1. There is **one screen**: a room seen from a corner, 6.4 × 6.4 m, with two figures.
+1. There is **one screen**: a room as tall as the phone, 6.6 × 10.5 m, seen straight on, with two figures.
 2. Each person has **one state out of nine**, set by hand. It decides where the figure is and how the light looks.
-3. Every object is a **door to one feature**.
+3. **Seven places** hold everything: fridge, picture wall, shelf, side table, lamp, window and the two figures.
 4. A tap moves the **camera** until the object's surface stands square in front of you at a fixed size.
 5. Exactly there, **normal UI** (buttons, fields) is laid on the surface.
 6. You can **take one thing in your hand**; there is no third level.
-7. Closing runs the same thing backwards, to the angle you came from.
+7. Closing runs the same thing backwards, **one step at a time**: a tap beside it is enough.
 8. The room's look is **data**: 19 pieces, each with a form, a material and colours.
 9. The couple shares room, content and states; the look of the interface belongs to each phone.
 10. Nothing measures the partner: no last seen, no read receipts, no streaks.
@@ -54,7 +54,7 @@ flowchart LR
     shared --> VM[RoomViewModel]
     device --> VM
     VM -->|RoomUiState| Scene[Scene: furniture, figures, light]
-    VM -->|RoomUiState| Bars[Top bar, panel, bottom bar]
+    VM -->|RoomUiState| Bars[Header, bottom row]
     VM -->|StationUiState| St[Close-up content]
     Scene -->|tap on object| VM
     St -->|events| VM
@@ -93,11 +93,11 @@ Each step runs and can be shown. Do not start a step before the one above it fee
 | 2 | Room shell, light, all 19 pieces in their **first** form | Looks like [`room.png`](screenshots/room.png) | [The 3D room](#the-3d-room) |
 | 3 | Camera: turn, zoom, move, reset | Never shows a wall from behind | [Camera](#camera) |
 | 4 | Figures, nine states, walking, door | Every state looks like its [picture](FEATURES.md#figures-and-states) | [Figures](#figures) |
-| 5 | Top bar, panel, names, highlight, touch | A tap 24 dp beside a small object hits it | [Touch](#touch) |
+| 5 | Header, bottom row, names, highlight, touch | A tap 24 dp beside a small object hits it | [Touch](#touch) |
 | 6 | **Close-up engine with the letter** (the hardest object, so it proves the engine) | [Checklist](#acceptance-checklist) passes for it | [The close-up engine](#the-close-up-engine) |
-| 7 | Key board, fridge, calendar, moments: what the Android app already has, plus states | Uses the existing repositories | [Data in Firestore](#where-the-data-lives-in-firestore) |
+| 7 | Status, fridge, calendar, moments: what the Android app already has, plus states | Uses the existing repositories | [Data in Firestore](#where-the-data-lives-in-firestore) |
 | 8 | Decorating with all forms, drag, undo | Every close-up still works with every form | [FEATURES](FEATURES.md#decorating) |
-| 9 | The remaining objects, one by one, simplest first: plant, lamp, window, parcels, cabinet, close, shelf, table, pinboard, suitcase, map | Each one passes the checklist before the next begins | [All 17 surfaces](#all-17-surfaces) |
+| 9 | The remaining objects, one by one, simplest first: plant, lamp, window, parcels, „Wir“, close, shelf, games, dates, suitcase, map | Each one passes the checklist before the next begins | [All 17 surfaces](#all-17-surfaces) |
 | 10 | Visit day, tour, photo mode, widgets | | [FEATURES](FEATURES.md) |
 
 If you want the shortest useful version: steps 0–7. That is a room that shows how the other is, a letter, notes, the countdown and your moments.
@@ -124,10 +124,10 @@ One object, saved as JSON under `cb3d.v3`. **Loading is forgiving:** start from 
 | `wake` | `{noah: [up, sleep], mila: …}` | 7, 23 | up 4–12, sleep 18–26 (26 = 2:00) |
 | `cyc` | `{who, mode, len, fert, quiet, days, wish, share, rem}` | Mila keeps it | Cycle calendar. `mode` = `zyklus`, `wunsch`, `schwanger`, `pause`; `len` = cycle length until one is known (28); `share` = `{phase, next, fert, mood}`; `rem` = `{per, fer, pill, log}`; `days` = list of `{d, f, s, m, …}` or `null` for the sample: `f` bleeding 0–4, `s` symptoms, `m` mood (lists of indexes), optional `e` energy, `w` sleep, `z` discharge, `x` sex, `p` pill, `o`/`g` tests, `t` temperature 35–40, `n` note ≤ 200, `end` = 1 when the period was ended by hand |
 | `news` | `{mail, boxes, photos}` | | Something unseen lies on this object |
-| `traces` | `{quiz, games, list}` | | Left on purpose by the partner; cleared after your visit there |
+| `traces` | `{photos, games, list}` | | Left on purpose by the partner; cleared after your visit there |
 | `morning` | boolean | false | A note lies on the pillow |
 | `letters` | list of `{d, by, t, enc?}` | 3 | `t` ≤ 600; `enc` = `{m: momentId}` or `{f: 1}`; newest last |
-| `drafts` | `{mail, enc, air, moment, list}` | empty | Unsent input. Belongs to the **phone**, not to Firestore |
+| `drafts` | `{mail, enc, air, moment, list, neu, card, wrap, cap}` | empty | Unsent input. Belongs to the **phone**, not to Firestore |
 | `list` | list of `{t, c}` | 3 | Main note; `t` ≤ 60, `c` = ticked |
 | `lists` | list of `{id, t, items}` | 1 | ≤ 3 more notes, name ≤ 30 |
 | `noteAt` | `{noteId: [x, y]}` | – | Place on the door; x 12–112, y 140–600 |
@@ -200,7 +200,7 @@ A proposal that fits the free Spark plan and the existing schema (`FirestoreSche
 | `gestures/{id}` | `type`, `from`, `knock` (≤ 24 times) | sender; the receiver deletes it after playing, and the sender's screen never mentions that | Hug, poke, ping, knock, gifts |
 | `questions/{day}/answers/{uid}` | `text` ≤ 200 | that person, once | Question of the day, our book |
 | `questions/{day}/slips/{uid}` | `text` ≤ 140 | that person | Notes in the book |
-| `dates/{ideaId}` | `yes.{uid}`, `title`, `length`, `place`, `state` = open, agreed, done, `doneOn` | own vote; both | Pinboard, stubs, wish pins |
+| `dates/{ideaId}` | `yes.{uid}`, `title`, `length`, `place`, `state` = open, agreed, done, `doneOn` | own vote; both | Dates, stubs, wish pins |
 | `suitcase/current` | `items`, `wishes` | the traveller packs, the other one wishes | Suitcase |
 | `plant/current` | `level`, `pickedOn`, `pressed.{uid}` | both, in a transaction | Plant |
 | `parcels/{id}` | `label`, `paper`, `ribbon`, `text`/`memoryId`/`flower`, `hint`, `from`, `opensOn` | sender; that you opened it stays on your phone, or the sender would get a read receipt | Parcels, capsules |
@@ -218,41 +218,47 @@ A proposal that fits the free Spark plan and the existing schema (`FirestoreSche
 
 ## The 3D room
 
-Units are metres. x runs right along the back wall, z runs towards the viewer, y is up. The room is seen from the corner x+, z+.
+Units are metres. x runs right along the back wall, z runs towards the viewer, y is up. The room is a box with an open front, and you look straight into it from there.
 
 | Part | Numbers |
 | --- | --- |
-| Floor | 6.4 × 6.4, centre at 0, 0 |
-| Walls | Two only: back wall (z ≈ −3, faces +z) and left wall (x ≈ −3, faces +x), 4.6 high |
-| Door | Back wall, x = −2.5; figures step out at z = −2.62 |
+| Inside | x −3.4 … 3.2, z −3 … 7.2; about 6.6 × 10.5 m, close to the shape of the display between header and bottom row |
+| Floor, back wall | 24 m wide, the floor 17 m deep, the back wall 14 m high: they run past every screen edge, so there is never a backdrop to be seen |
+| Side walls | Planes that are visible from inside only; when the room is turned they never cover it |
+| Door | Back wall, x = −2.9; figures step out at z = −2.62 |
 | Window | Back wall, centre (0.2, 2.55) |
 
 ```
-        back wall (z = -3)
-   door    calendar     window        frames
-   key board  suitcase   SOFA   stove | fridge
- l +-------------------------------------------+
- e | shelf                                     |
- f | (left wall)       rug, coffee table       |
- t | armchair                          desk    |
-   | parcels                                   |
- w | lamp   (pinboard and map above)           |
- a |            plant      pet      side table |
- l +-------------------------------------------+
- l                       you look from here, lower right corner
+                 back wall (z = -3)
+   door   shelf      WINDOW         picture wall
+ +--------------------------------------------------+
+ | tree  suitcase     SOFA           stove | fridge |
+ | plant                                            |
+ |                                                  |
+ | lamp         rug, coffee table        side table |
+ |                                          parcels |
+ |                                                  |
+ | armchair            pet                          |
+ |                                            desk  |
+ +--------------------------------------------------+
+            you look from here, straight on
 ```
 
 | Movable piece | Starts at x, z | | Fixed piece | Position |
 | --- | --- | --- | --- | --- |
-| `lampe` | −2.3, 2.3 | | Key board | −1.66, 1.5, −2.975 |
-| `post` side table | 2.5, 1.45 | | Cabinet „Wir“ | −2.52, 3.3, −2.93 |
-| `sessel` | −1.55, 1.25 (turned 1 rad) | | `kalender` | −1.7, 2.5, −2.95 |
-| `schreibtisch` | 2.25, 0.1 | | `kueche` fridge | x = 2.72 |
-| `pflanze` | −0.2, 2.5 | | Suitcase | −1.52, 0, −1.98 |
-| `paeckchen` | −2.2, 1.45 | | Winter tree | −1.7, −2.56 |
-| Pet | 1.3, 1.3 | | Pinboard, map | left wall, z = 1.6; y 1.6 and 2.41 |
+| `lampe` | −2.7, 2.3 | | `kueche` fridge | x = 2.72 |
+| `post` side table | 2.5, 1.45 | | `regal` shelf | back wall, x = −1.83 |
+| `paeckchen` | beside the side table | | `rahmen` pictures | back wall, x = 2.25, y 3.16 |
+| `sessel` | −2.1, 4.5 | | `karte` map | back wall, 2.5, 3.72, at .5 |
+| `schreibtisch` | 2, 5.1 | | `wir` cabinet | back wall, 2.07, 1.76, at .42 |
+| `pflanze` | −1.98, .62 | | `kalender` | fridge door, 2.86, 1.44, at .27 |
+| Pet | .1, 4.3 | | `pinnwand` | fridge door, 2.79, .62, at .17 |
+| | | | Suitcase | −1.86, 0, −1.78 |
+| | | | Winter tree | −2.84, −1.05 |
 
-- **Moving:** x and z stay in −2.55 … 2.75 and snap to 0.25. If the footprint overlaps another piece by more than 0.04, search rings of 0.25 up to 2.5 m for the nearest free place.
+**Small copies instead of more walls.** Calendar, pinboard, map and cabinet are built at full size in their own coordinates and then hung as a scaled group: `hang(id, origin, k, turn, position)`. `surfIn()` puts the surface of the close-up through the same matrix, so the camera simply flies closer and the UI does not know how small the thing is. A new form of the piece, or another fridge, only calls `hangAll()` again.
+
+- **Moving:** x stays in −2.95 … 2.8, z in −2.55 … 5.2, both snap to 0.25. If the footprint overlaps another piece by more than 0.04, search rings of 0.25 up to 2.5 m for the nearest free place.
 - **Every form returns its measures** (seat height, top edge, reading height of the books, the face of the lamp). Poses and close-ups use only these, never the form's name. This is what keeps 60 forms working with 17 close-ups.
 - **Materials:** fabric, velvet, leather, wood, painted, metal, terrazzo, glass: small canvas textures (stripes, grain, herringbone …) tinted with the chosen colour, plus roughness and metalness.
 - **Light:** one sun with shadow, one sky light, one lamp. Values per mood are in the [reference](REFERENCE.md#light); blend between them. `night` also lifts the glow of windows, fairy lights and the lamp.
@@ -290,7 +296,7 @@ About 1.3 m tall, large head, built from capsules and spheres.
 | hold | hand in hand, swinging .16 at 1.9 rad/s | |
 | lean | sofa, tilted ± .2 | |
 
-**Walking.** 24 × 24 cells of .25 m from −3; a cell is blocked if a footprint (plus .16 m) covers it. A* over the cells, then drop every corner that a straight line can skip. Speed = max(3 m/s, length / .75 s), so no walk takes longer than .75 s. Legs swing .6 · sin(7.5 · distance). Walk only if the target is more than .6 m away, otherwise blend.
+**Walking.** 27 × 34 cells of .25 m from x −3.4, z −3; a cell is blocked if a footprint (plus .16 m) covers it. A* over the cells, then drop every corner that a straight line can skip. Speed = max(3 m/s, length / .75 s), so no walk takes longer than .75 s. Legs swing .6 · sin(7.5 · distance). Walk only if the target is more than .6 m away, otherwise blend.
 
 **Leaving:** walk to the door, open it, step out while fading (.45 s), close it, show the shadow on the sofa. **Returning** runs the other way.
 
@@ -298,14 +304,17 @@ About 1.3 m tall, large head, built from capsules and spheres.
 
 | Value | Number |
 | --- | --- |
-| Field of view | 30° vertical on the 600 px high scene |
-| Rest | yaw 45°, pitch .5 rad, looking at (0, 1.6, 0), distance `baseR` = 4.35 / (tan 15° · width / height) |
-| Limits | yaw .05–1.5, pitch .2–1.05, distance .55–1.25 × `baseR`, target ± 2.2 m |
-| Drag | yaw −.006 rad per px, pitch +.004 per px |
+| Field of view | 30° vertical at the 412 × 915 design size |
+| Rest | yaw 0, pitch .7 rad, looking at (−.1, .8, z); distance `baseR` and z are **searched**, not fixed |
+| Fit (`fitRoom`) | The nearest distance (26 halvings between 6 and 90) at which the room's width of 6.36 m fits between the screen edges, the height 3.95 m on the back wall stays below the header and the floor at z = 4.6 stays above the bottom row; z then centres it. While decorating the tray replaces the row |
+| Limits | yaw ± .35, pitch .45–1.05, distance .55–1.15 × `baseR`, target x −2.4 … 2.2, z −2.2 … 4.6 |
+| Drag | yaw −.003 rad per px, pitch +.003 per px |
 | Wheel | .01 per step |
 | Spring | critically damped, stiffness 130 (320 with *Kurz*): `v += (k·(goal − x) − 2·√k·v)·dt` |
 
 Position = target + distance · (cos pitch · sin yaw, sin pitch, cos pitch · cos yaw).
+
+**Every phone is filled.** Up to 520 px window width the page is as wide as the window: the virtual screen is 412 to 600 wide and up to 1010 high, whatever has the same shape as the device. Close-ups keep their 412 px design and stand in the middle. On anything wider the phone is drawn as a phone.
 
 ## The close-up engine
 
@@ -319,7 +328,7 @@ stateDiagram-v2
     Flying --> Flying: other target, or back
     Open --> InHand: take one thing (320 ms)
     InHand --> Open: put back (220 ms)
-    Open --> Flying: swipe sideways to the next object of the place
+    Open --> Flying: swipe sideways to the next thing of the place, or back to the place it was opened from
     Open --> Returning: back
     Returning --> Room: camera at the angle you had
 ```
@@ -338,7 +347,7 @@ target   = c + u · (W/2 − at.x)/k + v · (at.y − S/2)/k
 
 The camera looks along the normal, so the surface appears without any perspective distortion, exactly `px` wide.
 
-**3. Fly.** 540 ms (250 short), progress q from 0 to 1: `ease = 1 − (1 − q)³ · (1 + .6 q)`. Interpolate yaw (the short way round), pitch, distance and target. At the same time the lens grows from the 600 px scene to the full screen.
+**3. Fly.** 540 ms (250 short), progress q from 0 to 1: `ease = 1 − (1 − q)³ · (1 + .6 q)`. Interpolate yaw (the short way round), pitch, distance and target. At the same time the lens moves from the picture of the room to the middle of the screen.
 
 **4. Lay the UI on it.** Project the four corners of the surface. While flying, stretch the UI onto them with a perspective matrix (homography from four points; CSS `matrix3d`, in Compose `Matrix.setPolyToPoly` or a `graphicsLayer`). Once it stands still, use **plain whole-pixel coordinates**: text stays sharp and touch is exact.
 
@@ -352,7 +361,8 @@ The camera looks along the normal, so the surface appears without any perspectiv
 
 | Field of a station | Meaning |
 | --- | --- |
-| `item`, `own()` | Which meshes belong to it |
+| `item`, `own()` | Which meshes belong to it; a tap that hits none of them is a tap beside it |
+| `free` | There is no object to miss (the shelf fills the screen): every tap that is not on a button is beside |
 | `surface()` | Centre, angles, size; asked again after every change of form |
 | `px`, `at` | Width and centre on the screen ([table](REFERENCE.md#close-ups)) |
 | `place` | Name on the way-back button |
@@ -371,23 +381,23 @@ Widths and screen centres are in the [reference](REFERENCE.md#close-ups). Number
 
 | Station | Centre of the surface | yaw, pitch | w × h |
 | --- | --- | --- | --- |
-| `status` | −1.66, 1.5, −2.955 | 0, 0 | .44 × .82 |
-| `near` | between the two heads, .12 lower | the partner's direction, .1 | max(1.25, distance + .75) |
-| `ping` | face of the lamp shade, of the form | 45°, 0 | of the form |
+| `status` | your own head, .12 lower | your direction, ± .8 at most, .1 | 1.15 × 1.04 |
+| `near` | between the two heads, .12 lower | the partner's direction, ± .8 at most, .1 | max(1.25, distance + .75), alone 1.15 |
+| `ping` | face of the lamp shade, of the form | 0, 0 | of the form |
 | `mail` | side table's top + .0955 | table's rotation, 90° (from above) | .55 × .4 |
 | `list` | 2.72, 1.1, −2.26 | 0, 0 | .66 × 1.5 |
-| `calendar` | −1.7, 2.5, −2.92 | 0, 0 | .8 × 1.12 |
+| `calendar` | hung: −1.7, 2.5, −2.92 before scaling | 0, 0 | .8 × 1.12, times .27 |
 | `morning` | card on the pillow, seat height of the form | 0, 90° − tilt | .24 × .23 |
 | `games` | centre of the table top, of the form | 90°, 90° (from above) | 380/k × 460/k, k of the form |
-| `quiz` | book row at eye level, of the form | 90°, 0 | 1 × .66 |
-| `dates` | −2.872, 2.45, 1.6 | 90°, 0 | .75 × 1.4 |
+| `quiz` | hung: book row at eye level + .33, of the form | 0, 0 | 1 × .66 |
+| `dates` | hung: −2.872, 2.45, 1.6 before scaling | 0, 0 | .75 × 1.4, times .17 |
 | `photos` | 2.25, 3.16, −2.9 | 0, 0 | 1.27 × 2.4 |
-| `map` | −2.738, 2.41, 1.6 | 90°, 0 | 1.86 × 3.9 |
-| `suitcase` open | −1.52, .2, −2.17 | 0, 1.25 | .62 × .86 |
-| `suitcase` closed | −1.52, .4, −1.848 | 0, 0 | .5 × .66 |
-| `us` | −2.52, 3.3, −2.848 | 0, 0 | .78 × 1.52 |
-| `plant` | plant, .62 high | 45°, .1 | .9 × 1.25 |
-| `boxes` | stack, .34 high | 45°, .45 | .94 × .78 |
+| `map` | hung: −2.738, 2.41, 1.6 before scaling | 0, 0 | 1.86 × 3.9, times .5 |
+| `suitcase` open | in the case: 0, .2, −.19 | 0, 1.25 | .62 × .86 |
+| `suitcase` closed | in the case: 0, .4, .132 | 0, 0 | .5 × .66 |
+| `us` | hung: 0, 0, .082 before scaling | 0, 0 | .78 × 1.52, times .42 |
+| `plant` | plant, .62 high | 0, .1 | .9 × 1.25 |
+| `boxes` | stack, .34 high | 0, .45 | .94 × .78 |
 | `window` | the pane, of the form | 0, 0 | of the form |
 
 ## Touch
@@ -399,7 +409,8 @@ Widths and screen centres are in the [reference](REFERENCE.md#close-ups). Number
 | Long press | 520 ms without moving |
 | Double tap | Within 320 ms: reset the camera |
 | Pinch in a close-up | Below .72 of the start: one step back |
-| Swipe in a close-up | From the edge (top 150, sides 20, bottom 85 px) down more than 90 px: back. Sideways more than 90 px and twice as far as down: next object of the same place in the bottom bar |
+| Swipe in a close-up | Down more than 90 px, from anywhere that neither scrolls nor drags: back. Sideways more than 90 px and twice as far as down: next thing of the same place (`GROUPS`) |
+| Tap beside | Pressed **and** released within 10 px, on neither the paper in your hand nor the object, more than 14 px away from any button, not during a flight: back. If a field had the focus on a touch screen, it only loses it |
 | Drag a note | From 8 px |
 | Tear a page | 70 px |
 | Swipe a date card, a picture | 60 px |
@@ -409,16 +420,20 @@ Widths and screen centres are in the [reference](REFERENCE.md#close-ups). Number
 
 ## Navigation and back
 
-One screen, no navigation graph. Back always does the first of these that applies:
+One screen, no navigation graph. Back always does the first of these that applies, **exactly one step**:
 
 1. end the tour
 2. leave photo mode
 3. close an overlay (lock screen, widgets, introduction)
 4. put back what is in your hand
-5. close the bottom bar or its second row
-6. leave the close-up or the page
+5. put away the bottom row called in a close-up
+6. leave the close-up: to the place you came from (`ui.via`: calendar → fridge), otherwise to the room; leave a page
 7. leave decorating
 8. leave the app
+
+Button, Escape, tap beside, swipe down, pinch and the system's back all end in the same function (`goBack()`, `leave()`), so they cannot drift apart. In the browser one history entry exists while anything is open; `popstate` runs one step and sets the entry again if something is still open. Only from the quiet room does Back leave the page.
+
+**Where things belong** is one table (`GROUPS`): the first of each group is the place, the others lead back to it when opened from there. `ROW` holds the bottom row in its order.
 
 A sequence that is playing (visit day, lights out) is skipped by a tap. Keep the open object and the held thing in `SavedStateHandle`, so turning the phone or a process death brings them back.
 
@@ -487,7 +502,7 @@ lit   = (1 − cos angle) / 2          0 = new, 90 = first quarter, 180 = full
 | 900 | charge the lamp; press a blossom |
 | 1300–1400 | show an answer, then turn the page |
 | 2000 | names on arrival |
-| 2800 / 5000 | message / message with undo |
+| 2800 / 7000 | message / message with undo |
 | 4000 | hug after a short tap |
 | 4800 | one step of the tour |
 | 5000 | one picture of the slide night |
@@ -502,6 +517,8 @@ Tokens for both themes are in the [README](README.md#design-system) and match th
 - **Titles on objects** lie on a strip of paper or tape, so they stay readable on any furniture colour.
 - **Fonts:** the app's sans serif; letters, answers and slips use the system's serif or cursive.
 - **Large text** makes a close-up 115 % and lets it scroll; nothing gets a fixed height.
+- **One label per close-up** („Konzept“ or „In der App“) beside its title; a second one only for a part with another status opened inside it (cycle, our book).
+- **No text below 12 px.**
 - **Never:** purple gradients, emojis, sparkle icons, cards inside cards, a panel that slides in from an edge.
 
 ## Speed and battery
@@ -516,7 +533,7 @@ Tokens for both themes are in the [README](README.md#design-system) and match th
 
 ## Accessibility
 
-- Every object is a button in a fixed order ([list](REFERENCE.md#objects-in-the-room)) with name and state; in Compose an invisible, focusable box on each object's place with `contentDescription` and `onClick`.
+- Every place is a button in a fixed order ([list](REFERENCE.md#objects-in-the-room)) with name and state; in Compose an invisible, focusable box on each object's place with `contentDescription` and `onClick`.
 - One live region says in a sentence what the room shows, only when it changes.
 - A close-up is a focus group; opening moves the focus to its title, closing returns it.
 - Each gesture has a button: tear, swipe, shake, tilt, circle, hold.
@@ -530,7 +547,7 @@ Example: the plant.
 1. **Look** at the three pictures in [FEATURES.md](FEATURES.md#plant) and its film strip.
 2. **Data:** `level`, `pickedOn`, `pressed`. Pure rules: `water(level)`, `blooms(level, pickedOn, today)`, `pick()`. Tests.
 3. **Mesh:** a pot and six levels for one form. It reports its height.
-4. **Surface:** centre at the plant, .62 high, 45°, .9 × 1.25 m, 380 px wide, centre at (206, 390).
+4. **Surface:** centre at the plant, .62 high, straight on, .9 × 1.25 m, 380 px wide, centre at (206, 390).
 5. **Content:** title strip at the top, paper with „Stufe 3 von 6“, button *Gießen* below.
 6. **Enter and leave:** a short sway of the leaves.
 7. **Gesture:** the can follows the finger and tilts towards the pot; water runs from 32° on; after 1.1 s the level rises. The button does the same.
@@ -548,7 +565,9 @@ The prototype checks all of this by machine (`tools/shots.mjs --check`). Use it 
 - [ ] The camera returns to the angle from before
 - [ ] No frame is drawn while it stands still
 - [ ] All targets ≥ 48 px, text ≥ 4.5 : 1 on very light and very dark furniture, in both themes
-- [ ] Works with 360 × 740, 412 × 915 and a wide screen, German and English, large text, reduced motion
+- [ ] A tap beside it, the back button, Escape and a swipe each go back exactly one step; a tap or drag inside does not
+- [ ] At most one label, no text below 12 px
+- [ ] Works with 360 × 640, 412 × 915 and a wide screen, German and English, large text, reduced motion
 - [ ] Focus stays inside, returns afterwards; each gesture has a button
 - [ ] Input survives closing; deleting can be undone
 - [ ] Old saved data loads
@@ -569,7 +588,12 @@ The prototype checks all of this by machine (`tools/shots.mjs --check`). Use it 
 | Dates in the sample data grew old | Count them back from today |
 | Checks failed around midnight | Take "today" once per run; the same goes for unit tests with fixed dates |
 | Dark theme looked at only inside the phone: the text beside it was navy on black | Check every theme at every width |
-| A message covered the title of a close-up | Messages at the top only over the room's bars; test with a message visible |
+| A message covered the title of a close-up | Messages stand at the bottom; test with a message visible |
+| The message at the bottom swallowed the tap that should close the paper | Only its button takes taps, the rest lets them through |
+| The tap that skips the flight also pressed the button that appeared under the finger | Swallow the click of a touch that began during the flight |
+| A tap just beside a small button closed everything | 14 px around every button count as "missed the button", not as "beside" |
+| A square room in a tall display left two thirds empty | Give the room the shape of the display and search the camera distance instead of fixing it |
+| Everything on the walls at reading size looked like a shop | Hang small copies at the place they belong to; the close-up makes them big |
 
 ## Keeping the documents up to date
 

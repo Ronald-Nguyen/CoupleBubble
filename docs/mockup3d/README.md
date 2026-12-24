@@ -39,7 +39,7 @@ They are **updated continuously, in the same commit as every change** ([rules](R
 4. [Guided tour and first start](#guided-tour-and-first-start)
 5. [The room](#the-room)
 6. [Opening things: close-ups](#opening-things-close-ups)
-7. [Bottom bar](#bottom-bar)
+7. [Bottom row](#bottom-row)
 8. [Figure states](#figure-states)
 9. [Closeness: gestures and gifts](#closeness-gestures-and-gifts)
 10. [Decorating the room](#decorating-the-room)
@@ -70,20 +70,22 @@ They are **updated continuously, in the same commit as every change** ([rules](R
 
 **Key decisions.**
 
-- The room *is* the home screen, and its objects are the menu.
+- The room *is* the home screen and fills the whole display. Seven places hold every feature, and one row at the bottom, sliding sideways, reaches all of them directly.
 - A state changes where a figure is, how it sits and what it holds, so it reads without colour or text.
-- An object is used where it stands: the camera flies up to it until it fills the screen, and its own surface becomes the interface. All 17 places work this way; no panel slides in from an edge. Nothing blocks: one tap skips.
+- An object is used where it stands: the camera flies up to it until it fills the screen, and its own surface becomes the interface. All 17 close-ups work this way; no panel slides in from an edge. Nothing blocks: one tap skips, and a tap beside it closes.
 - The room belongs to both; the look of the interface belongs to each device.
 
-**What was built.** A one-file prototype of about 500 KB: a lit, rotatable room with two walking figures, a door, nine states, 27 apps and pages with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
+**What was built.** A one-file prototype of about 500 KB: a lit room as tall as the phone, with two walking figures, a door, nine states, 27 apps and pages with an effect per object, a drawn world map of your moments, a visit day, a furniture inspector (19 items with forms, materials and any colour), a contrast-safe custom accent, a guided tour, keyboard access to the 3D objects, focus that stays inside what is open, deep links and a Playwright check that keeps it free of errors and external requests.
 
 ## Feature status
 
 | Status | Meaning |
 | --- | --- |
-| `App` | Exists in the Android app today. The prototype shows it in the room's style; its object carries a quiet „In der App“ label |
+| `App` | Exists in the Android app today. The prototype shows it in the room's style; its close-up carries one quiet „In der App“ label |
 | `Geplant` | Decided for the app; the prototype is its specification |
-| `Konzept` | Showcase or exploration only, no commitment. Its object carries the quiet „Konzept“ label |
+| `Konzept` | Showcase or exploration only, no commitment. Its close-up carries one quiet „Konzept“ label |
+
+**One label per close-up**, beside its title. What is only a concept *inside* an app feature (tearing off calendar pages, the magnet letters) is listed in the table below and on *Über diesen Prototyp*, not marked piece by piece.
 
 The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENTS.md) (*Prototype-First Workflow (3D Room)*).
 
@@ -106,7 +108,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Plant, „Öffne, wenn …“ parcels, time capsules | `Konzept` | |
 | Decorating: inspector, forms, materials, saved rooms, custom accent | `Konzept` | |
 | Walking, opening effects, highlight styles, lights out | `Konzept` | |
-| Close-ups of every object | `Konzept` | Only the way of opening. What the fridge, the calendar, the picture wall and „Wir“ do stays `App`; tearing off calendar pages, the wish list, the suitcase and the visit preview are `Konzept` and marked one by one on the calendar |
+| Close-ups of every object | `Konzept` | Only the way of opening. What the fridge, the calendar, the picture wall and „Wir“ do stays `App`; tearing off calendar pages, the wish list, the suitcase and the visit preview are `Konzept`, named on the about page |
 | Fridge extras: several notes, dragging, letter magnets, looking inside | `Konzept` | The shared list itself stays `App`. In the app each note would be its own list document; the word is one field of the space |
 | Lamp extras: knocking, a light for each greeting | `Konzept` | A knock is a list of up to 24 times within five seconds, played as light and vibration |
 | Picture extras: a back with one line from each of you, slide night | `Konzept` | A moment gets `lines` per person (60 characters); the slide night only reads moments |
@@ -116,7 +118,7 @@ The rules for moving a feature between statuses are in [`AGENTS.md`](../../AGENT
 | Letter extras: old letters, enclosures, sealing wax in the sender’s colour, airmail | `Konzept` | A letter keeps its date, sender, text, an enclosed moment (its id) or flower, and whether it goes by airmail; nobody learns when it was opened |
 | Breath on the glass, the same moon | `Konzept` | A drawing is a few lines with a date (`breath`) and shows only on that day; the moon phase is calculated on the device (within 1° of five published phases in the checks) |
 | Puzzle from a moment | `Konzept` | Twelve pieces, each of you holds six; the partner’s moves are simulated |
-| Pinboard extras: thread on a match, time filter, your own card, ticket stubs | `Konzept` | Own cards (`own`), agreed dates (`plan`) and stubs (`stubs`) are kept; a stub opens the form for a new moment |
+| Date extras: thread on a match, time filter, your own card, ticket stubs | `Konzept` | Own cards (`own`), agreed dates (`plan`) and stubs (`stubs`) are kept; a stub opens the form for a new moment |
 | Day and night on the map, thread through your story | `Konzept` | The sun’s position is calculated from the clock (checked against solstices and equinox); nothing about the two of you is derived from it |
 | Suitcase extras: tags, boarding pass, side pocket, way home | `Konzept` | The side pocket opens only on the visit day; for two days after a visit the case stands packed again (`after`), and the visit joins the souvenirs |
 | Plant: tilt the can, pressed blossom | `Konzept` | Pouring needs the can tilted over the pot for a good second; the picked blossom is back the next day (`bloomAt`) and joins the pressed flowers for letters and parcels |
@@ -150,7 +152,7 @@ First-time visitors get a **guided tour** (*Rundgang*, about 30 seconds). A smal
 6. *Gemeinsam einrichten:* the room changes to the *Waldhaus* mood.
 7. *Jetzt du:* everything marked „Konzept“ is exploration, not a promise for the app.
 
-Steps advance on their own after about five seconds (not with reduced motion), and *Überspringen* ends the tour at any time. Afterwards the room is exactly as before. *Einstellungen*, the *Us* cabinet and the page beside the phone on a wide screen replay it; the link `#tour` starts it directly. Its button in the room makes way for the camera once you have seen it.
+Steps advance on their own after about five seconds (not with reduced motion), and *Überspringen* ends the tour at any time. Afterwards the room is exactly as before. *Einstellungen*, a drawer in „Wir“ and the page beside the phone on a wide screen replay it; the link `#tour` starts it directly.
 
 The in-app style **introduction** (three pages with *Überspringen* and *Los geht's*) stays available from the settings. The language follows the browser (German for German browsers, English otherwise) until you pick one.
 
@@ -164,47 +166,36 @@ Without WebGL the page shows a short, styled message instead of a blank screen.
 
 The room is the home screen. It answers one question at a glance: *what is my person doing right now?*
 
+**The room has the shape of the phone:** 6.6 m wide, 10.5 m deep, seen straight on, and it fills the display from edge to edge. Header and bottom row lie over it.
+
 **Screen anatomy, top to bottom**
 
 | Area | Content | Tap |
 | --- | --- | --- |
-| Top bar | Both avatars, "Mila is …", the local time there | Avatars open the key board (status), the line comes close to Mila |
-| Top bar, right | Days until the next visit, settings gear | Visit / Settings |
-| Scene, top left | Your own status | Key board |
-| Scene, top right | Camera (before the tour: *Rundgang*), *Einrichten* | Photo mode / Decorate mode |
-| Scene | 3D room, name tags; round buttons only on touch | See below |
-| Below the scene | *Anpingen*, *Brief*, question of the day, *Programme* | Flies to the matching object |
+| Header | Both avatars with a dot for each state, "Mila is …", the local time there | Avatars open your status, the line comes close to Mila |
+| Header, right | Days until the next visit, settings gear | Visit / Settings |
+| Scene | The 3D room on the whole display; names on arrival and on touch | See below |
+| Bottom | One row with everything, sliding sideways | [Bottom row](#bottom-row) |
 
-**Objects are the menu**
+**Seven places instead of seventeen things**
 
-| Object | Opens | Long press (quick action) |
+| Place | Holds | Long press (quick action) |
 | --- | --- | --- |
-| Bookshelf | Quiz | |
-| Pinboard | Date ideas (a matched date stays pinned) | |
-| Coffee table with console | Games | |
-| Wall map above the pinboard (a pin for every moment) | Moments on the map | |
-| Wall calendar | Next visit | |
-| Suitcase by the door (last week before a visit) | What Mila has packed | |
-| Picture frames (show the moments you chose) | Moments | |
-| Fridge | Shared notes | |
-| Side table with a letter | Letter | Write a reply at once |
-| Heart lamp | Ping | Send a heart |
-| Window | The view up close, swipe to change it | |
-| Key board by the door | Status | |
-| Cabinet above the door | „Wir“: days together, souvenirs and six drawers | |
-| Note on the pillow (the morning after a good night) | Mila's answer | |
-| Plant | Shared plant | Water it |
-| Parcels | „Öffne, wenn …“ and time capsules | |
-| Cat or dog | A little reaction | The pet runs to you |
-| Armchair | Your figure sits down to read | |
-| Desk | Your figure starts working | |
-| Your figure / name tag | Status | |
-| Partner figure / name tag | Gestures and gifts | |
-| Empty floor | Your figure walks there (only on your screen) | Every object lights up with its name |
+| **Fridge**, *Planen* | Notes; small on the door: next visit, dates, suitcase, cycle; magnet letters, the next meal inside | |
+| **Picture wall**, *Momente* | Moments as grid, map and timeline, slide night, „Wir“ with souvenirs, our book | |
+| **Shelf**, *Fragen & Spiele* | Question of the day, three quizzes, the games box | |
+| **Side table**, *Post* | Letters; beside it parcels and time capsules; the morning note | Write a reply at once |
+| **Lamp**, *Anpingen* | Ping, knock | Send a heart |
+| **Window**, *Fenster* | Views, moon, breath on the glass; the plant | Water the plant |
+| **The figures** | You: status. Mila: gestures and gifts | |
 
-**Gestures in the room:** drag to turn, pinch or scroll to zoom, two fingers to move, double tap on the floor to reset the camera. Every gesture has a button alternative (zoom buttons, the round object buttons, the apps). Touch areas are at least 48 px, and a tap close to an object counts for it.
+<img src="screenshots/room-names.png" width="250" alt="The room with the names of all seven places">
 
-**Icons and highlight.** The picture belongs to the room: on arrival all names show for two seconds, then only touch brings them back. The round buttons can also stay on or be switched off (*Symbole im Zimmer*); a choice you saved earlier is kept. Buttons that would cover each other move apart, and a name looks for a free place below, above or beside its button; if there is none, only the icon stays. With fewer icons the **objects themselves** show that they can be tapped, in one of three styles:
+The coffee table (games), the suitcase in the last week before a visit, parcels, plant, armchair (read), desk (work) and the pet can be tapped too. They carry no name, so the picture stays calm. A tap on the empty floor sends your figure there, only on your screen; a long press lights up every place with its name.
+
+**Gestures in the room:** drag to look around (20° to each side), pinch or scroll to zoom, two fingers to move, double tap on the floor to reset the camera. Every gesture has a button alternative (zoom buttons, the bottom row). Touch areas are at least 48 px, and a tap close to an object counts for it.
+
+**Names and highlight.** The picture belongs to the room: on arrival all names show for two seconds, then only touch brings them back. They can also stay on or be switched off (*Symbole im Zimmer*); a choice you saved earlier is kept. Names never cover each other. The **objects themselves** show that they can be tapped, in one of three styles:
 
 | Revealed with a long press | Three highlight styles |
 | --- | --- |
@@ -216,9 +207,9 @@ The room is the home screen. It answers one question at a glance: *what is my pe
 
 News lives on the object, not in a number badge: an unread letter trembles, a new parcel and a thirsty plant pulse more strongly and bounce once. If there is news on start, a toast offers a short camera tour *since your last visit*. A finger on an object lifts it a little and shows its name; sliding away cancels.
 
-**Traces (*Spuren*).** What your partner left on purpose stays visible in the room until you have been there: your book sticks out of the shelf, tea steams on the coffee table, a heart hangs on the fridge. One sentence says what it is when you arrive, never when it happened. The cup and the heart then stand in a free spot of the close-up and are gone once you leave.
+**Traces (*Spuren*).** What your partner left on purpose stays visible in the room until you have been there: your book lies askew on the picture wall, tea steams on the coffee table, a heart hangs on the fridge. One sentence says what it is when you arrive, never when it happened. The cup and the heart then stand in a free spot of the close-up and are gone once you leave.
 
-**Photo mode.** The camera button hides every control. Turn and zoom the room inside the postcard frame, choose *Tag*, *Abend* or *Nacht*, write a greeting and save the card as a PNG (1200 px wide). It is created in the browser and sent nowhere.
+**Photo mode.** *Foto* at the end of the bottom row hides every control. Turn and zoom the room inside the postcard frame, choose *Tag*, *Abend* or *Nacht*, write a greeting and save the card as a PNG (1200 px wide). It is created in the browser and sent nowhere.
 
 **On a wide screen** (1024 px and more) a short text, six ways into the close-ups and the tour stand beside the phone.
 
@@ -245,33 +236,34 @@ sequenceDiagram
     end
     O->>S: The real controls fade in exactly on the surface (120 ms)
     Y->>S: Use it, pick one thing up, put it back
-    Y->>C: „Zimmer“, pinch, swipe down at the edge or Escape
+    Y->>C: Tap beside it, „Zimmer“, swipe down, pinch or Back
     O->>O: Its action plays in reverse
     C->>Y: Back to the angle you had before
 ```
 
-- **No panel.** The room's bars leave, the scene takes the full height and the object is the window. Its title is written on it: on the envelope, on a strip of tape, on the calendar's header.
-- **One level deeper at most.** You can pick one thing up (the list, a book, a picture, a parcel). Back order: the thing in your hand, the object, the room.
+- **No panel.** Header and bottom row leave and the object is the window. Its title is written on it: on the envelope, on a strip of tape, on the calendar's header.
+- **One level deeper at most.** You can pick one thing up (the list, a book, a picture, a parcel).
+- **Back is one step, always.** The thing in your hand, the object, the place it hangs on (the calendar leads back to the fridge), the room. A **tap beside it** does it, and so do a swipe down, pinching, the button, Escape and the phone's back button. A near miss next to a button does not close anything, and nothing typed is lost.
 - **Never blocked.** A tap skips the flight, a new target takes over in mid-air, and closing halfway leaves nothing faded, resized or misplaced.
 - **It is your furniture.** Forms, colours, rotation and position from *Einrichten* are kept; whatever stands in the way fades for as long as you are there.
-- **Sideways:** a swipe glides to the next close-up straight through the room.
+- **Sideways:** a swipe glides to the next thing of the same place.
 - **Animationen:** *Voll* 540 ms, *Kurz* 250 ms, *Aus* and reduced motion a 150 ms fade without a flight.
 
 | Object | The surface | What you do | Closing |
 | --- | --- | --- | --- |
 | **Letter** | The sealed envelope on the side table, seen from above | Break the seal: the flap opens, the paper unfolds in three folds, ink appears. Reply on the same paper; drafts are kept. Enclose a photo or a pressed flower, choose airmail (there tomorrow morning) or leave it at once; the wax has the sender's colour; old letters lie in a ribboned bundle | The paper folds up, the flap closes. Sending folds, seals and leaves the letter on the table |
-| **Fridge** | The door with your notes under magnets | Tick on the note; take it in your hand to add and delete (with undo). Up to four notes hang where you drag them (or press *Umhängen*), letter magnets spell one shared word, and behind the door is what you still need for the next cooking date | The notes slide back under their magnets |
-| **Calendar** | The tear-off calendar on the wall | Tear off pages by dragging or with the button and see how many days are left; turn to the month page and circle the day with a finger or tap it; stamps mark milestones and past visits; a 24-hour band shows when you are both usually awake; wish list, suitcase, preview of the visit day | It hangs as before; tearing never changes the date |
-| **Key board** (status) | Two house-shaped tags and nine signs next to the door | Turn a sign to set your state, choose how long, go invisible, say good night | The tags hang still |
+| **Fridge** | The door with your notes under magnets, four small notes below | Tick on the note; take it in your hand to add and delete (with undo). Below it *Wiedersehen*, *Dates*, *Milas Koffer* and *Zyklus* each say one line and lead on. Up to four notes hang where you drag them (or press *Umhängen*), letter magnets spell one shared word, and behind the door is what you still need for the next cooking date | The notes slide back under their magnets |
+| **Calendar** | The small tear-off calendar on the fridge | Tear off pages by dragging or with the button and see how many days are left; turn to the month page and circle the day with a finger or tap it; stamps mark milestones and past visits; a 24-hour band shows when you are both usually awake; wish list | It hangs as before; tearing never changes the date |
+| **Status** | Your own figure up close, nine signs on a tray below | Turn a sign to set your state, choose how long, go invisible, say good night | Your figure walks to its new place |
 | **Close to Mila** | Both figures at eye level, a small tray below | Hug, hold hands or lean in for as long as you keep pressing, poke, leave a coffee, flower or cookie on the small tray, write a letter | |
 | **Lamp** (ping) | The lamp shade itself in a darker room | Hold it to charge, it glows brighter; four greetings, each in its own light and named (warm red, moon blue, amber, sun yellow). **Klopfzeichen:** tap a rhythm of up to five seconds, it arrives as light and vibration | The room gets light again |
-| **Coffee table** (games) | The table top from above: slate, console, deck, drawing pad | Read the weekly duel, deal the memory cards onto the table top, lay a puzzle made from one of your moments (each of you holds half of the pieces) or take the pad in your hand; the console leads to the shelf | Deck and pad go back to their place |
-| **Bookshelf** (questions) | Five books at eye level | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer. **Unser Buch** keeps every answered question of the day and gets thicker; slip a note between two pages | The book goes back into its gap |
-| **Pinboard** (dates) | The cork, felt or wire board | Swipe the pinned card or use the two buttons, choose how much time you have, pin your own card. On a match a red thread ties both pins; a finished date leaves a ticket stub that starts a new moment | The cards return to their pins |
-| **Picture wall** (moments) | Your frames in a grid, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete | The frames hang as before |
-| **Wall map** | It rolls down like a school map | Pan, zoom, play the story (a red thread runs from pin to pin), open a pin, set a place, read the legend. The shaded part is where it is night right now | It rolls up |
+| **Games box** | From the shelf onto the coffee table, seen from above: slate, deck, drawing pad, puzzle | Read the weekly duel, deal the memory cards onto the table top, lay a puzzle made from one of your moments (each of you holds half of the pieces) or take the pad in your hand | Deck and pad go back to their place |
+| **Shelf** (questions) | Four question books and the games box | Pull one out; it opens as a book, a question on the upper page, the answers below. The page turns with each answer | The book goes back into its gap |
+| **Dates** | The small pinboard on the fridge: cork, felt or wire | Swipe the pinned card or use the two buttons, choose how much time you have, pin your own card. On a match a red thread ties both pins; a finished date leaves a ticket stub that starts a new moment | The cards return to their pins |
+| **Picture wall** (moments) | Your frames in a grid, the map, or the timeline as a strip of paper | Step into a picture, swipe on in time, give a heart, add or delete; *Wir*, *Unser Buch* and *Diaabend* start here. **Unser Buch** keeps every answered question of the day and gets thicker; slip a note between two pages | The frames hang as before |
+| **Map** | It rolls down like a school map | Pan, zoom, play the story (a red thread runs from pin to pin), open a pin, set a place, read the legend. The shaded part is where it is night right now | It rolls up |
 | **Suitcase** | Open on the floor, the packing list in its lid | Lift a packed thing to read what it is, tie wishes on as luggage tags, open the boarding pass at full size. The side pocket opens only on the visit day; afterwards the case stands packed for the way home | The lid closes |
-| **„Wir“ cabinet** | A brass plate with your days, a shelf of souvenirs and six drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; the drawers lead to decorating, the previews, the settings, the tour and the about page | |
+| **„Wir“** | A brass plate with your days, a shelf of souvenirs and six drawers | Take a souvenir in your hand (one per visit and milestone) and go to its moment; the drawers lead to decorating, the previews, the settings, the tour and the about page | |
 | **Plant** | The real plant, one step taller per level | Tilt the can over the pot (or tap the button), the new leaves unroll one by one; from level 6 it blooms, you pick the blossom, press it and enclose it in a letter. It never dies | |
 | **Parcels** | The stack on the floor with a tag each | Take one, pull the ribbon, read the note; shake a sealed one (by hand or with the button) and it rattles and gives one word away; wrap a parcel of your own at the wrapping table; pack a time capsule | |
 | **Window** | The pane fills the screen | Swipe through the views or split it into two skies. **Breathe on the glass** and draw with a finger, it stays until tomorrow. **Derselbe Mond** shows tonight's true moon phase | |
@@ -279,7 +271,7 @@ sequenceDiagram
 
 ![Film strip: the camera flies to the letter, the seal breaks, the paper unfolds](screenshots/strip-letter.png)
 
-More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots/strip-calendar.png), [key board](screenshots/strip-status.png), [close to Mila](screenshots/strip-near.png), [lamp](screenshots/strip-ping.png), [table](screenshots/strip-games.png), [shelf](screenshots/strip-quiz.png), [pinboard](screenshots/strip-dates.png), [picture wall](screenshots/strip-photos.png), [map](screenshots/strip-map.png), [suitcase](screenshots/strip-suitcase.png), [cabinet](screenshots/strip-us.png), [plant](screenshots/strip-plant.png), [parcels](screenshots/strip-boxes.png), [window](screenshots/strip-window.png), [note](screenshots/strip-morning.png).
+More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots/strip-calendar.png), [status](screenshots/strip-status.png), [close to Mila](screenshots/strip-near.png), [lamp](screenshots/strip-ping.png), [table](screenshots/strip-games.png), [shelf](screenshots/strip-quiz.png), [dates](screenshots/strip-dates.png), [picture wall](screenshots/strip-photos.png), [map](screenshots/strip-map.png), [suitcase](screenshots/strip-suitcase.png), [„Wir“](screenshots/strip-us.png), [plant](screenshots/strip-plant.png), [parcels](screenshots/strip-boxes.png), [window](screenshots/strip-window.png), [note](screenshots/strip-morning.png).
 
 | Sealed | Opened | The list in your hand | Wish list |
 | --- | --- | --- | --- |
@@ -287,7 +279,7 @@ More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots
 
 | The shelf | The table | A parcel | The note on the pillow |
 | --- | --- | --- | --- |
-| <img src="screenshots/quiz.png" width="190" alt="Four question books and our own book on the shelf"> | <img src="screenshots/games.png" width="190" alt="Slate, console, memory deck and drawing pad on the table"> | <img src="screenshots/parcel.png" width="190" alt="An opened parcel with its note"> | <img src="screenshots/morning.png" width="190" alt="A note leaning on the sofa pillow"> |
+| <img src="screenshots/quiz.png" width="190" alt="Four question books and the games box on the shelf"> | <img src="screenshots/games.png" width="190" alt="Slate, console, memory deck and drawing pad on the table"> | <img src="screenshots/parcel.png" width="190" alt="An opened parcel with its note"> | <img src="screenshots/morning.png" width="190" alt="A note leaning on the sofa pillow"> |
 
 **Inside the close-ups:**
 
@@ -305,7 +297,7 @@ More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots
 
 | Boarding pass | Souvenir | The same moon | Breath on the glass |
 |---|---|---|---|
-| <img src="screenshots/boarding-pass.png" width="190" alt="A boarding pass for the visit"> | <img src="screenshots/souvenir.png" width="190" alt="A souvenir from the cabinet with its story"> | <img src="screenshots/window-moon.png" width="190" alt="Tonight's moon above the city"> | <img src="screenshots/window-breath.png" width="190" alt="A heart drawn on the fogged glass"> |
+| <img src="screenshots/boarding-pass.png" width="190" alt="A boarding pass for the visit"> | <img src="screenshots/souvenir.png" width="190" alt="A souvenir from „Wir“ with its story"> | <img src="screenshots/window-moon.png" width="190" alt="Tonight's moon above the city"> | <img src="screenshots/window-breath.png" width="190" alt="A heart drawn on the fogged glass"> |
 
 | Pressing the blossom | Wrapping table | Holding hands | Knocking on the lamp |
 |---|---|---|---|
@@ -315,29 +307,23 @@ More film strips: [fridge](screenshots/strip-fridge.png), [calendar](screenshots
 
 Sounds for paper, pages and magnets are synthesised and off by default (*Töne*).
 
-## Bottom bar
+## Bottom row
 
-The bar is **hidden in the room by default**, so the room gets the space.
+**One row, sliding sideways, always there in the room.** It holds every feature under its own name, so nobody has to know which object it lives in. The last visible item is always cut off, which shows that the row goes on.
 
-| Situation | "When needed" (default) | "Always shown" |
-| --- | --- | --- |
-| Looking at the room | hidden, a *Programme* button is shown | visible |
-| Tapped *Programme* | slides up with its second row; tapping the room hides it | visible; the second row comes with a tap on a place |
-| Settings or *Über diesen Prototyp* are open | visible | visible |
-| A close-up is open | hidden; the round button at the top right shows it | visible |
-| Decorating | hidden | hidden |
+*Anpingen · Brief · Tagesfrage · Zettel · Treffen · Dates · Koffer · Zyklus · Momente · Karte · Spiele · Fragen · Nähe · Status · Päckchen · Unser Buch · Wir · Fenster · Pflanze · Einrichten · Foto* (and *Morgen* after *Brief* while a note waits)
 
-The bar has **five fixed places**, and a second row shows what belongs to the chosen one. Everything is two taps away:
+| Situation | The row |
+| --- | --- |
+| Looking at the room | There. A dot marks news |
+| A close-up is open | Hidden, the object has the whole screen. The round button at the top right brings it back, with the current item in the middle |
+| Settings, about, decorating, photo mode | Hidden |
 
-| Zimmer | Post | Pläne | Erinnern | Spielen |
-| --- | --- | --- | --- | --- |
-| Status, Nähe, Fenster, Pflanze | Brief, Morgenzettel (when one waits), Päckchen | Treffen, Dates, Zettel, Zyklus | Momente, Unser Buch, Wir | Fragen, Spiele |
+It slides by finger, mouse wheel, dragging and arrow keys, and stays where you left it. Details: [FEATURES.md](FEATURES.md#bottom-row).
 
-The lamp belongs to *Nähe*, the map to *Momente*, the suitcase to *Treffen*. **Swiping sideways in a close-up** goes through the same row; swiping down from the top edge or pinching goes back to the room. Details: [FEATURES.md](FEATURES.md#bottom-bar).
-
-| Hidden (default) | Shown on demand | In a close-up | Always shown, English |
+| In the room | Slid to the side | Called in a close-up | English |
 | --- | --- | --- | --- |
-| <img src="screenshots/room.png" width="250" alt="Room without bottom bar"> | <img src="screenshots/room-bar.png" width="250" alt="Bottom bar opened with the Programme button"> | <img src="screenshots/bar-plans.png" width="250" alt="The second row of Pläne in the calendar"> | <img src="screenshots/room-en-bar-always.png" width="250" alt="English room with permanent bottom bar"> |
+| <img src="screenshots/room.png" width="190" alt="Room with the row at the bottom"> | <img src="screenshots/room-row.png" width="190" alt="The end of the row: Us, Window, Plant, Decorate, Photo"> | <img src="screenshots/bar-plans.png" width="190" alt="The row called in the calendar"> | <img src="screenshots/room-en.png" width="190" alt="English room"> |
 
 ## Figure states
 
@@ -377,11 +363,11 @@ Coming back, the figure walks in through the door. **Gute Nacht sagen** also pla
 - **Gute Nacht sagen** puts your figure to sleep and leaves a good-night note.
 - The *Mila (nur Demo)* switch exists only so the prototype can show every partner state. The app must not have it.
 
-<img src="screenshots/status.png" width="250" alt="Key board with two tags and nine signs">
+<img src="screenshots/status.png" width="250" alt="Your figure up close, nine signs on a tray below">
 
 ## Closeness: gestures and gifts
 
-Tap your partner's figure or the status line.
+Tap your partner's figure, the line in the header or *Nähe* in the bottom row.
 
 - **Umarmen** (hug), **Hand halten** (hold hands), **Anlehnen** (lean in): keep pressing and the gesture lasts until you let go; the camera stays near and hearts rise. A short tap plays it for four seconds. With the keyboard, hold the space bar. How long it was is not shown to anyone.
 - **Stupsen** (poke): a short nudge. Each gesture has its own vibration pattern, so it can be felt without looking.
@@ -394,7 +380,7 @@ Tap your partner's figure or the status line.
 
 ## Decorating the room
 
-*Einrichten* lowers the camera a little, hides all buttons and opens a tray **below** the room, so every change is visible while you make it. **Tap to choose, drag to move.** A tapped piece, wall or floor gets a selection ring and opens the **inspector**: *Form · Farbe · Material · Lage* (rotate by 45°, reset). Moved furniture never ends up inside other furniture: a drop into an overlap slides to the nearest free spot, and positions snap to 25 cm. Every change can be undone (the arrow in the tray, or the toast). *Fertig* saves. The room belongs to both partners.
+*Einrichten* (at the end of the bottom row) hides all buttons and opens a tray **below** the room, so every change is visible while you make it. **Tap to choose, drag to move.** A tapped piece, wall or floor gets a selection ring and opens the **inspector**: *Form · Farbe · Material · Lage* (rotate by 45°, reset). Moved furniture never ends up inside other furniture: a drop into an overlap slides to the nearest free spot, and positions snap to 25 cm. Every change can be undone (the arrow in the tray, or the toast). *Fertig* saves. The room belongs to both partners.
 
 | Tray tab | Content |
 | --- | --- |
@@ -422,7 +408,7 @@ Tap your partner's figure or the status line.
 | Picture frames | Plain, wood, brass, polaroid, gallery cluster | Colour |
 | Pinboard | Cork, felt, wire grid | Frame colour |
 | Plant | Bushy, monstera, cactus, fern | Pot shape and colour |
-| Wall map | Paper, midnight blue | Frame colour |
+| Map | Paper, midnight blue | Frame colour |
 | Calendar, parcels | | Header and paper colour |
 | Walls | Matte, accent wall, stripes, botanical, dots, wood panelling, brick | Any colour, trim colour |
 | Floor | Planks, herringbone, tiles, concrete | Any colour |
@@ -443,20 +429,20 @@ Tap your partner's figure or the status line.
 
 ## Apps
 
-Every app is used on its object (see [Opening things](#opening-things-close-ups)). Every step, limit and picture is in [FEATURES.md](FEATURES.md). Drafts (letter, moment title, list entry) are kept.
+Every app is used on its object (see [Opening things](#opening-things-close-ups)). Every step, limit and picture is in [FEATURES.md](FEATURES.md). Drafts (letter, moment, list entry, new note, date card, parcel, time capsule) are kept.
 
 ### Play
 
-| Overview | Question of the day | This or That |
+| Overview | Question of the day | Dies oder das |
 | --- | --- | --- |
-| <img src="screenshots/games.png" width="250" alt="Games overview"> | <img src="screenshots/daily.png" width="250" alt="Question of the day"> | <img src="screenshots/this-or-that.png" width="250" alt="This or That"> |
+| <img src="screenshots/games.png" width="250" alt="Games overview"> | <img src="screenshots/daily.png" width="250" alt="Question of the day"> | <img src="screenshots/this-or-that.png" width="250" alt="Dies oder das"> |
 | **How well do you know Mila?** | **Who is more likely …?** | **Memory** |
 | <img src="screenshots/quiz-partner.png" width="250" alt="Partner quiz"> | <img src="screenshots/who-is-more-likely.png" width="250" alt="Who is more likely"> | <img src="screenshots/memory.png" width="250" alt="Memory"> |
 
-- The four question games are **books on the shelf**; memory and doodle lie on the table.
+- The four question games are **books on the shelf**; memory, doodle and the puzzle lie in the games box beside them and are dealt onto the coffee table.
 - **Weekly duel:** a score for both; the loser plans the next date.
 - **Question of the day:** your partner's answer unlocks only after you answered.
-- **This or That:** four pairs, both choose, at the end a match percentage.
+- **Dies oder das** (*This or That*): four pairs, both choose, at the end a match percentage.
 - **Partner quiz:** three questions with instant right/wrong feedback, page turns and bookmarks.
 - **Memory:** six pairs dealt onto the table, 3D card flips, move counter, the partner "watches".
 - **Doodle:** draw a word with five colours, the partner guesses.
@@ -494,7 +480,7 @@ Three views of the same moments: **Raster** (grid), **Karte** (map) and **Zeitac
 - **Wish places** are hollow pins. They come from date ideas with a place, once both said yes (*Nordlichter in Tromsø* is already there).
 - **Ein Jahr her:** a moment whose day comes round within three days is offered at the top of the timeline and below the map.
 - A small summary: how many places, and the kilometres from moment to moment.
-- **On the wall,** a map with a pin for every moment hangs above the pinboard and opens this view.
+- **On the wall,** a map with a pin for every moment hangs above the pictures and opens this view.
 
 **Setting a place.** No moment has a place until someone adds one. The pin stays in the middle and the map moves under it; a tap recentres. The nearest city is suggested as a name and you can write your own. *Meinen Standort nehmen* asks at that moment and only for this one moment. In the prototype it is simulated: the pin lands in Erfurt and the browser's location is never requested. A place can be changed or removed at any time, with undo.
 
@@ -512,9 +498,9 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 
 ### Next visit, us, plant, open when
 
-- **Next visit:** a tear-off calendar with a big day counter and a hand-drawn heart, editable date (no past dates), both local times with the best time to call, the suitcase, a wish list.
-- **Cycle calendar:** a paper behind the wall calendar with a ring for today, day entries, a month with predictions, a review and a view that shows what the partner gets to see. Everything in detail: [FEATURES.md](FEATURES.md#cycle-calendar).
-- **Us:** days together and a list of everything else, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
+- **Next visit:** a tear-off calendar with a big day counter and a hand-drawn heart, editable date (no past dates), both local times with the best time to call, a wish list.
+- **Cycle calendar:** opened by a small note on the fridge, with a ring for today, day entries, a month with predictions, a review and a view that shows what the partner gets to see. Everything in detail: [FEATURES.md](FEATURES.md#cycle-calendar).
+- **Us:** days together, souvenirs and six drawers, including the tour and *Über diesen Prototyp*. On the anniversary a garland and a cake appear in the room.
 - **Plant:** either partner waters it, six levels, it blooms at the top and **never dies**.
 - **Fridge:** *Kühlschrank öffnen* swings the door open. What you have stands on the shelf, what is missing is an outline; one button puts the missing things on your list.
 - **Open when …:** sealed parcels for certain moments ("… you miss me"). **Time capsules** open only on a chosen date; you can pack your own.
@@ -527,7 +513,7 @@ The coastlines and borders are [Natural Earth](https://www.naturalearthdata.com/
 
 **The last week.** Seven days before the visit a suitcase appears next to the door. Every day Mila packs one more thing (a coat, the camera, maple syrup, socks, a book, cookies, the boarding pass), and you see it lying in the open case. You can add up to five wishes under *Bitte mitbringen*.
 
-**The day itself.** The suitcase stands closed by the door, the fairy lights are on and the scene plays once by itself: the door opens, Mila comes in, both walk towards each other and hug. Then they sit down on the sofa. The top bar says *Mila ist da*, the countdown says *Heute*, and the panel steps back: *Handy weg. Das Zimmer wartet, bis ihr wieder zwei Städte braucht.*
+**The day itself.** The suitcase stands closed by the door, the fairy lights are on and the scene plays once by itself: the door opens, Mila comes in, both walk towards each other and hug. Then they sit down on the sofa. The header says *Mila ist da*, the countdown says *Heute*, and a small card says *Mila ist bei dir. Handy weg.*
 
 *Besuchstag ansehen* (suitcase) shows the day at any time and leaves nothing behind when it ends. With reduced motion both simply stand together. A visit date in the past moves on to a new one, so the demo always has something to look forward to.
 
@@ -542,23 +528,21 @@ Opened with the gear at the top right. Every change applies immediately and is s
 | Group | Setting | Default | Effect in the prototype |
 | --- | --- | --- | --- |
 | Language | Deutsch / English | the browser's language | All texts |
-| Bottom bar | When needed / Always shown | When needed | See [Bottom bar](#bottom-bar) |
-| | Apps in the bar (max. 4) | Play, Dates, Moments, Us | Bar content |
 | Appearance | System / Light / Dark | System | Theme, including the room's backdrop |
 | | Accent colour: Terracotta / from the room / custom | Terracotta | Buttons and selections. *From the room* takes the sofa colour. Lightness is clamped so text on it keeps at least 4.5:1 in light and dark |
 | | Tint surfaces to the room | off | A hint of the wall colour in the background |
-| | Icons in the room: Always / On touch / Off | On touch | Round buttons and name tags |
+| | Icons in the room: Always / On touch / Off | On touch | The names of the seven places |
 | | Highlight: Glow / Outline / Floor ring | Glow | How tappable objects show themselves |
 | | Animations: Full / Short / Off | Full | See [Opening things](#opening-things-close-ups) |
 | | Graphics: Automatic / Nice / Battery saver | Automatic | Pixel ratio and shadows; automatic lowers them on slow devices |
-| | Large text | off | Close-ups at 115 %, settings and panel at 118 % |
+| | Large text | off | Close-ups at 115 %, settings at 118 % |
 | | Reduce motion | off (follows the system) | No camera flights, walks, pulsing or looping animation |
 | | Zoom buttons | off (shown with reduced motion) | Closer, farther, reset instead of two fingers |
 | | Left-handed | off | Main buttons on the left |
 | | Vibration | on | A distinct pattern per gesture |
 | | Sounds | off | Paper, pages, magnets, quiet |
 | Privacy | Invisible | off | You appear as *Weg* |
-| | Share daily timeline | off | Shows the partner's day as a colour bar on the key board |
+| | Share daily timeline | off | Shows the partner's day as a colour bar below Mila's status |
 | | Hide content on lock screen | on | Lock screen shows only neutral text |
 | Notifications | Pings, question of the day | on | Adds or removes the card in the lock screen preview |
 | | Visit countdown, new moments | on | Design only, stored but nothing is sent |
@@ -569,7 +553,7 @@ Opened with the gear at the top right. Every change applies immediately and is s
 
 | Settings, top | Settings, further down | Custom accent |
 | --- | --- | --- |
-| <img src="screenshots/settings.png" width="250" alt="Settings: language and bottom bar"> | <img src="screenshots/settings-more.png" width="250" alt="Settings: icons, highlight, animations"> | <img src="screenshots/accent-custom.png" width="250" alt="Settings with a green custom accent"> |
+| <img src="screenshots/settings.png" width="250" alt="Settings: language and appearance"> | <img src="screenshots/settings-more.png" width="250" alt="Settings: icons, highlight, animations"> | <img src="screenshots/accent-custom.png" width="250" alt="Settings with a green custom accent"> |
 
 ## Lock screen and widgets
 
@@ -585,7 +569,7 @@ Offline, a **paper plane waits on the windowsill**; it flies off once you are on
 
 | Room, dark | "Us", dark | Offline banner |
 | --- | --- | --- |
-| <img src="screenshots/room-dark.png" width="250" alt="Dark room"> | <img src="screenshots/us-dark.png" width="250" alt="The Us cabinet in the dark room"> | <img src="screenshots/offline.png" width="250" alt="Offline banner"> |
+| <img src="screenshots/room-dark.png" width="250" alt="Dark room"> | <img src="screenshots/us-dark.png" width="250" alt="„Wir“ in the dark room"> | <img src="screenshots/offline.png" width="250" alt="Offline banner"> |
 
 ## Design system
 
@@ -596,7 +580,7 @@ The tokens follow the existing app (see [`AGENTS.md`](../../AGENTS.md), section 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `background` | `#FBF8F4` | `#0F151B` | Screen and pages |
-| `surface` | `#FFFFFF` | `#162B48` | Fields, tiles, bar |
+| `surface` | `#FFFFFF` | `#162B48` | Fields, tiles, bottom row |
 | `surfaceContainer` | `#F1EAE0` | `#1D3456` | Icon boxes, segmented controls |
 | `onSurface` | `#0F2137` | `#EAF1FA` | Text |
 | `onSurfaceVariant` | `#4F5B6B` | `#AFBED2` | Secondary text |
@@ -629,8 +613,9 @@ One screen (the room) with layers on top. No navigation stack is needed.
 
 ```
 Room
-├── Bottom bar (on demand)
-├── Close-up (every object) ── one thing picked up at most (a letter, a book, a picture)
+├── Bottom row (always there, on demand in a close-up)
+├── Close-up of a place ── close-up of something on it (fridge → calendar)
+│                       └─ one thing picked up at most (a letter, a book, a picture)
 ├── Photo mode ── the room as a postcard
 ├── Page (settings, about) ── fades in, back button at the top
 ├── Decorate tray ── inspector for the selected piece
@@ -638,7 +623,7 @@ Room
 └── Previews: lock screen, widgets
 ```
 
-**Back order** (Escape in the prototype, system back in the app): end the tour, skip a running sequence, close an overlay, put back the thing in your hand, leave the close-up (it plays in reverse) or the page, close the bar, leave decorate mode, then leave the app. With predictive back in Android the reverse zoom follows the system gesture. The complete order with every gesture is in [REBUILD.md](REBUILD.md#navigation-and-back).
+**Back order** (Escape, the back button, a tap beside it, a swipe down; system back in the app), exactly one step each time: end the tour, leave photo mode, close an overlay, put back the thing in your hand, put away the bottom row, leave the close-up for the place it belongs to and from there for the room (it plays in reverse), leave decorate mode, then leave the app. The tour ends only with its own buttons or Back, not by a tap beside it. With predictive back in Android the reverse zoom follows the system gesture. The complete order with every gesture is in [REBUILD.md](REBUILD.md#navigation-and-back).
 
 ## Building it in Android
 
@@ -651,7 +636,7 @@ This section is a proposal, not something the app already does. Start with the [
 | Room screen | `RoomScreen(state, onEvent)` with a `RoomViewModel` |
 | Close-up of an object | A camera pose per object; the content is a composable placed on the projected corners with a `graphicsLayer` matrix. Without 3D: a **container transform** that grows from the object's bounds in the room to the full surface. **Predictive back** drives the same progress backwards, so the reverse zoom follows the thumb |
 | Thing you pick up (list, book, picture) | Shared element transition from its place on the object |
-| Bottom bar | `NavigationBar` inside `AnimatedVisibility` |
+| Bottom row | `LazyRow` with items sized so that the last one is always cut off; `AnimatedVisibility` in close-ups |
 | Settings | Extend the existing `SettingsScreen`; a plain screen, no container transform |
 | Toast with undo | `SnackbarHost`, like the existing delete flows |
 | Texts | `strings.xml`, `values-en` for English |
@@ -688,7 +673,7 @@ Every feature has a place. The full table with fields and limits is in [REBUILD.
 
 Computed on the device and never stored: moon, night on the map, days, milestones, what lies in the suitcase, stamps and souvenirs.
 
-Notes, moments, reunion and names already exist in the app. Device-only settings (theme, accent, surface tint, bar, icons, highlight, animations, graphics, haptics, sounds, left-handed) belong in DataStore. **Invisible** should be done on the sender's device by writing `weg`, so the server never holds the real state. New collections need matching rules in `firebase/firestore.rules`.
+Notes, moments, reunion and names already exist in the app. Device-only settings (theme, accent, surface tint, icons, highlight, animations, graphics, haptics, sounds, left-handed) belong in DataStore. **Invisible** should be done on the sender's device by writing `weg`, so the server never holds the real state. New collections need matching rules in `firebase/firestore.rules`.
 
 Without a push backend the app can only notify while its process is alive, so pings and states cannot be promised "instantly" on the Spark plan.
 
@@ -697,13 +682,18 @@ Without a push backend the app can only notify while its process is alive, so pi
 | Decision | Choice | Why |
 | --- | --- | --- |
 | Home screen | The room | It shows the partner at a glance |
-| Navigation | Tap objects; bar only when needed | More room, still one tap to switch |
+| Navigation | Seven places in the room, one sliding row with everything | Two stacked rows behind a button hid the features; seventeen things on the walls hid the room. A row whose last item is cut off shows that there is more |
+| Shape of the room | Rectangular, straight on, as tall as the phone | The square room seen from a corner filled about a third of the display and the figures were tiny |
+| Where things live | Together at the place where you would look for them: planning at the fridge, memories on the picture wall | Fewer things to learn, and one label, one name and one glow per place |
+| Closing | A tap beside it, one step at a time, with every gesture | The first thing people try. Drafts are kept, so closing never costs anything |
 | Opening | The camera goes to the object, which becomes the window; always skippable | The room is a place, not a picture behind a menu |
 | After closing | Ongoing states stay, one-off actions walk back | The figure never contradicts the status |
 | Highlight | Glow by default, an outline added in daylight | Fits the warm room and keeps contrast |
 | Status | Set by hand, can expire, invisible mode | Presence must never become surveillance |
-| Icons in the room | On touch by default, all names for two seconds on arrival | Ten white circles hid the furniture they pointed at |
-| Partner's state | Top bar and name tag, no longer in the panel too | Said once is enough, and the room gets the space |
+| Names in the room | On touch by default, all for two seconds on arrival | Ten white circles hid the furniture they pointed at |
+| Concept labels | One per close-up, details on the about page | Six labels on one calendar read like a warning |
+| Messages | Above the bottom row, undo for seven seconds | At the top they covered the titles; five seconds were too short to read and react |
+| Partner's state | Header and name tag; your own is the dot on your avatar and your figure | Said once is enough, and the room gets the space |
 | Status visibility | Pose, place, prop, name tag and text | Never colour alone |
 | Decorating | Tray below the room; tap to choose, drag to move | Changes stay visible |
 | Colours | Moods are starting points; every piece can be overridden; the accent is contrast-clamped | Personal rooms without unreadable buttons |
@@ -713,7 +703,7 @@ Without a push backend the app can only notify while its process is alive, so pi
 | Money, streaks | No paywall, no ad unlocks, no streak pressure | Common complaints about similar apps |
 | Music | Removed | Not part of the product |
 
-How the after-closing rule was chosen:
+How the after-closing rule was chosen (the sketch still shows the earlier corner view of the room):
 
 ![Figure after closing: stays, walks back, mixed](screenshots/ideas/after-close.png)
 
@@ -738,19 +728,22 @@ Effort is for this prototype and the Android app together: **S** small, **M** me
 
 | Idea | Where |
 | --- | --- |
-| **Close-ups:** all 17 places are used on the object itself, camera returns to your angle | [Opening things](#opening-things-close-ups) |
+| **Close-ups:** all 17 close-ups are used on the object itself, camera returns to your angle | [Opening things](#opening-things-close-ups) |
 | Letter pilot: tremble, seal, unfold, ink, fold and seal | [Opening things](#opening-things-close-ups) |
 | Walking figures with paths around furniture, arrival poses, partner reactions, tap the floor to walk | [Opening things](#opening-things-close-ups) |
 | An opening effect for every object, skippable; *Animationen: Voll / Kurz / Aus* | [Opening things](#opening-things-close-ups) |
-| Pinch, two-finger pan, double tap to reset, swipe down and sideways, 48 px targets | [The room](#the-room), [Bottom bar](#bottom-bar) |
-| Bottom bar with five places and a second row, nothing to pick | [Bottom bar](#bottom-bar) |
+| Pinch, two-finger pan, double tap to reset, swipe down and sideways, 48 px targets | [The room](#the-room), [Bottom row](#bottom-row) |
+| One sliding bottom row with everything | [Bottom row](#bottom-row) |
+| **Seven places** (2026-12-24): calendar, dates, suitcase and cycle at the fridge; map, „Wir“ and our book on the picture wall; games on the shelf; status at your own figure | [The room](#the-room) |
+| **The room fills the display**, straight on, on every phone size | [The room](#the-room) |
+| Tap beside, back button, swipe down: one step back; drafts everywhere; one label per close-up; messages at the bottom | [Navigation model](#navigation-model) |
 | Furniture collision, snapping and undo | [Decorating](#decorating-the-room) |
 | Long press quick actions, one-time gesture hints | [The room](#the-room) |
 | Icons always / on touch / off; glow, outline, floor ring; a long press on the floor shows everything | [The room](#the-room) |
 | News on the object and *since your last visit*; drafts | [The room](#the-room), [Apps](#apps) |
 | Left-handed mode, synthesised sounds, paper plane while offline, adaptive graphics | [Settings](#settings) |
 | Door, animated status changes, lights out | [Figure states](#figure-states) |
-| **Moments on a map:** polaroids, stacks, year filter, story slider, wish places, *Ein Jahr her*, places by hand, wall map, timeline | [Moments on a map](#moments-on-a-map) |
+| **Moments on a map:** polaroids, stacks, year filter, story slider, wish places, *Ein Jahr her*, places by hand, map on the wall, timeline | [Moments on a map](#moments-on-a-map) |
 | **Visit day:** suitcase, reunion at the door, preview | [Suitcase and visit day](#suitcase-and-visit-day) |
 | Names that never overlap, focus that stays inside what is open | [The room](#the-room), [Accessibility](#accessibility) |
 | Deep customisation: 19 items with forms, materials, details and any colour, saved rooms, more figure options and skin tones | [Decorating](#decorating-the-room) |
@@ -789,16 +782,13 @@ Found by looking at the finished prototype again (all close-ups, day and night, 
 | --- | --- | --- |
 | **Two phones, one room** | Only Noah's side can be seen today. From 1024 px, Noah's phone stands left and Mila's right: a ping on one lights the lamp on the other. On a phone, a button changes sides. Shows the idea without a word of explanation | L |
 | **The room follows the clock** | At 22:30 the room is as bright as at noon, also in the dark theme. Light and lamps follow your own time, the window follows the partner's; day, evening and night stay as a choice by hand | S |
-| **A closer first look** | The room fills under half of its area and the figures are tiny. Start closer to the sofa, pull back once, let the empty space above and below go | S |
 | **Real handwriting** | Letters use the device's serif font and look different on every phone. A small stroke alphabet drawn on the canvas, one hand for each of you | M |
-| **Calmer concept marks** | Some close-ups carry two or three marks. One per close-up on the title, details in *Über den Prototyp* (needs a change of the status rule in `AGENTS.md`) | S |
 | **Quieter morning note** | The note is half empty and floats before plain surfaces. Show more of the table: the cup, the light of the morning | S |
-| **German names everywhere** | *This or That* is still English on the spine and in the game: *Dies oder das* | S |
-| **Room for more code** | The limit was raised from 480 to 520 KB for the cycle calendar on 2026-12-23; about 18 KB are left. Remove unused code before the next large feature | S |
+| **Room for more code** | The limit was raised from 480 to 520 KB for the cycle calendar on 2026-12-23; about 13 KB are left. Remove unused code before the next large feature | S |
 
 ### Connecting the apps
 
-The 17 close-ups are ordered into five places since 2026-12-23 ([Bottom bar](#bottom-bar)). No object left the room. Next come things that lead from one place to another.
+The 17 close-ups are ordered into seven places since 2026-12-24 ([The room](#the-room)). No feature was removed. Next come things that lead from one place to another.
 
 | Idea | What it connects | Effort |
 | --- | --- | --- |
@@ -807,7 +797,7 @@ The 17 close-ups are ordered into five places since 2026-12-23 ([Bottom bar](#bo
 | **Unser Buch collects** | Answers, letters, pressed blossoms, boarding passes: on each of them a quiet *Ins Buch kleben*. Nothing is collected by itself | M |
 | **Duel leads to a date** | Whoever loses the weekly duel gets three date cards to choose from | S |
 
-**Considered and rejected for the bar:** a scrolling bar with all 17 (hides what is behind the edge), a grid of all apps (looks like any phone and makes the room superfluous).
+**Reversed on 2026-12-24:** a scrolling bar was rejected the day before because it hides what is behind the edge. Used on a phone, two stacked rows were worse: they covered the object, needed two taps and had to be learned. The row now answers the old worry by always cutting off its last item, by its order (what you need daily comes first) and by the places in the room, which show the same things. **Still rejected:** a grid of all apps (looks like any phone and makes the room superfluous).
 
 ### New ideas
 
@@ -824,7 +814,7 @@ The 17 close-ups are ordered into five places since 2026-12-23 ([Bottom bar](#bo
 | Gentle weekly check-in | *Wie geht's uns?* on the sofa, private until both have answered | M |
 | Advent calendar for each other | 24 doors by the window, each of you fills twelve; a door opens only on its day | M |
 | **Weiße Fahne** | After an argument, a small peace sign on the table. No words needed, and no count of who put it there first | S |
-| Secret drawer | A drawer in the cabinet that opens when both type the same word | S |
+| Secret drawer | A drawer in „Wir“ that opens when both type the same word | S |
 | Recipe box | Your dishes as cards by the stove; the next cooking date takes its ingredients from there | M |
 | Knocking before a call | „Hast du kurz Zeit?“ as a knock on the door, answered with *jetzt*, *später* or nothing at all | S |
 | One shared candle | Light it together: for an hour both rooms dim | S |
@@ -871,21 +861,22 @@ Presence features can slide from care into control. The rules of this design:
 - The lock screen hides content by default.
 - Live location is only a rough distance, as in the app's reunion feature. Exact places exist only on moments, chosen by the user ([Moments on a map](#moments-on-a-map)).
 - Traces carry no time, and nobody learns whether you have seen them. A postcard stays on the device.
-- The cycle calendar shares nothing but the values switched on one by one and the wish set by hand. Notes, sex, tests, pill and temperature have no switch at all. The wall calendar shows the day only if it is shared.
+- The cycle calendar shares nothing but the values switched on one by one and the wish set by hand. Notes, sex, tests, pill and temperature have no switch at all. The note on the fridge shows the day only if it is shared.
 - Walking in the room is local and never changes the shared status.
 
 ## Accessibility
 
 - Buttons, switches and checkboxes are real controls with names and states; pages and toasts have roles.
-- **The 3D objects are reachable by keyboard:** the arrow keys move a focus through the objects in a fixed order, the focused object is highlighted in the room and Enter opens it. The round buttons stay in the accessibility tree when icons are hidden.
+- **The 3D objects are reachable by keyboard:** the arrow keys move a focus through the seven places in a fixed order, the focused one is highlighted in the room and Enter opens it. Their buttons stay in the accessibility tree when names are hidden, and each says what the place holds. The bottom row is a list of buttons with arrow keys, Home and End.
 - **The room in words:** a live sentence says what a glance shows, for example „Mila liest gerade, gemütlich im Sessel. Auf dem Tisch liegt ein Brief.“
 - Touch targets are at least 48 px; a tap within 24 px of an object counts for it. Name tags have large hit areas.
-- Every gesture has a non-gesture alternative: zoom buttons, the object buttons, and the long press actions also exist in the close-ups.
+- Every gesture has a non-gesture alternative: zoom buttons, the bottom row, and the long press actions also exist in the close-ups.
 - Status is shown with text and pose, not only colour; highlight is light *and* movement.
 - Reduced motion (and *Animationen: Aus*) removes flights, walks and pulsing; the tour no longer advances on its own.
 - **Close-ups are real controls:** buttons, checkboxes and fields lie on the 3D surface as HTML. Swipes, pinch and dragging a calendar page each have a button.
-- **Focus stays where you are:** Tab moves only inside the open close-up, picture or page and the bar, or the tour, and returns to where it was when a layer closes. Opening one moves the focus to its title. Focus rings appear for the keyboard, not after a tap.
+- **Focus stays where you are:** Tab moves only inside the open close-up, picture or page and the bottom row, or the tour, and returns to where it was when a layer closes. Opening one moves the focus to its title. Focus rings appear for the keyboard, not after a tap.
 - The map works with the arrow keys, plus and minus; every pin is a button with title, place and date.
+- No text is smaller than 12 px, also on tags and icons.
 - Large text setting; the custom accent always keeps 4.5:1.
 
 Not done yet: a test with a real screen reader (TalkBack, VoiceOver). In the app, follow section 5 of `AGENTS.md`.
@@ -934,7 +925,7 @@ The website's Dockerfile copies **only** `index.html` and `lib/three.min.js`. Ke
 | `#besuchstag` | Preview of the visit day |
 | `#fenster`, `#sperrbildschirm`, `#widgets` | Window view, lock screen, widgets |
 
-- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `photo()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `sun(time)`, `moon(time)`, `state()`, `tab()`, `station()` (state of the open close-up, for the checks).
+- **Test hook** `window.cb`: `open(id)`, `close()`, `setState(who, state, demo)`, `openEdit(tab)`, `closeEdit(save)`, `sel(item, tab)`, `item(id, key, value)`, `undo()`, `openLock(view)`, `openHome()`, `openWindow()`, `photo()`, `onboarding(page)`, `set(key, value)`, `gesture(type, text)`, `tour()`, `endTour()`, `skip()`, `reveal()`, `lightsOut()`, `snapshot()`, `visit(preview)`, `endVisit()`, `viewer(index)`, `map()`, `sun(time)`, `moon(time)`, `state()`, `tab()`, `station()` (state of the open close-up, for the checks), `gaps()` (screen edges without wall or floor), `thick()` (our book), `head(who)` (a figure on the screen).
 - **Checks and screenshots** (Playwright; a global install is used if the repository has none):
 
 ```
